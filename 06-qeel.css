@@ -1,0 +1,44 @@
+/* PB Phase 4 - QEEL */
+#pbqeel{background:var(--neutral);border:var(--border);border-radius:24px;padding:10px;margin:30px 0;color:var(--textColor);container-type:inline-size}
+#pbqeel [hidden]{display:none!important}
+#pbqeel h2,#pbqeel h3{font:normal 26px/1.1 Georgia,serif;color:inherit;margin:7px 0;padding:0;text-transform:none}
+#pbqeel .pbq-kicker{display:block;font-size:10px;letter-spacing:.15em;text-transform:uppercase;opacity:.85}
+#pbqeel .pbq-banner{position:relative;isolation:isolate;overflow:hidden;border-radius:20px;min-height:210px;display:grid;grid-template-columns:1.6fr 1fr;align-items:end;gap:15px;padding:26px 30px;color:white;background:#526e59}
+#pbqeel .pbq-banner svg{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+#pbqeel .pbq-banner:before{content:'';position:absolute;inset:0;background:var(--pb-qeel-image,none) center/cover no-repeat;z-index:-1}
+#pbqeel .pbq-banner:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#172e2670,transparent);z-index:-1;pointer-events:none}
+#pbqeel .pbq-banner h2{font-size:clamp(34px,4vw,48px);margin:14px 0}
+#pbqeel .pbq-numbers{display:flex;justify-content:space-around;gap:12px;flex-wrap:wrap;text-align:center;padding-bottom:12px}
+#pbqeel .pbq-numbers strong{display:block;font:normal 38px Georgia,serif}
+#pbqeel .pbq-numbers small{text-transform:uppercase;font-size:11px}
+#pbqeel .pbq-content{padding:14px 18px 18px}
+#pbqeel .pbq-grouphead{display:grid;grid-template-columns:1fr 1.8fr;gap:14px;align-items:center}
+#pbqeel .pbq-clans{display:flex;gap:8px;flex-wrap:wrap}
+#pbqeel .pbq-clans button{flex:1;min-width:80px;padding:10px 4px!important;border:1px solid var(--clan);border-radius:25px 25px 9px 9px;background:var(--neutralDarker);color:var(--textColor);font-size:12px}
+#pbqeel .pbq-clans button:before{content:'✦';display:block;color:var(--clan);font-size:23px;margin-bottom:5px}
+#pbqeel .pbq-clans button[aria-pressed=true]{box-shadow:inset 0 -4px var(--clan)}
+#pbqeel .pbq-groupinfo{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-block:var(--border);margin:16px 0;padding:14px 0;align-items:center}
+#pbqeel .pbq-groupinfo p{margin:5px 0 10px;line-height:1.5}
+#pbqeel .pbq-total{font:normal 27px Georgia,serif;color:var(--clan);margin:5px 0}
+#pbqeel .pbq-bar{display:flex;gap:3px;min-width:0;height:26px}
+#pbqeel .pbq-segment{min-width:0;padding:0!important;border:0;border-radius:4px;position:relative;background:var(--segment);cursor:help}
+#pbqeel .pbq-segment:hover,#pbqeel .pbq-segment:focus-visible{outline:2px solid var(--textColor);z-index:2}
+#pbqeel .pbq-detail{min-height:17px;font-size:11px;margin-top:6px;overflow-wrap:anywhere}
+#pbqeel .pbq-bottom{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.55fr) minmax(0,1.2fr);gap:14px;align-items:stretch}
+#pbqeel .pbq-bottom>section{min-width:0;margin:0;padding:14px;border-radius:20px;background:var(--neutralDarker)}
+#pbqeel #last_user{display:flex;gap:10px;align-items:center;margin-top:12px}
+#pbqeel #lastuser_avatar{flex:0 0 65px;height:76px;border-radius:20px 20px 6px 6px;background:var(--neutralDark);overflow:hidden;display:grid;place-items:center}
+#pbqeel #lastuser_avatar img{width:100%;height:100%;margin:0;object-fit:cover;border-radius:0}
+#pbqeel #newest_user{min-width:0;overflow-wrap:anywhere;font:normal 18px Georgia,serif}
+#pbqeel .pbq-pres-tabs{display:flex;gap:6px;margin:9px 0}
+#pbqeel .pbq-pres-tabs button{flex:1;padding:6px 4px!important;font-size:12px;background:var(--neutralDark);color:var(--textColor)}
+#pbqeel .pbq-pres-tabs button[aria-pressed=true]{background:var(--accentClrDark);color:white}
+#pbqeel .pbq-pres-panel{max-height:110px;overflow:auto;line-height:1.55;font-size:12px;overflow-wrap:anywhere}
+#pbqeel #online_users{height:auto;max-height:none;overflow:visible}
+#pbqeel #total_users{margin-bottom:5px}
+#pbqeel .pbq-rumor-text{line-height:1.5;min-height:62px;margin:7px 0;font-size:13px}
+#pbqeel .pbq-rumor-controls{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
+#pbqeel .pbq-rumor-controls button{padding:2px 6px!important;font-size:11px;background:var(--neutralDark);color:var(--textColor)}
+#pbqeel .pbq-rumor-controls button[aria-pressed=true]{background:var(--accentClrDark);color:white}
+@container (max-width:760px){#pbqeel .pbq-grouphead{grid-template-columns:1fr}#pbqeel .pbq-bottom{grid-template-columns:1fr 1fr}#pbqeel .pbq-presence{grid-column:1/-1;grid-row:1}}
+@container (max-width:480px){#pbqeel .pbq-banner,#pbqeel .pbq-groupinfo,#pbqeel .pbq-bottom{grid-template-columns:1fr}#pbqeel .pbq-content{padding:12px 4px}#pbqeel .pbq-banner{padding:20px}#pbqeel .pbq-numbers{padding:0}#pbqeel .pbq-clans button{min-width:70px}}
