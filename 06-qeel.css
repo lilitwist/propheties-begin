@@ -1,4 +1,4 @@
-/* PB Phase 4.1 - QEEL */
+/* PB Phase 4.2 - QEEL */
 #pbqeel{background:var(--neutral);border:var(--border);border-radius:24px;padding:10px;margin:30px 0;color:var(--textColor);container-type:inline-size}
 #pbqeel [hidden]{display:none!important}
 #pbqeel h2,#pbqeel h3{font:normal 26px/1.1 Georgia,serif;color:inherit;margin:7px 0;padding:0;text-transform:none}
@@ -46,3 +46,9 @@
 #pbqeel .pbq-segment:first-child{border-radius:4px 0 0 4px}#pbqeel .pbq-segment:last-child{border-radius:0 4px 4px 0}#pbqeel .pbq-segment:only-child{border-radius:4px}
 #pbqeel .pbq-sex{margin-top:12px;min-width:0}#pbqeel .pbq-sex .pbq-kicker{margin-bottom:6px}#pbqeel #pbq-sex-bar{height:20px}
 #pbqeel .pbq-clans button{cursor:pointer;min-width:0;overflow-wrap:anywhere;flex:1 1 80px}
+
+/* Infobulle commune a chaque jauge, sans modifier les proportions. */
+#pbqeel .pbq-bar{position:relative}
+#pbqeel .pbq-bar[data-pb-tooltip]::after{content:attr(data-pb-tooltip);position:absolute;right:0;bottom:calc(100% + 7px);max-width:100%;width:max-content;padding:7px 10px;background:var(--neutralDark);color:var(--textColor);border:var(--border);border-radius:7px;box-shadow:0 3px 12px #0003;font:600 12px/1.35 var(--font),sans-serif;z-index:10;pointer-events:none;overflow-wrap:anywhere}
+#pbqeel .pbq-segment{z-index:0}
+#pbqeel #pbq-clan-desc{white-space:pre-line;overflow-wrap:anywhere}
