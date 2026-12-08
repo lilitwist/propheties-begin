@@ -1,4 +1,4 @@
-/* PB Phase 4 - QEEL */
+/* PB Phase 4.1 - QEEL */
 #pbqeel{background:var(--neutral);border:var(--border);border-radius:24px;padding:10px;margin:30px 0;color:var(--textColor);container-type:inline-size}
 #pbqeel [hidden]{display:none!important}
 #pbqeel h2,#pbqeel h3{font:normal 26px/1.1 Georgia,serif;color:inherit;margin:7px 0;padding:0;text-transform:none}
@@ -37,8 +37,12 @@
 #pbqeel #online_users{height:auto;max-height:none;overflow:visible}
 #pbqeel #total_users{margin-bottom:5px}
 #pbqeel .pbq-rumor-text{line-height:1.5;min-height:62px;margin:7px 0;font-size:13px}
-#pbqeel .pbq-rumor-controls{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
-#pbqeel .pbq-rumor-controls button{padding:2px 6px!important;font-size:11px;background:var(--neutralDark);color:var(--textColor)}
-#pbqeel .pbq-rumor-controls button[aria-pressed=true]{background:var(--accentClrDark);color:white}
 @container (max-width:760px){#pbqeel .pbq-grouphead{grid-template-columns:1fr}#pbqeel .pbq-bottom{grid-template-columns:1fr 1fr}#pbqeel .pbq-presence{grid-column:1/-1;grid-row:1}}
 @container (max-width:480px){#pbqeel .pbq-banner,#pbqeel .pbq-groupinfo,#pbqeel .pbq-bottom{grid-template-columns:1fr}#pbqeel .pbq-content{padding:12px 4px}#pbqeel .pbq-banner{padding:20px}#pbqeel .pbq-numbers{padding:0}#pbqeel .pbq-clans button{min-width:70px}}
+
+/* Jauges strictement proportionnelles, sans largeur minimale de bouton. */
+#pbqeel .pbq-bar{display:grid;grid-template-columns:none;gap:0;width:100%;height:26px;overflow:visible}
+#pbqeel .pbq-segment{display:block;width:100%;min-width:0!important;max-width:none;min-height:0;margin:0;padding:0!important;border:0!important;box-shadow:none;border-radius:0;background:var(--segment,var(--clan));}
+#pbqeel .pbq-segment:first-child{border-radius:4px 0 0 4px}#pbqeel .pbq-segment:last-child{border-radius:0 4px 4px 0}#pbqeel .pbq-segment:only-child{border-radius:4px}
+#pbqeel .pbq-sex{margin-top:12px;min-width:0}#pbqeel .pbq-sex .pbq-kicker{margin-bottom:6px}#pbqeel #pbq-sex-bar{height:20px}
+#pbqeel .pbq-clans button{cursor:pointer;min-width:0;overflow-wrap:anywhere;flex:1 1 80px}
