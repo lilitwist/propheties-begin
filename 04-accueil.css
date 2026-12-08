@@ -107,3 +107,93 @@
 #pb-pa .pbpa-ed-tops button:disabled{opacity:1;cursor:default}
 @media(max-width:850px){#pb-pa .pbpa-ed-links{grid-column:span 6}#pb-pa .pbpa-ed-icon-grid{flex:initial;grid-template-rows:repeat(2,minmax(85px,auto))}}
 @media(max-width:550px){#pb-pa .pbpa-ed-links{grid-column:span 12;border-left:0;padding-left:0}#pb-pa .pbpa-ed-tops{max-width:260px;margin:0 auto}}
+
+
+/* =========================================
+   PB Phase 5.2.1 - Accès au guidebook
+   ========================================= */
+
+.pb-guide-access {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    box-sizing: border-box;
+    width: 100%;
+    margin: 24px 0;
+    padding: 26px;
+    background: var(--neutral);
+    border: var(--border);
+    border-radius: 12px;
+    color: var(--textColor);
+}
+
+.pb-guide-access-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.pb-guide-access-label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.pb-guide-access h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: normal;
+    color: var(--textColor);
+    margin: 0 0 8px;
+}
+
+.pb-guide-access p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+    opacity: .85;
+}
+
+.pb-guide-access-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 14px 18px;
+    border: var(--border);
+    border-radius: 7px;
+    background: var(--neutralDarker);
+    color: var(--textColor) !important;
+    font-size: 14px;
+    text-decoration: none !important;
+    transition: background .25s, color .25s,
+                transform .25s;
+}
+
+.pb-guide-access-button:hover {
+    background: var(--accentClr);
+    color: var(--neutral) !important;
+    transform: translateX(3px);
+}
+
+.pb-guide-access-button:focus-visible {
+    outline: 2px solid var(--accentClr);
+    outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+    .pb-guide-access {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 20px;
+        gap: 16px;
+    }
+
+    .pb-guide-access-button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
