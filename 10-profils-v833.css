@@ -210,3 +210,9 @@ html.dark-mode #pb-profile-view,body.dark-mode #pb-profile-view{
 #pb-profile-view .pf-edit-open.pf-stat field{font-size:13px!important;order:2}
 #pb-profile-view .pf-edit-open.pf-stat label{order:1}
 #pb-profile-view .pf-has-editor.pf-credit:not(.pf-edit-open){min-height:32px}
+/* Lisibilité des intitulés du Dossier A */
+#pb-profile-view .pf-layout .profile_field label,
+#pb-profile-view .pf-layout .profile_field label * {
+    color: var(--pf-muted) !important;
+    opacity: 1 !important;
+}
