@@ -1,7 +1,7 @@
-/* PB 8.2 — Dossier A. Ne touche qu'au template profile_view_body. */
+/* PB 8.3 — Dossier A. Ne touche qu'au template profile_view_body. */
 (function(){
 'use strict';
-const VERSION='8.2';
+const VERSION='8.3';
 const RP_FORUM_IDS=[]; // Facultatif : IDs f des forums RP, vide = derniers sujets natifs.
 const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
@@ -44,14 +44,60 @@ async function loadRecent(root,target,href){
   root.dataset.pfTopics='loaded';
  }catch(e){target.textContent='La liste des sujets ne peut pas être récupérée pour le moment.';root.dataset.pfTopics='unavailable';console.warn('PB Profils — sujets',e)}
 }
+
+// Récupération du véritable portrait si Forumactif ne rend pas AVATAR_IMG.
+async function recoverAvatar(root,avatar,id,name,postsHref,topicsHref){
+ const native=avatar.querySelector('img[src]');if(native){root.dataset.pfAvatar='native';return;}
+ root.dataset.pfAvatar='pending';
+ function apply(src,method){const u=safeUrl(src);if(!u)return false;const img=el('img');img.src=u.href;img.alt='Avatar de '+name;img.addEventListener('load',()=>{avatar.querySelector('.pf-initials')?.remove();root.dataset.pfAvatar=method},{once:true});img.addEventListener('error',()=>{img.remove();root.dataset.pfAvatar='unavailable'},{once:true});avatar.append(img);return true;}
+ function member(a){return a&&safeUrl(a.getAttribute('href'),true)?.pathname.match(/^\/u(\d+)(?:$|[/-])/)?.[1]===String(id);}
+ async function read(href){const u=safeUrl(href,true);if(!u)throw Error('Adresse non locale');const r=await fetch(u.href,{credentials:'same-origin',cache:'no-cache'});if(!r.ok||!safeUrl(r.url||u.href,true))throw Error('Page inaccessible');return new DOMParser().parseFromString(await r.text(),'text/html');}
+ if(!id){root.dataset.pfAvatar='unavailable';return;}
+ // Avatar du compte actif uniquement s'il s'agit bien du profil consulté.
+ const me=window._userdata;
+ if(me&&String(me.user_id)===String(id)&&typeof me.avatar==='string'){
+  const d=new DOMParser().parseFromString(me.avatar,'text/html');
+  const src=d.querySelector('img[src]')?.getAttribute('src')||(/^(https?:\/\/|\/)/i.test(me.avatar)?me.avatar:null);
+  if(src&&apply(src,'active-account'))return;
+ }
+ // Forumactif : une liste de membres filtrée, puis les messages du membre.
+ try{
+  const d=await read('/memberlist?username='+encodeURIComponent(name));
+  for(const a of d.querySelectorAll('a[href^="/u"]'))if(member(a)){
+   const row=a.closest('tr,.memberlist_row,.memberlist-row,.member-row,.member-card,li');
+   const img=a.querySelector('img[src]')||row?.querySelector('.avatar img[src],.member_avatar img[src],.member-avatar img[src],.avatar-mini img[src],img.avatar[src]');
+   if(img&&apply(img.getAttribute('src'),'memberlist'))return;
+  }
+ }catch(e){}
+ const visited=new Set();
+ for(const search of [postsHref,topicsHref].filter(Boolean)){
+  try{
+   const d=await read(search),links=[...d.querySelectorAll('a[href^="/t"]')];
+   for(const a of links){
+    const u=safeUrl(a.getAttribute('href'),true);if(!u||!/^\/t\d+/.test(u.pathname)||visited.has(u.pathname))continue;
+    if(visited.size>=4)break;visited.add(u.pathname);
+    try{
+     const topic=await read(u.href);
+     for(const post of topic.querySelectorAll('.post_row')){
+      if(![...post.querySelectorAll('.post_pseudo a[href],.post_pseudo[href]')].some(member))continue;
+      const img=post.querySelector('.post_avatar img[src]');
+      if(img&&apply(img.getAttribute('src'),'message'))return;
+     }
+    }catch(e){}
+   }
+  }catch(e){}
+ }
+ root.dataset.pfAvatar='unavailable';
+}
+
 function start(){
  const root=document.querySelector('#pb-profile-view');if(!root||root.dataset.pfReady)return;
  const native=root.querySelector('#wombat'),title=native?.querySelector('h1.page-title'),old=native?.querySelector('.user_profile'),avatar=old?.querySelector('#user_avatar'),info=old?.querySelector('.profile_infos'),source=info?.querySelector('.profile_content'),rank=info?.querySelector('#pb-pf-native-rank');
  if(!native||!title||!old||!avatar||!info||!source||!rank)return;
  const originalParent=new Map();const move=(node,to)=>{if(!node)return; if(!originalParent.has(node))originalParent.set(node,{parent:node.parentNode,next:node.nextSibling});to.append(node)};
  const all=[...source.querySelectorAll('.profile_field')],get=(...labels)=>labels.map(label=>all.find(row=>norm(label)===norm(row.querySelector('label')?.textContent))).find(Boolean);
- const age=get('Âge du personnage','Âge'),sex=get('Sexe du personnage','Sexe','Genre'),icon=get('Icône du personnage','Icone du personnage'),dialogue=get('Couleur de dialogue'),pronouns=get('Pronoms du joueur','Pronoms'),availability=get('Disponibilité RP'),joined=get("Date d’inscription","Date d'inscription"),messages=get('Messages','Nombre de messages'),money=get('Monnaie','Points'),accounts=get('Autres comptes'),credits=get('Crédits avatar','Crédit avatar'),carnet=get('Carnet','Carnet de bord'),last=get('Dernière visite');
- const name=title.textContent.trim(),id=String(root.dataset.pfUser||'').match(/^\d+$/)?.[0]||location.pathname.match(/^\/u(\d+)/)?.[1];
+ const age=get('Âge du personnage','Âge'),sex=get('Sexe du personnage','Sexe','Genre'),icon=get('Icône du personnage','Icone du personnage'),dialogue=get('Couleur de dialogue'),pronouns=get('Pronoms du joueur','Pronom joueur','Pronom du joueur','Pronoms joueur','Pronoms','Pronom'),availability=get('Disponibilité RP'),joined=get("Date d’inscription","Date d'inscription"),messages=get('Messages','Nombre de messages'),money=get('Poussières d’étoiles',"Poussières d'étoiles",'Monnaie','Points'),accounts=get('Autres comptes'),credits=get('Crédits avatar','Crédit avatar'),carnet=get('Carnet','Carnet de bord'),last=get('Dernière visite'),description=get('Description du personnage','Présentation du personnage','Description RP');
+ const name=title.textContent.trim(),id=location.pathname.match(/^\/u(\d+)/)?.[1]||String(root.dataset.pfUser||'').match(/^\d+$/)?.[0];
  const groupConfig=window.PBGroupes,primary=groupConfig?.nativeGroup?.(title)||groupConfig?.nativeGroup?.(source.querySelector('#opentopics'));
  const topicLinks=[...source.querySelectorAll('#opentopics,#alltopics,#allposts')],recentLink=topicLinks.find(n=>n.id==='alltopics')?.getAttribute('href');
  const contact=info.querySelector('.profile_contact'),mp=contact?.querySelector('a[href*="privmsg"]'),status=info.querySelector('#pb-pf-native-status'),admin=native.querySelector('.profile_admin');
@@ -66,18 +112,18 @@ function start(){
   move(title,nameBox);nameBox.insertBefore(title,chips);
   move(avatar,portraitFrame);if(!avatar.querySelector('img'))avatar.append(el('span','pf-initials',name.split(/\s+/).slice(0,2).map(s=>s[0]||'').join('').toUpperCase()||'✦'));
   move(rank,rankValue);
-  put(age,charFields);put(sex,charFields);put(dialogue,char,'pf-dialogue-field');put(icon,char,'pf-icon-field');put(carnet,char,'pf-carnet-field');
-  put(availability,player,'pf-availability-field');if(availability)player.insertBefore(availability,playerFields);put(pronouns,playerFields);put(joined,playerFields);put(last,playerFields);put(messages,stats,'pf-stat');put(money,stats,'pf-stat');if(!stats.children.length)stats.hidden=true;put(accounts,other,'pf-accounts');put(credits,portrait,'pf-credit');
-  all.forEach(row=>put(row,other));source.querySelectorAll('fieldset').forEach(f=>move(f,other));
-  if(status){move(status,player);player.insertBefore(status,playerFields);}
-  if(contact)move(contact,other);
+  put(description,char,'pf-description');if(description)char.insertBefore(description,charFields);put(age,charFields);put(sex,charFields);put(dialogue,char,'pf-dialogue-field');
+  put(availability,player,'pf-availability-field');if(availability)player.insertBefore(availability,playerFields);put(pronouns,playerFields);put(joined,playerFields);put(messages,stats,'pf-stat');put(money,stats,'pf-stat');if(!stats.children.length)stats.hidden=true;put(accounts,other,'pf-accounts');put(credits,portrait,'pf-credit');
+  const extra=card('Informations complémentaires','pf-extra'),extraFields=el('div','pf-field-grid');extra.append(extraFields);put(icon,extraFields,'pf-icon-field');put(carnet,extraFields,'pf-carnet-field');put(last,extraFields);all.forEach(row=>put(row,extraFields));source.querySelectorAll('fieldset').forEach(f=>move(f,extraFields));if(extraFields.children.length)grid.append(extra);
+  if(status){move(status,extraFields);if(!extra.parentNode)grid.append(extra);}
+  if(contact){move(contact,extra);if(!extra.parentNode)grid.append(extra);}
   if(mp){const u=safeUrl(mp.getAttribute('href'),true);if(u)actions.append(link('✉ MP',u.href))}
   const carnetAction=link('▤ Carnet','#');carnetAction.hidden=true;actions.prepend(carnetAction);
   actions.append(button('↗ Copier le lien',e=>copy(location.origin+location.pathname,e.currentTarget)));
   topicLinks.forEach(a=>move(a,topicBar));
   // Les trois liens natifs ne sont plus dans la valeur du compteur. Retirer seulement leurs séparateurs de présentation.
   if(messages&&topicLinks.length){const f=messages.querySelector('field');if(f)[...f.childNodes].filter(n=>(n.nodeType===3&&/^\s*-?\s*$/.test(n.textContent))||(n.nodeType===1&&n.tagName==='BR')).forEach(n=>n.remove())}
-  const copyColor=button('⧉ Copier',e=>{const v=value(dialogue);if(v)copy(v,e.currentTarget)},'pf-copy-color');if(dialogue)char.append(copyColor);
+  const copyColor=button('⧉ Copier',e=>{const v=value(dialogue);if(v)copy(v,e.currentTarget)},'pf-copy-color');if(dialogue)dialogue.append(copyColor);
   if(admin)move(admin,layout);
   native.prepend(layout);
   function derived(){
@@ -87,9 +133,9 @@ function start(){
    const src=imageUrl(icon)||safeUrl(avatar.querySelector('img[src]')?.getAttribute('src'));
    mini.replaceChildren();
    if(src){const img=el('img');img.src=src.href;img.alt='';img.onerror=()=>mini.replaceChildren(el('span','','✦'));mini.append(img)}else mini.append(el('span','','✦'));
-   const cv=content(carnet),raw=cv?.querySelector('a[href]')?.getAttribute('href')||value(carnet),cu=!isEmpty(raw)&&(/^(https?:\/\/|\/[^/])/i.test(raw))?safeUrl(raw):null;
+   const cv=content(carnet),raw=cv?.querySelector('a[href]')?.getAttribute('href')||value(carnet),normalized=/^www\./i.test(raw)?'https://'+raw:raw,cu=!isEmpty(normalized)&&(/^(https?:\/\/|\/[^/])/i.test(normalized))?safeUrl(normalized):null;
    carnetAction.hidden=!cu;if(cu)carnetAction.href=cu.href;
-   if(dialogue){const v=value(dialogue).trim();copyColor.hidden=!/^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i.test(v);copyColor.style.setProperty('--pf-dialogue-color',copyColor.hidden?'transparent':v)}
+   if(dialogue){const v=value(dialogue).trim();copyColor.hidden=!/^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i.test(v);copyColor.style.setProperty('--pf-dialogue-color',copyColor.hidden?'transparent':v);dialogue.classList.toggle('pf-color-ready',!copyColor.hidden);if(!copyColor.hidden)copyColor.textContent=dialogue.querySelector('.field_editable')?'⧉ Copier':v+' ⧉'}
   }
   derived();
   const observer=new MutationObserver(derived);[age,icon,dialogue,carnet].filter(Boolean).forEach(f=>observer.observe(f.querySelector('field')||f,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['src','href']}));
@@ -99,6 +145,7 @@ function start(){
   if(groupConfig?.resolve)groupConfig.resolve(id,primary).then(res=>apply(res.group,res.state)).catch(()=>apply(neutral,'unverified'));else apply(neutral,'config-missing');
   root.dataset.pfReady=VERSION;root.dataset.pfFields=String(all.length);old.hidden=true;
   loadRecent(root,recent,recentLink);
+  recoverAvatar(root,avatar,id,name,topicLinks.find(n=>n.id==='allposts')?.getAttribute('href'),recentLink);
  }catch(e){
   console.warn('PB Profils : retour au profil natif',e);delete root.dataset.pfReady;old.hidden=false;
   [...originalParent.entries()].reverse().forEach(([n,p])=>{if(p.parent)p.parent.insertBefore(n,p.next?.parentNode===p.parent?p.next:null)});layout.remove();
