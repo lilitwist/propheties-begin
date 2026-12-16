@@ -1,4 +1,4 @@
-git add 10-profils.css PB_profils.js/* PB 8.2 — Dossier A : profils individuels uniquement.
+/* PB 8.2 — Dossier A : profils individuels uniquement.
    Variables partagées avec les messages 7.7.1. */
 #pb-profile-view{
  --pf-version:8.2;--pf-paper:var(--neutral,#f8f6f0);--pf-soft:var(--neutralDark,#e1e4d9);
