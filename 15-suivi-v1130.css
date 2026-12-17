@@ -1,0 +1,63 @@
+/* PB 11.3 — Suivi et notifications du registre A.
+   Extension de 14-registre-v1120.css. Aucun style global des tableaux. */
+#pb-registre[data-pr13-adapted][data-pr11-ready] { --pr13-version:11.3; }
+#pb-registre[data-pr11-ready] .pr11-subnav a[data-pr13-sub][aria-current="page"]{
+ display:block;padding:5px 8px;border-left:3px solid var(--pr11-clan);
+ background:var(--pr11-soft);color:var(--pr11-ink);font-weight:650;border-radius:4px;
+}
+#pb-registre[data-pr13-adapted][data-pr11-ready] .pr13-native-panel{
+ background:transparent!important;border:0!important;padding:0!important;margin:0!important;
+}
+#pb-registre[data-pr13-adapted] #cp-main{min-width:0!important;float:none!important;width:100%!important}
+#pb-registre[data-pr13-adapted] #cp-main .panel{overflow:visible}
+#pb-registre[data-pr13-adapted] #cp-main h1,
+#pb-registre[data-pr13-adapted] #cp-main h2,
+#pb-registre[data-pr13-adapted] #cp-main h3{
+ color:var(--pr11-ink)!important;font:400 25px/1.2 Georgia,serif!important;
+ text-transform:none!important;letter-spacing:normal!important;text-align:left!important;
+ padding:0!important;margin:0 0 16px!important;background:none!important;border:none!important
+}
+#pb-registre[data-pr13-adapted] #tabs{width:100%!important;max-width:100%;margin:0!important;float:none!important}
+#pb-registre[data-pr13-adapted] #tabs ul{display:flex!important;flex-wrap:wrap;gap:4px;padding:0!important;margin:0!important}
+#pb-registre[data-pr13-adapted] #tabs li{float:none!important;display:block;flex:0 1 auto}
+#pb-registre[data-pr13-adapted] #tabs a{white-space:normal!important;color:var(--pr11-ink)!important}
+#pb-registre[data-pr13-adapted] .pr13-table-scroll{max-width:100%!important;min-width:0!important;overflow-x:auto}
+#pb-registre[data-pr13-adapted] .pr13-table{
+ width:100%!important;max-width:none!important;margin:0!important;border-collapse:separate!important;
+ border-spacing:0!important;border:0!important;background:transparent!important;
+ color:var(--pr11-ink)!important;font:12px/1.45 system-ui,sans-serif!important;
+}
+#pb-registre[data-pr13-adapted] .pr13-table th{
+ padding:10px 8px!important;background:var(--pr11-soft)!important;color:var(--pr11-ink)!important;
+ font:650 11px/1.4 system-ui,sans-serif!important;border:0!important;
+ text-transform:none!important;white-space:normal!important;vertical-align:middle!important
+}
+#pb-registre[data-pr13-adapted] .pr13-table th:first-child{border-radius:8px 0 0 0}
+#pb-registre[data-pr13-adapted] .pr13-table th:last-child{border-radius:0 8px 0 0}
+#pb-registre[data-pr13-adapted] .pr13-table td{
+ border:0!important;border-bottom:1px solid var(--pr11-line)!important;padding:9px 8px!important;
+ background:transparent!important;color:var(--pr11-ink)!important;vertical-align:middle!important;
+ font-size:12px!important;font-weight:400;line-height:1.45!important;white-space:normal!important;overflow-wrap:anywhere
+}
+#pb-registre[data-pr13-adapted] .pr13-table tbody tr:not(:last-child):hover td{background:var(--pr11-soft)!important}
+#pb-registre[data-pr13-adapted] .pr13-table label{color:inherit!important}
+#pb-registre[data-pr13-adapted] input[type=checkbox]{accent-color:var(--pr11-accent);margin:0 4px;vertical-align:middle;cursor:pointer}
+#pb-registre[data-pr13-adapted] input[type=checkbox]:disabled{cursor:default}
+#pb-registre[data-pr13-adapted] .pr13-notif{table-layout:fixed!important;min-width:330px}
+#pb-registre[data-pr13-adapted] .pr13-notif th:first-child{width:62%!important;text-align:left!important}
+#pb-registre[data-pr13-adapted] .pr13-notif th:nth-child(n+2){width:19%!important}
+#pb-registre[data-pr13-adapted] .pr13-notif td:first-child{text-align:left!important}
+#pb-registre[data-pr13-adapted] .pr13-notif td:nth-child(n+2),#pb-registre[data-pr13-adapted] .pr13-notif th:nth-child(n+2){text-align:center!important}
+#pb-registre[data-pr13-adapted] .pr13-topics{min-width:620px;table-layout:auto!important}
+#pb-registre[data-pr13-adapted] .pr13-topics th,#pb-registre[data-pr13-adapted] .pr13-topics td{text-align:center}
+#pb-registre[data-pr13-adapted] .pr13-topics .pr13-subject{text-align:left!important;min-width:135px}
+#pb-registre[data-pr13-adapted] .pr13-topics .pr13-title{
+ font:700 14px/1.35 Georgia,serif!important;color:var(--pr11-ink)!important;text-decoration:none
+}
+#pb-registre[data-pr13-adapted] .pr13-topics .pr13-title:hover{text-decoration:underline}
+#pb-registre[data-pr13-adapted] .pr13-topics td:last-child{min-width:30px}
+#pb-registre[data-pr13-adapted] .pr13-table .pr13-duplicate{display:none!important}
+#pb-registre[data-pr13-adapted] .pr13-topics td[colspan]:only-child{text-align:center!important;padding:24px 12px!important;color:var(--pr11-muted)!important}
+#pb-registre[data-pr13-adapted] .pr11-content fieldset.submit-buttons{display:block;white-space:normal!important}
+#pb-registre[data-pr13-adapted] #cp-main select{max-width:100%;color:var(--pr11-ink);background:var(--pr11-bg);border:1px solid var(--pr11-line);padding:6px;border-radius:5px}
+#pb-registre[data-pr13-adapted] #cp-main .pagination{white-space:normal;max-width:100%}
