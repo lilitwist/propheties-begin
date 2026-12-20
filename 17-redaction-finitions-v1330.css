@@ -1,0 +1,120 @@
+/* PB 13.3 — Finitions du bureau du rôliste. Complément de la phase 13.2. */
+form.pb-writing13[data-wr-finishing="13.3"] {
+  --wr13-finishing-version:13.3;
+}
+form.pb-writing13[data-wr-finishing="13.3"] #postingbox .wr13-field-row {
+  display:grid!important;
+  grid-template-columns: minmax(0,1fr)!important;
+  gap:6px!important;
+  margin:16px 0!important;
+}
+form.pb-writing13[data-wr-finishing="13.3"] #postingbox .wr13-field-row>dt {
+  display:block!important;
+  text-align:left!important;
+  align-self:start!important;
+  font-weight:600;
+}
+form.pb-writing13[data-wr-finishing="13.3"] #postingbox .wr13-field-row>dd {
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:8px;
+  align-items:center;
+  text-align:left!important;
+}
+form.pb-writing13[data-wr-finishing="13.3"] #postingbox .wr13-field-row.wr13-field-color>dd {
+  grid-template-columns:minmax(0,1fr) minmax(110px,150px)!important;
+}
+form.pb-writing13[data-wr-finishing="13.3"] #postingbox .wr13-field-row input,
+form.pb-writing13[data-wr-finishing="13.3"] #postingbox .wr13-field-row select {
+  display:block!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:auto!important;
+  min-height:36px;
+  box-sizing:border-box!important;
+  margin:0!important;
+  padding:8px 10px!important;
+  border:1px solid var(--wr13-line)!important;
+  border-radius:7px!important;
+  background:var(--wr13-soft)!important;
+}
+form.pb-writing13[data-wr-finishing="13.3"] #postingbox .wr13-field-row select {
+  color:var(--wr13-ink)!important;
+}
+/* Ne pas écraser la couleur de titre choisie par le sélecteur natif. */
+form.pb-writing13[data-wr-finishing="13.3"] #postingbox .message-edition {
+  display:flex!important;
+  flex-direction:column!important;
+  gap:10px;
+  width:100%!important;
+  clear:both;
+  float:none!important;
+}
+form.pb-writing13[data-wr-finishing="13.3"] #postingbox #message-box {
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  float:none!important;
+  margin:0!important;
+  padding:0!important;
+  flex:0 0 auto!important;
+  clear:both!important;
+}
+form.pb-writing13[data-wr-finishing="13.3"] #postingbox #textarea_content {
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  margin:0!important;
+}
+form.pb-writing13[data-wr-finishing="13.3"] #postingbox #smiley-box {
+  float:none!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  height:auto!important;
+  margin:0!important;
+  padding:8px 12px!important;
+  border:1px solid var(--wr13-line);
+  border-radius:8px;
+  background:var(--wr13-soft);
+  box-sizing:border-box;
+  overflow:auto;
+  max-height:260px;
+}
+form.pb-writing13[data-wr-finishing="13.3"].wr13-smileys-collapsed #postingbox #smiley-box {
+  display:none!important;
+}
+form.pb-writing13[data-wr-finishing="13.3"] #postingbox #smileyContainer {
+  float:none!important;
+  width:100%!important;
+  max-width:100%!important;
+  margin:0!important;
+  text-align:center;
+}
+form.pb-writing13[data-wr-finishing="13.3"] #postingbox .sceditor-toolbar {
+  padding:5px!important;
+  border-radius:7px 7px 0 0;
+}
+form.pb-writing13[data-wr-finishing="13.3"] #postingbox .sceditor-group {
+  margin:2px!important;
+  border-radius:4px;
+  background:transparent!important;
+}
+form.pb-writing13[data-wr-finishing="13.3"] .wr13-tools>button {
+  min-height:34px;
+}
+form.pb-writing13[data-wr-finishing="13.3"] .wr13-smiley-toggle[aria-expanded="true"] {
+  background:var(--wr13-accent)!important;
+  color:var(--wr13-on)!important;
+}
+form.pb-writing13[data-wr-finishing="13.3"] .wr13-tools>button:focus-visible {
+  outline:2px solid var(--wr13-accent);
+  outline-offset:3px;
+}
+@media(max-width:650px){
+  form.pb-writing13[data-wr-finishing="13.3"] #postingbox .wr13-field-row.wr13-field-color>dd{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+}
