@@ -1,0 +1,35 @@
+/* PB 16.1.1 — Barre horizontale persistante, complément autonome. */
+body#blanktheme { --pb161-version:16.1.1; }
+
+/* La réservation conserve la place de la barre d'origine dans l'entête. */
+body#blanktheme #page-header > .pb161-nav-space[hidden] {display:none!important}
+body#blanktheme #page-header > .pb161-nav-space:not([hidden]) {
+  display:block!important;box-sizing:border-box;pointer-events:none;
+  height:var(--pb161-space,0px);width:100%;margin:0;padding:0;border:0;
+}
+body#blanktheme #page-header > .navbar.pb161-fixed {
+  position:fixed!important;
+  top:var(--pb161-top,10px)!important;
+  left:var(--pb161-left,0px)!important;
+  right:auto!important;
+  width:var(--pb161-width,100%)!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  box-sizing:border-box;
+  min-height:var(--pb161-height,34px)!important;
+  padding:0 10px!important;
+  align-items:center;
+  background:var(--pb161-background,var(--backgroundbody,#e9e7e0))!important;
+  border-radius:var(--pb161-radius,10px)!important;
+  box-shadow:0 5px 16px #13241c20;
+  z-index:90!important;
+}
+/* Empêche le recouvrement des ancres et des éléments focusés. */
+html.pb161-nav-active {scroll-padding-top:var(--pb161-scroll,64px)}
+@media(max-width:600px){
+  body#blanktheme #page-header > .navbar.pb161-fixed{
+    padding:3px 8px!important;
+    row-gap:2px;
+  }
+}
