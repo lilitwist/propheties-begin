@@ -1,0 +1,78 @@
+/* PB 16.0 — Finitions transversales. Aucun remplacement de mise en page. */
+body#blanktheme{
+  --pb16-version:16.0;
+  --pb16-focus:#3f594b;
+}
+html[data-color-scheme="dark"] body#blanktheme,
+body#blanktheme[data-color-scheme="dark"]{
+  --pb16-focus:#a9c5a5;
+}
+
+/* Indicateur clavier : ne s'affiche qu'en navigation clavier. */
+body#blanktheme :is(#pb-sidebar,#page-header,#main-content,#bottom)
+  :is(a[href],button,input:not([type="hidden"]),select,textarea,[role="button"],[role="tab"],summary):focus-visible{
+  outline:2px solid var(--pb16-focus)!important;
+  outline-offset:3px!important;
+  scroll-margin-block:12px;
+}
+body#blanktheme #pb-sidebar :is(a[href],button,[role="button"]):focus-visible{
+  outline-offset:-3px!important;
+}
+body#blanktheme #pb-sidebar #pb-menu-state:focus-visible + #pb-toggle{
+  outline:2px solid var(--pb16-focus)!important;
+  outline-offset:-3px!important;
+}
+/* Sur les aplats illustrés, garder le repère clair déjà utilisé par le thème. */
+body#blanktheme #main-content .pbcat .pbcat-places:focus-visible,
+body#blanktheme #main-content .pbcat .pbcat-places-panel a:focus-visible,
+body#blanktheme #pb-sidebar .pb-world-card:focus-visible{
+  outline-color:#fff4db!important;
+  outline-offset:-3px!important;
+}
+
+/* Contraste des boutons qui utilisent le vert clair accentClrDark en sombre.
+   Les couleurs d'identité des clans et les messages RP ne sont pas modifiés. */
+html[data-color-scheme="dark"] #pb-pa .pbpa-ed-context>button,
+html[data-color-scheme="dark"] #pb-pa .pbpa-ed-feature-text button,
+html[data-color-scheme="dark"] #pb-pa .pbpa-ed-icon-glyph,
+html[data-color-scheme="dark"] #pb-pa .pbpa-ed-tops button:not(:disabled):hover,
+html[data-color-scheme="dark"] #pbqeel .pbq-pres-tabs button[aria-pressed=true],
+html[data-color-scheme="dark"] .pbcat .pbcat-places-panel .pbcat-subforum a:is(:hover,:focus-visible){
+  color:#18231f!important;
+}
+
+/* Le footer natif reste complet, sans déplacement de liens ni suppression
+   des crédits. Le bloc droit peut revenir à la ligne sur petit écran. */
+body#blanktheme #bottom.links_bar{
+  box-sizing:border-box;max-width:100%;min-width:0;
+  line-height:1.75;overflow-wrap:anywhere;
+}
+body#blanktheme #bottom.links_bar>.right{
+  max-width:100%;min-width:0;white-space:normal;
+}
+@media(max-width:850px){
+  body#blanktheme #bottom.links_bar:not(:empty){
+    display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+  }
+  body#blanktheme #bottom.links_bar>.right{
+    float:none!important;align-self:stretch;text-align:left!important;
+  }
+  body#blanktheme #bottom.links_bar a{white-space:normal}
+}
+/* Raccourcis : autoriser le retour à la ligne sans élargir le rail. */
+body#blanktheme #pb-sidebar .pb-label{min-width:0;overflow-wrap:anywhere}
+body#blanktheme #pb-sidebar .pb-nav a{min-width:0}
+body#blanktheme #pb-sidebar #pb-favorites li>a{min-width:0;overflow-wrap:anywhere}
+
+/* Réduction volontaire du mouvement : seulement les composants identifiés.
+   Ne pas interrompre les scripts, carrousels ou événements de transition. */
+@media(prefers-reduced-motion:reduce){
+  html:has(body#blanktheme){scroll-behavior:auto!important}
+  body#blanktheme{transition-duration:.01ms!important;transition-delay:0ms!important;scroll-behavior:auto!important}
+  body#blanktheme :is(#pb-sidebar,#pb-pa,#pbqeel,.pbcat,#pb-forum-view,#pb-topic-view),
+  body#blanktheme :is(#pb-sidebar,#pb-pa,#pbqeel,.pbcat,#pb-forum-view,#pb-topic-view) :not(iframe){
+    transition-duration:.01ms!important;transition-delay:0ms!important;scroll-behavior:auto!important;
+  }
+  /* Uniquement l'animation de survol décorative identifiée. */
+  #pb-pa .pbpa-ed-tops button:not(:disabled):hover{transform:none!important}
+}
