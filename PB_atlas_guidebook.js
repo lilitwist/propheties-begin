@@ -2,7 +2,7 @@
 (function(){
 'use strict';
 const origin='https://lilitwist.github.io';
-const url=origin+'/propheties-begin/atlas-demetaura.html?v=20261221-154654-14f7a6';
+const url=origin+'/propheties-begin/atlas-demetaura.html?v=20261221-154719-b5c8c7';
 const data=window.PBGuideContent;
 if(!data||!Array.isArray(data.sections)){console.error('PB Atlas : contenus du guidebook indisponibles.');return;}
 const group=data.sections.find(g=>g.chapters.some(c=>c.key==='Territoires'));
