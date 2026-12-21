@@ -27,11 +27,11 @@
   /* 1C — Identité des clans : 6 couleurs de référence
      Les couleurs natives déclarées dans Forumactif restent prioritaires
      lorsque les modules les récupèrent directement. */
-  --pb-clan-tonnerre: #bbe000;
-  --pb-clan-riviere: #008ec2;
-  --pb-clan-vent: #0dbd00;
-  --pb-clan-ombre: #b0b0b0;
-  --pb-clan-solitaire: #fe67d6;
+  --pb-clan-tonnerre: #ba9b77;
+  --pb-clan-riviere: #88a5b8;
+  --pb-clan-vent: #759e7b;
+  --pb-clan-ombre: #806a8f;
+  --pb-clan-solitaire: #c79991;
   --pb-clan-domestique: #fca0fd;
 
   /* 1D — États fonctionnels : 3 couleurs */
@@ -174,3 +174,7 @@
   --backgroundbody: var(--pb-bg);
   --shadowBox: none;
 }
+
+/* PB 18.2.1 — Contraste des clans et synchronisation CB */
+:root { --pb-clan-text-share: 35%; }
+[data-color-scheme="dark"] { --pb-clan-text-share: 55%; }

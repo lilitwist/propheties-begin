@@ -1,4 +1,4 @@
-@import url("02-variables.css?v=1700");
+@import url("02-variables.css?v=1821");
 /* A c/c dans une nouvelle page HTML (voir tutoriel) */
 
 /* Structure de la CB */
@@ -684,4 +684,14 @@ html[data-pb-chatbox] #chatbox_messenger_form button.pb-cb-palette-trigger[aria-
 html[data-pb-chatbox] #chatbox_messenger_form button.pb-cb-palette-trigger .pb-cb-current-color{
  display:block!important;width:13px!important;height:13px!important;flex:0 0 13px!important;
  border-radius:3px;box-shadow:none!important;
+}
+
+/* PB 18.2.1 — Contraste des clans et synchronisation CB */
+html[data-pb-chatbox] #chatbox_members .chatbox-username[data-user][style*="--pb-cb-name-readable"],
+html[data-pb-chatbox] #chatbox > p:not(.pb-cb-own) .chatbox-username[data-user][style*="--pb-cb-name-readable"]{
+  color:var(--pb-cb-name-readable)!important;
+}
+html[data-pb-chatbox] #chatbox_members .chatbox-username[data-user][style*="--pb-cb-name-readable"] span[style*="color"],
+html[data-pb-chatbox] #chatbox > p:not(.pb-cb-own) .chatbox-username[data-user][style*="--pb-cb-name-readable"] span[style*="color"]{
+  color:inherit!important;
 }

@@ -3,7 +3,7 @@
 'use strict';
 if(window.PBChatbox)return;
 const VERSION='16.2.7';
-const CSS='https://lilitwist.github.io/propheties-begin/22-chatbox-interne.css?v=1700';
+const CSS='https://lilitwist.github.io/propheties-begin/22-chatbox-interne.css?v=1821';
 const FULL_URL='/#pb-chatbox-full';
 const fullMode=window.location.hash==='#pb-chatbox-full'||new URLSearchParams(window.location.search).get('pb-chatbox')==='full';
 const themeHex=(name,fallback)=>normalizeColor(getComputedStyle(document.documentElement).getPropertyValue('--pb-'+name))||fallback;
@@ -180,6 +180,26 @@ function attach(){
  }
  refreshTheme=()=>{
   theme=scheme();doc.documentElement.setAttribute('data-color-scheme',theme);
+  // PB 18.2.1 : l'iframe utilise les valeurs actives du forum, pas une palette autonome.
+  const sourcePalette=getComputedStyle(document.documentElement);
+  const targetPalette=doc.documentElement.style;
+  const paletteKeys=['light','dark'].flatMap(mode=>
+    ['bg','surface','soft','ink','muted','accent','line','deep-soft'].map(key=>'--pb-'+mode+'-'+key)
+  ).concat(['--pb-success','--pb-success-bright','--pb-danger']);
+  for(const key of paletteKeys){
+    const value=sourcePalette.getPropertyValue(key).trim();
+    if(value&&targetPalette.getPropertyValue(key).trim()!==value)targetPalette.setProperty(key,value);
+  }
+  // Contraste des pseudos natifs, uniquement quand une couleur inline est présente.
+  for(const el of doc.querySelectorAll(SELECTOR)){
+    if(el.closest('#chatbox > p.pb-cb-own'))continue;
+    const raw=el.style.color||el.querySelector('[style*="color"]')?.style.color||el.closest('.user')?.style.color;
+    const native=normalizeColor(raw);
+    if(!native){el.style.removeProperty('--pb-cb-name-readable');continue;}
+    const bg=themeHex(theme+'-soft','');
+    if(bg)el.style.setProperty('--pb-cb-name-readable',readable(native,bg));
+  }
+
   const value=selectedColor==='default'?defaultInk():selectedColor;
   const color=doc.querySelector('input[name="scolor"]');
   if(color&&color.value!==value)color.value=value;

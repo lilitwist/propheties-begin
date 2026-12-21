@@ -76,3 +76,41 @@ body#blanktheme #pb-sidebar #pb-favorites li>a{min-width:0;overflow-wrap:anywher
   /* Uniquement l'animation de survol décorative identifiée. */
   #pb-pa .pbpa-ed-tops button:not(:disabled):hover{transform:none!important}
 }
+
+/* PB 18.2.1 — Contraste des clans et synchronisation CB */
+#pb-profile-view .pf-name .page-title,#pb-profile-view .pf-name .page-title * {
+  color:color-mix(in srgb,var(--pf-clan) 55%,var(--pb-dark-ink))!important;
+}
+:is(#pb-mini-dialog,.wombat-aside.pb-mini-native.open) .pb-mini-name {
+  color:color-mix(in srgb,var(--mini-clan) 55%,var(--pb-dark-ink))!important;
+}
+#pb-topic-view .pm-name {
+  color:color-mix(in srgb,var(--pm-name-color,var(--pb-warning-bg)) 55%,var(--pb-dark-ink));
+}
+#pbqeel .pbq-total,#pbqeel .pbq-clans button:before{
+  color:color-mix(in srgb,var(--clan) var(--pb-clan-text-share),var(--pb-ink));
+}
+
+:where(a[href^="/u"].group-3,a[href^="/u"].group-3 span[style*="color"],a[href^="/u"] .group-3,a[href^="/u"] .group-3 span[style*="color"],a.usr_grp_clr[href="/g3"],a.usr_grp_clr[href^="/g3-"],a.usr_grp_clr[href="/g3"] span,a.usr_grp_clr[href^="/g3-"] span) {
+  color:color-mix(in srgb,var(--pb-clan-tonnerre) var(--pb-clan-text-share),var(--pb-ink))!important;
+}
+
+:where(a[href^="/u"].group-4,a[href^="/u"].group-4 span[style*="color"],a[href^="/u"] .group-4,a[href^="/u"] .group-4 span[style*="color"],a.usr_grp_clr[href="/g4"],a.usr_grp_clr[href^="/g4-"],a.usr_grp_clr[href="/g4"] span,a.usr_grp_clr[href^="/g4-"] span) {
+  color:color-mix(in srgb,var(--pb-clan-riviere) var(--pb-clan-text-share),var(--pb-ink))!important;
+}
+
+:where(a[href^="/u"].group-5,a[href^="/u"].group-5 span[style*="color"],a[href^="/u"] .group-5,a[href^="/u"] .group-5 span[style*="color"],a.usr_grp_clr[href="/g5"],a.usr_grp_clr[href^="/g5-"],a.usr_grp_clr[href="/g5"] span,a.usr_grp_clr[href^="/g5-"] span) {
+  color:color-mix(in srgb,var(--pb-clan-vent) var(--pb-clan-text-share),var(--pb-ink))!important;
+}
+
+:where(a[href^="/u"].group-6,a[href^="/u"].group-6 span[style*="color"],a[href^="/u"] .group-6,a[href^="/u"] .group-6 span[style*="color"],a.usr_grp_clr[href="/g6"],a.usr_grp_clr[href^="/g6-"],a.usr_grp_clr[href="/g6"] span,a.usr_grp_clr[href^="/g6-"] span) {
+  color:color-mix(in srgb,var(--pb-clan-ombre) var(--pb-clan-text-share),var(--pb-ink))!important;
+}
+
+:where(a[href^="/u"].group-7,a[href^="/u"].group-7 span[style*="color"],a[href^="/u"] .group-7,a[href^="/u"] .group-7 span[style*="color"],a.usr_grp_clr[href="/g7"],a.usr_grp_clr[href^="/g7-"],a.usr_grp_clr[href="/g7"] span,a.usr_grp_clr[href^="/g7-"] span) {
+  color:color-mix(in srgb,var(--pb-clan-solitaire) var(--pb-clan-text-share),var(--pb-ink))!important;
+}
+
+:where(a[href^="/u"].group-8,a[href^="/u"].group-8 span[style*="color"],a[href^="/u"] .group-8,a[href^="/u"] .group-8 span[style*="color"],a.usr_grp_clr[href="/g8"],a.usr_grp_clr[href^="/g8-"],a.usr_grp_clr[href="/g8"] span,a.usr_grp_clr[href^="/g8-"] span) {
+  color:color-mix(in srgb,var(--pb-clan-domestique) var(--pb-clan-text-share),var(--pb-ink))!important;
+}
