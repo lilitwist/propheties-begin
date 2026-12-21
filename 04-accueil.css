@@ -302,3 +302,25 @@
   }
 
 }
+
+/* Ajustement de la taille des portraits du staff */
+
+#pb-pa #pb-pa-staff .pbpa-avatar {
+  max-width: 90px;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 6;
+}
+
+#pb-pa #pb-pa-staff {
+  row-gap: 8px;
+}
+
+#pb-pa #pb-pa-staff button {
+  gap: 3px;
+  align-items: center;
+}
+
+#pb-pa #pb-pa-predefs {
+  margin-block: auto;
+}
