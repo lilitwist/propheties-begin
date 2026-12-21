@@ -526,7 +526,7 @@ html[data-pb-chatbox] body{height:100vh;min-height:0;margin:0;padding:0;border:0
 html[data-pb-chatbox] #chatbox_header{min-height:60px;padding:14px 20px;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--cb-line);background:var(--cb-soft)!important;color:var(--cb-ink)!important}
 html[data-pb-chatbox] h2.chatbox-title,html[data-pb-chatbox] h2.chatbox-title a{font:normal 28px/1.15 Georgia,serif!important;text-transform:none;color:var(--cb-ink)!important;letter-spacing:normal}
 html[data-pb-chatbox] #nb-users-connected{min-height:24px;min-width:24px;width:auto;aspect-ratio:auto;padding:0 6px!important;background:var(--neutralDarker);color:var(--cb-ink);font:12px system-ui,sans-serif}
-html[data-pb-chatbox] #chatbox_main_options{gap:7px;flex-wrap:wrap}
+html[data-pb-chatbox] #chatbox_main_options{gap:7px;}
 html[data-pb-chatbox] #chatbox_main_options a{font:550 12px system-ui,sans-serif!important;color:var(--cb-ink)!important}
 html[data-pb-chatbox] #chatbox_main_options a#chatbox_display_archives{border:1px solid var(--cb-line);border-radius:7px;padding:6px 9px;background:var(--cb-paper)}
 html[data-pb-chatbox] #chatbox_main_options span[id*="chatbox_option_"]{border:1px solid var(--cb-accent);background:var(--cb-accent)!important;color:var(--cb-on)!important;border-radius:7px;padding:6px 10px}

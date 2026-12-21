@@ -3,7 +3,7 @@
 'use strict';
 if(window.PBChatbox)return;
 const VERSION='16.2.7';
-const CSS='https://lilitwist.github.io/propheties-begin/22-chatbox-interne.css?v=73a92384d556fa075246';
+const CSS='https://lilitwist.github.io/propheties-begin/22-chatbox-interne.css?v=229fd15857ee98576d8a';
 const FULL_URL='/#pb-chatbox-full';
 const fullMode=window.location.hash==='#pb-chatbox-full'||new URLSearchParams(window.location.search).get('pb-chatbox')==='full';
 const themeHex=(name,fallback)=>normalizeColor(getComputedStyle(document.documentElement).getPropertyValue('--pb-'+name))||fallback;

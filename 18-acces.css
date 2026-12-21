@@ -20,7 +20,7 @@
 .pb14-gateway[data-pb-access="14.2.1"]>form,.pb14-gateway[data-pb-access="14.2.1"]>.inner,.pb14-gateway[data-pb-access="14.2.1"]>.content,.pb14-gateway[data-pb-access="14.2.1"]>.container{max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
 .pb14-gateway[data-pb-access="14.2.1"] fieldset{max-width:100%!important;min-width:0!important;box-sizing:border-box}
 .pb14-gateway[data-pb-access="14.2.1"] :is(h1,h2,h3).page-title,.pb14-gateway[data-pb-access="14.2.1"] legend{font:400 clamp(25px,3vw,34px)/1.2 Georgia,serif!important;color:var(--pb14-ink)!important;text-transform:none!important;text-align:left!important;background:none!important;border:0!important;margin:0 0 16px!important;padding:0!important}
-.pb14-gateway[data-pb-access="14.2.1"] .pb14-field{margin:14px 0!important;max-width:100%!important;min-width:0!important}
+.pb14-gateway[data-pb-access="14.2.1"] .pb14-field{max-width:100%!important;min-width:0!important}
 .pb14-gateway[data-pb-access="14.2.1"] .pb14-field>dt,.pb14-gateway[data-pb-access="14.2.1"] .pb14-field>dd{width:auto!important;max-width:100%!important;min-width:0!important;float:none!important;margin:0!important;padding:0!important;text-align:left!important}
 .pb14-gateway[data-pb-access="14.2.1"] .pb14-field>dt{margin-bottom:5px!important;font-weight:600}
 .pb14-gateway[data-pb-access="14.2.1"] :is(input[type=text],input[type=email],input[type=password],input[name=password]:not([type=hidden]),input[name=password_confirm]:not([type=hidden])){

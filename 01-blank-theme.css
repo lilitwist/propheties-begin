@@ -1918,9 +1918,9 @@ blockquote cite a {
 
 /* Bouton édition d'un champ de profil */
 .ajax-profil_edit {
-  cursor: pointer;
-  position: absolute;
-  top: 0;
+  
+  
+  
   left: 0px;
 }
 

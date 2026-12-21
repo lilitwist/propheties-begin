@@ -20,8 +20,8 @@
 #pbqeel .pbq-groupinfo{display:grid;grid-template-columns:1fr 1fr;gap:18px;border-block:var(--border);margin:16px 0;padding:14px 0;align-items:center}
 #pbqeel .pbq-groupinfo p{margin:5px 0 10px;line-height:1.5}
 #pbqeel .pbq-total{font:normal 27px Georgia,serif;color:var(--clan);margin:5px 0}
-#pbqeel .pbq-bar{display:flex;gap:3px;min-width:0;height:26px}
-#pbqeel .pbq-segment{min-width:0;padding:0!important;border:0;border-radius:4px;position:relative;background:var(--segment);cursor:help}
+#pbqeel .pbq-bar{display:flex;gap:3px;min-width:0;}
+#pbqeel .pbq-segment{min-width:0;border:0;border-radius:4px;position:relative;background:var(--segment);cursor:help}
 #pbqeel .pbq-segment:hover,#pbqeel .pbq-segment:focus-visible{outline:2px solid var(--textColor);z-index:2}
 #pbqeel .pbq-detail{min-height:17px;font-size:11px;margin-top:6px;overflow-wrap:anywhere}
 #pbqeel .pbq-bottom{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.55fr) minmax(0,1.2fr);gap:14px;align-items:stretch}
