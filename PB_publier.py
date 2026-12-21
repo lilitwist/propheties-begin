@@ -2,6 +2,7 @@
 """Publication du thème PB, depuis la racine du dépôt main."""
 import argparse
 import datetime
+import hashlib
 import json
 import re
 import secrets
@@ -10,12 +11,49 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+# Les dépendances sont traitées du fichier le plus profond vers son appelant.
 DEPENDENCIES = {
-    "PB_chatbox.js": "22-chatbox-interne.css",
     "22-chatbox-interne.css": "02-variables.css",
-    "PB_atlas_guidebook.js": "atlas-demetaura.html",
+    "PB_chatbox.js": "22-chatbox-interne.css",
     "atlas-demetaura.html": "02-variables.css",
+    "PB_atlas_guidebook.js": "atlas-demetaura.html",
 }
+
+def fingerprint(content):
+    return hashlib.sha256(content).hexdigest()[:20]
+
+def forum_css_sources():
+    # Le chargeur est la liste de référence : pas de deuxième liste à maintenir.
+    raw = (ROOT / "PB_loader.js").read_text(encoding="utf-8")
+    match = re.search(r"const css = \[(.*?)\];", raw, re.S)
+    if not match:
+        raise SystemExit("Liste CSS du chargeur introuvable.")
+    names = re.findall(r"'([\w.-]+\.css)'", match[1])
+    if not names or len(set(names)) != len(names):
+        raise SystemExit("Liste CSS du chargeur invalide.")
+    return names
+
+def build_css(names):
+    parts = ["/* Généré automatiquement par PB_publier.py. Modifier uniquement les sources. */"]
+    for name in names:
+        source = (ROOT / name).read_text(encoding="utf-8-sig")
+        # Ne pas concaténer une feuille dont les règles dépendent de son
+        # emplacement en début de fichier, ou dont une accolade reste ouverte.
+        clean = re.sub(r"/\*[\s\S]*?\*/|\"(?:\\.|[^\"\\])*\"|'(?:\\.|[^'\\])*'", "", source)
+        if re.search(r"@(?:import|charset|namespace)\b", clean, re.I):
+            print("CSS individuel : règle spéciale dans", name)
+            return None
+        depth = 0
+        for char in clean:
+            if char == "{": depth += 1
+            if char == "}":
+                depth -= 1
+                if depth < 0: break
+        if depth != 0 or "/*" in clean:
+            print("CSS individuel : séparation nécessaire pour", name)
+            return None
+        parts.extend([f"/* ===== {name} ===== */", source])
+    return ("\n\n".join(parts) + "\n").encode("utf-8")
 
 def git(*args, capture=False):
     return subprocess.run(["git", *args], cwd=ROOT, check=True,
@@ -98,7 +136,11 @@ def prepare():
         # Seules les références de ressources connues sont modifiées.
         pattern = re.compile(re.escape(target) + r"(?:\?v=[\w.-]+)?(?=[\"'])")
         old = path.read_bytes()
-        new, count = pattern.subn(lambda m: target + "?v=" + version, old.decode("utf-8"))
+        target_path = ROOT / target
+        if not target_path.is_file():
+            raise SystemExit(f"Dépendance absente : {target}")
+        target_bytes = changes.get(target_path, target_path.read_bytes())
+        new, count = pattern.subn(lambda m: target + "?v=" + fingerprint(target_bytes), old.decode("utf-8"))
         if not count:
             raise SystemExit(f"Référence {target} introuvable dans {filename}. Arrêt sans modification.")
         changes[path] = new.encode("utf-8")
@@ -106,9 +148,23 @@ def prepare():
     if shutil.which("node"):
         for path in ROOT.glob("*.js"):
             subprocess.run(["node", "--check", str(path)], check=True)
+    names = forum_css_sources()
+    bundle = build_css(names)
+    if bundle is not None:
+        changes[ROOT / "PB_forum.css"] = bundle
+    # Une ressource inchangée conserve exactement la même URL, même après
+    # une publication du staff. Les sources restent accessibles séparément.
+    files = set(ROOT.glob("*.js")) | set(ROOT.glob("*.css")) | set(changes)
+    assets = {path.name: fingerprint(changes.get(path, path.read_bytes() if path.exists() else b""))
+              for path in sorted(files)}
     for path, content in changes.items():
-        path.write_bytes(content)
-    (ROOT / "version.json").write_text(json.dumps({"version": version}, indent=2) + "\n", encoding="utf-8")
+        if not path.exists() or path.read_bytes() != content:
+            path.write_bytes(content)
+    manifest = {"version": version, "assets": assets}
+    if bundle is not None:
+        manifest["bundle"] = "PB_forum.css"
+        print(f"CSS regroupé : {len(names)} sources -> 1 feuille ({len(bundle)} octets).", flush=True)
+    (ROOT / "version.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print("Version préparée :", version, flush=True)
     return version
 

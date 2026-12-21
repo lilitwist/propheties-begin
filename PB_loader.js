@@ -1,4 +1,4 @@
-/* Prophecies Begin — chargeur central, phase 18.4 */
+/* Prophecies Begin — chargeur central, phase 19.2 */
 (function () {
   'use strict';
   if (window.PBLoadScope) return;
@@ -21,7 +21,17 @@
     'PB_navigation-fixe.js','PB_chatbox.js'
   ];
   const guideJS = ['guidebook-content.js','PB_atlas_guidebook.js','PB_guidebook.js'];
-  const state = { version: null, source: 'waiting', scopes: {}, resources: {} };
+  const state = { version: null, source: 'waiting', scopes: {}, resources: {}, bundle: 'not-requested' };
+  let manifest = {};
+  const validVersion = v => typeof v === 'string' && /^[\w.-]{1,80}$/.test(v);
+  function acceptManifest(data) {
+    if (!data || !validVersion(data.version)) throw Error('Version invalide');
+    manifest = data;
+    state.version = data.version;
+  }
+  function reveal() {
+    if (typeof window.PBReveal === 'function') window.PBReveal();
+  }
   const assets = new Map(), scopes = new Map();
   const ready = new Promise(resolve => {
     if (document.readyState === 'loading') {
@@ -32,19 +42,24 @@
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 5000);
     try {
-      const response = await fetch(base + 'version.json?check=' + Date.now(),
-        {cache:'no-store', signal:controller.signal});
-      if (!response.ok) throw Error('HTTP ' + response.status);
-      const data = await response.json();
-      if (typeof data.version !== 'string' || !/^[\w.-]{1,80}$/.test(data.version)) {
-        throw Error('Version invalide');
-      }
-      state.version = data.version;
+      const data = window.PBManifestRequest
+        ? await window.PBManifestRequest
+        : await fetch(base + 'version.json', {cache:'no-cache', signal:controller.signal})
+          .then(response => { if (!response.ok) throw Error('HTTP ' + response.status); return response.json(); });
+      acceptManifest(data);
       state.source = 'version.json';
+      try { sessionStorage.setItem('pb-manifest-192', JSON.stringify(data)); } catch {}
     } catch (error) {
-      state.version = 'fallback-' + Date.now();
-      state.source = 'fallback';
-      console.warn('[PB Loader] version.json indisponible : chargement sans cache.', error);
+      // Un manifeste précédent ne sert qu'en cas d'échec réseau.
+      try {
+        acceptManifest(JSON.parse(sessionStorage.getItem('pb-manifest-192')));
+        state.source = 'cached-fallback';
+      } catch {
+        manifest = {};
+        state.version = 'fallback-' + Date.now();
+        state.source = 'fallback';
+      }
+      console.warn('[PB Loader] version.json indisponible : mode de secours.', error);
     } finally { clearTimeout(timer); }
     return state.version;
   })();
@@ -54,7 +69,8 @@
     const promise = new Promise(resolve => {
       const isCSS = name.endsWith('.css');
       const el = document.createElement(isCSS ? 'link' : 'script');
-      const url = base + name + '?v=' + encodeURIComponent(v);
+      const key = manifest.assets?.[name];
+      const url = base + name + '?v=' + encodeURIComponent(validVersion(key) ? key : v);
       const duplicate = [...document.querySelectorAll('link[href],script[src]')].find(node => {
         try {
           const u = new URL(node.href || node.src, location.href);
@@ -69,11 +85,19 @@
       }
       state.resources[name] = 'loading';
       el.dataset.pbResource = name;
-      el.onload = () => { state.resources[name] = 'ready'; resolve(true); };
+      let settled = false;
+      const timer = setTimeout(() => { if (isCSS) el.remove(); finish(false); }, 12000);
+      function finish(ok) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        state.resources[name] = ok ? 'ready' : 'error';
+        resolve(ok);
+      }
+      el.onload = () => finish(true);
       el.onerror = () => {
-        state.resources[name] = 'error';
+        finish(false);
         console.error('[PB Loader] Ressource inaccessible : ' + url);
-        resolve(false);
       };
       if (isCSS) {
         el.rel = 'stylesheet'; el.href = url;
@@ -97,14 +121,32 @@
     const task = (async () => {
       const v = await version;
       if (scope === 'guidebook' && scopes.has('forum')) await scopes.get('forum');
-      const styles = scope === 'forum' ? css : ['02-variables.css','07-guidebook.css'];
       const scripts = scope === 'forum' ? js : guideJS;
-      const styleResults = await Promise.all(styles.map(name => asset(name,v,anchor)));
+      let styleResults;
+      if (scope === 'forum') {
+        // Un seul CSS, construit à partir des sources, dans le même ordre.
+        const hasLegacyCSS = [...document.querySelectorAll('link[href]')].some(node => {
+          try { const u = new URL(node.href, location.href); return css.some(name => u.origin + u.pathname === base + name); }
+          catch { return false; }
+        });
+        if (manifest.bundle === 'PB_forum.css' && validVersion(manifest.assets?.['PB_forum.css']) && !hasLegacyCSS) {
+          const loaded = await asset('PB_forum.css',v,anchor);
+          state.bundle = loaded ? 'ready' : 'fallback';
+          styleResults = loaded ? [true] : await Promise.all(css.map(name => asset(name,v,anchor)));
+        } else {
+          state.bundle = 'individual';
+          styleResults = await Promise.all(css.map(name => asset(name,v,anchor)));
+        }
+      } else {
+        const styles = state.bundle === 'ready' ? ['07-guidebook.css'] : ['02-variables.css','07-guidebook.css'];
+        styleResults = await Promise.all(styles.map(name => asset(name,v,anchor)));
+      }
       await ready;
-      // La configuration doit être disponible avant l'initialisation des modules.
-      const configResults = scope === 'forum' ? [await asset('PB_config.js',v,anchor)] : [];
-      const scriptResults = await Promise.all(scripts.map(name => asset(name,v,anchor)));
-      const ok = [...styleResults,...configResults,...scriptResults].every(Boolean) && (scope !== "forum" || window.PBConfig?.schema === 1);
+      // Toutes les dépendances gardent leur ordre d'exécution. La configuration
+      // est insérée en premier, mais téléchargée en parallèle des modules.
+      const names = scope === 'forum' ? ['PB_config.js', ...scripts] : scripts;
+      const scriptResults = await Promise.all(names.map(name => asset(name,v,anchor)));
+      const ok = [...styleResults,...scriptResults].every(Boolean) && (scope !== "forum" || window.PBConfig?.schema === 1);
       state.scopes[scope] = ok ? 'ready' : 'check';
       return ok;
     })().catch(error => {
@@ -112,6 +154,10 @@
       console.error('[PB Loader]', error);
       return false;
     });
+    function maybeReveal() {
+      if (!Object.values(state.scopes).includes('loading')) reveal();
+    }
+    task.then(maybeReveal, maybeReveal);
     scopes.set(scope, task);
     return task;
   }
@@ -119,7 +165,7 @@
     diagnostic() {
       const values = Object.values(state.resources);
       return {
-        version: state.version, source: state.source,
+        version: state.version, source: state.source, bundle: state.bundle,
         forum: state.scopes.forum || 'not-requested',
         guidebook: state.scopes.guidebook || 'not-requested',
         config: window.PBConfig?.schema === 1 ? 'ready' : (state.scopes.forum ? 'fallback' : 'not-requested'),
