@@ -76,7 +76,7 @@ function init(){
  applyGroup(neutral);
  const activeAvatar=window._userdata?.avatar; if(typeof activeAvatar==='string'){const d=new DOMParser().parseFromString(activeAvatar,'text/html');const a=d.querySelector('img[src]')?.getAttribute('src');if(a){image(portrait,a);image(mini,a)}}
  (async()=>{if(!uid)return;let primary=null;
-  try{const r=await fetch('/u'+uid,{credentials:'same-origin',cache:'no-cache'}),u=localURL(r.url||'/u'+uid);if(!r.ok||!u||u.pathname.match(/^\/u(\d+)(?:$|[/-])/)?.[1]!==uid)throw Error('Profil indisponible');
+  try{const r=await (window.PBRequetes?.get || window.fetch.bind(window))('/u'+uid,{credentials:'same-origin',cache:'no-cache'}),u=localURL(r.url||'/u'+uid);if(!r.ok||!u||u.pathname.match(/^\/u(\d+)(?:$|[/-])/)?.[1]!==uid)throw Error('Profil indisponible');
    const doc=new DOMParser().parseFromString(await r.text(),'text/html'),p=doc.querySelector('#pb-profile-view');if(p){
    const f=(...keys)=>[...p.querySelectorAll('.profile_field')].find(row=>keys.includes(norm(row.querySelector('label')?.textContent)))?.querySelector('field .field_uneditable,field'),rank=clean(p.querySelector('#pb-pf-native-rank')?.textContent),ic=f('iconedupersonnage'),av=p.querySelector('#user_avatar img[src]')?.getAttribute('src');
    image(portrait,av);image(mini,ic?.querySelector('img[src]')?.getAttribute('src')||av);

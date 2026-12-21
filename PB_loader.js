@@ -13,7 +13,7 @@
   ];
   // L'API des groupes doit exister avant l'initialisation des autres modules.
   const js = [
-    'PB_groupes.js','PB_sujets.js','PB_navigation-laterale.js','PB_accueil.js',
+    'PB_requetes.js','PB_groupes.js','PB_sujets.js','PB_navigation-laterale.js','PB_accueil.js',
     'PB_qeel.js','PB_categories.js','PB_persistance-navigation.js',
     'PB_messages.js','PB_profils.js','PB_miniprofils.js','PB_membres.js',
     'PB_messagerie.js','PB_registre.js','PB_clans.js','PB_redaction.js',

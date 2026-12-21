@@ -30,7 +30,7 @@ const grid=Q('#md-list'),pages=Q('#md-pages'),progress=Q('#md-progress'),selects
 const native=Q('#md-native'),nativePages=Q('#md-native-pagination');
 function add(list){for(const m of list)if(!records.has(m.id))records.set(m.id,m);members=[...records.values()];}
 async function read(u){
- const r=await fetch(u.href,{credentials:'same-origin',cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);
+ const r=await (window.PBRequetes?.get || window.fetch.bind(window))(u.href,{credentials:'same-origin',cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);
  const final=url(r.url||u.href,true);if(!final)throw Error('Redirection hors forum');
  return {doc:new DOMParser().parseFromString(await r.text(),'text/html'),base:final.href};
 }

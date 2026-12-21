@@ -225,7 +225,7 @@ function start(){
   (async()=>{
    let primary=null;
    try{
-    const response=await fetch('/u'+id,{credentials:'same-origin',cache:'no-cache'});
+    const response=await (window.PBRequetes?.get || window.fetch.bind(window))('/u'+id,{credentials:'same-origin',cache:'no-cache'});
     const final=url(response.url||'/u'+id,true);
     if(!response.ok||!final||final.pathname.match(/^\/u(\d+)(?:$|[/-])/)?.[1]!==id)throw Error('Profil indisponible');
     const doc=new DOMParser().parseFromString(await response.text(),'text/html'),profile=doc.querySelector('#pb-profile-view');

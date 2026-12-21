@@ -28,7 +28,7 @@ const initials=n=>n.split(/\s+/).slice(0,2).map(p=>p[0]||'').join('').toUpperCas
 // Lecture strictement limitée à des pages de profil ou à la liste des membres, jamais /privmsg.
 async function read(u){
  if(!u||u.origin!==location.origin||(!isProfile(u)&&u.pathname!=='/memberlist'))throw Error('URL non autorisée');
- const r=await fetch(u.href,{credentials:'same-origin',cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);
+ const r=await (window.PBRequetes?.get || window.fetch.bind(window))(u.href,{credentials:'same-origin',cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);
  const final=url(r.url||u.href,true);if(!final||(!isProfile(final)&&final.pathname!=='/memberlist'))throw Error('Redirection non autorisée');
  return {doc:new DOMParser().parseFromString(await r.text(),'text/html'),base:final.href};
 }

@@ -31,7 +31,7 @@ function rows(doc,base){
  return list;
 }
 function merge(records,list){for(const m of list){const old=records.get(m.id);if(!old)records.set(m.id,m);else{old.moderator ||= m.moderator;old.mp ||= m.mp;old.primary ||= m.primary;}}}
-async function read(u){const r=await fetch(u.href,{credentials:'same-origin',cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);const final=url(r.url||u.href,true);if(!final)throw Error('Redirection externe');return {doc:new DOMParser().parseFromString(await r.text(),'text/html'),base:final.href,final};}
+async function read(u){const r=await (window.PBRequetes?.get || window.fetch.bind(window))(u.href,{credentials:'same-origin',cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);const final=url(r.url||u.href,true);if(!final)throw Error('Redirection externe');return {doc:new DOMParser().parseFromString(await r.text(),'text/html'),base:final.href,final};}
 function readProfile(doc,m,base){
  const p=doc.querySelector('#pb-profile-view');if(!p)throw Error('Profil simple non accessible');
  const fields=new Map();

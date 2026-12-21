@@ -21,7 +21,7 @@
  function groupId(u){return u?.pathname.match(/^\/g(\d+)(?:$|-|p\d+)/)?.[1]||(u?.pathname==='/groupcp'?u.searchParams.get('g'):null);}
  function readColor(node){const color=node?.style?.color;return color&&CSS.supports('color',color)?color:null;}
  async function readPage(path){const u=local(path);if(!u)throw Error('Adresse externe');
-  const r=await fetch(u.href,{credentials:'same-origin',cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);
+  const r=await (window.PBRequetes?.get || window.fetch.bind(window))(u.href,{credentials:'same-origin',cache:'no-cache'});if(!r.ok)throw Error('HTTP '+r.status);
   const final=local(r.url||u.href);if(!final)throw Error('Redirection externe');
   return {doc:new DOMParser().parseFromString(await r.text(),'text/html'),url:final.href};
  }

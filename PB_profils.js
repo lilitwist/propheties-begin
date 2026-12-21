@@ -31,7 +31,7 @@ async function loadRecent(root,target,href){
  if(!href){target.textContent='La liste des sujets n’est pas accessible pour ce profil.';root.dataset.pfTopics='unavailable';return;}
  try{
   const u=safeUrl(href,true);if(!u||!/^\/sta\//.test(u.pathname))throw Error('Lien de recherche non reconnu');
-  const r=await fetch(u.href,{credentials:'same-origin',cache:'no-cache'});if(!r.ok||!safeUrl(r.url||u.href,true))throw Error('Recherche inaccessible');
+  const r=await (window.PBRequetes?.get || window.fetch.bind(window))(u.href,{credentials:'same-origin',cache:'no-cache'});if(!r.ok||!safeUrl(r.url||u.href,true))throw Error('Recherche inaccessible');
   const doc=new DOMParser().parseFromString(await r.text(),'text/html'),rows=recentRows(doc);
   target.replaceChildren();
   if(!rows.length){
@@ -51,7 +51,7 @@ async function recoverAvatar(root,avatar,id,name,postsHref,topicsHref){
  root.dataset.pfAvatar='pending';
  function apply(src,method){const u=safeUrl(src);if(!u)return false;const img=el('img');img.src=u.href;img.alt='Avatar de '+name;img.addEventListener('load',()=>{avatar.querySelector('.pf-initials')?.remove();root.dataset.pfAvatar=method},{once:true});img.addEventListener('error',()=>{img.remove();root.dataset.pfAvatar='unavailable'},{once:true});avatar.append(img);return true;}
  function member(a){return a&&safeUrl(a.getAttribute('href'),true)?.pathname.match(/^\/u(\d+)(?:$|[/-])/)?.[1]===String(id);}
- async function read(href){const u=safeUrl(href,true);if(!u)throw Error('Adresse non locale');const r=await fetch(u.href,{credentials:'same-origin',cache:'no-cache'});if(!r.ok||!safeUrl(r.url||u.href,true))throw Error('Page inaccessible');return new DOMParser().parseFromString(await r.text(),'text/html');}
+ async function read(href){const u=safeUrl(href,true);if(!u)throw Error('Adresse non locale');const r=await (window.PBRequetes?.get || window.fetch.bind(window))(u.href,{credentials:'same-origin',cache:'no-cache'});if(!r.ok||!safeUrl(r.url||u.href,true))throw Error('Page inaccessible');return new DOMParser().parseFromString(await r.text(),'text/html');}
  if(!id){root.dataset.pfAvatar='unavailable';return;}
  // Avatar du compte actif uniquement s'il s'agit bien du profil consulté.
  const me=window._userdata;
@@ -113,7 +113,7 @@ async function findAccount(name){
  const promise=(async()=>{
   try{
    const url=new URL('/memberlist',location.origin);url.searchParams.set('username',name);
-   const response=await fetch(url.href,{credentials:'same-origin',cache:'no-cache'});
+   const response=await (window.PBRequetes?.get || window.fetch.bind(window))(url.href,{credentials:'same-origin',cache:'no-cache'});
    if(!response.ok||!safeUrl(response.url||url.href,true))return null;
    const doc=new DOMParser().parseFromString(await response.text(),'text/html'),found=new Set();
    // Ne jamais se rabattre sur un pseudo ressemblant ou un autre membre.

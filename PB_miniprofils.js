@@ -168,7 +168,7 @@ async function recoverNativeAvatar(data,signal){
  }
  async function read(raw){
   const u=url(raw,true);if(!u||signal.aborted)throw Error('Adresse inaccessible');
-  const r=await fetch(u.href,{credentials:'same-origin',cache:'no-cache',signal});
+  const r=await (window.PBRequetes?.get || window.fetch.bind(window))(u.href,{credentials:'same-origin',cache:'no-cache',signal});
   if(!r.ok||!url(r.url||u.href,true))throw Error('Page inaccessible');
   return new DOMParser().parseFromString(await r.text(),'text/html');
  }
@@ -364,7 +364,7 @@ async function openUser(rawId,triggerElement){
  if(!dialog.open)dialog.showModal();
  dialog.querySelector('.pb-mini-close').focus({preventScroll:true});
  try{
-  const response=await fetch(href.href,{credentials:'same-origin',cache:'no-cache',signal:controller.signal});
+  const response=await (window.PBRequetes?.get || window.fetch.bind(window))(href.href,{credentials:'same-origin',cache:'no-cache',signal:controller.signal});
   if(!response.ok||!profileLink(response.url||href.href))throw Error('Profil inaccessible');
   const doc=new DOMParser().parseFromString(await response.text(),'text/html');
   const source=doc.querySelector('#wombat');const data=source?.parentElement?readNative(source.parentElement):null;
