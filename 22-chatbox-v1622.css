@@ -1,7 +1,0 @@
-/* PB 16.2.2 — conteneur externe. Le contenu est isolé dans l'object natif. */
-body#blanktheme #frame_chatbox{--pb-cb-version:16.2.2;position:relative;box-sizing:border-box;width:100%;height:620px;min-height:400px;max-height:85vh;resize:vertical;overflow:hidden;border:1px solid #c4cbbd;border-radius:24px 8px 24px 8px;background:#f8f6f0}
-body#blanktheme #frame_chatbox[hidden]{display:none!important}
-[data-color-scheme=dark] body#blanktheme #frame_chatbox{border-color:#4c5d50;background:#25332d}
-body#blanktheme #frame_chatbox>object,body#blanktheme #frame_chatbox>iframe{display:block;width:100%!important;height:100%!important;min-height:0!important;border:0}
-body#blanktheme #frame_chatbox.pb-cb-loading::after{content:"Chargement de la Chatbox…";position:absolute;inset:0;display:grid;place-items:center;background:inherit;color:inherit;pointer-events:none}
-@media(max-width:720px){body#blanktheme #frame_chatbox{height:690px;max-height:none;resize:none}}
