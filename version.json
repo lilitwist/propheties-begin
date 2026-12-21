@@ -1,5 +1,5 @@
 {
-  "version": "20261221-173419-6da72a",
+  "version": "20261221-173802-8eecb8",
   "assets": {
     "01-blank-theme.css": "b4c3e26f9db0cb444d5e",
     "02-variables.css": "aaa6e0cc0ccb3660506b",
@@ -31,7 +31,7 @@
     "PB_categories.js": "112cabac0684c8291d5c",
     "PB_chatbox.js": "dde8eca141b3475ec717",
     "PB_clans.js": "db9d897b2c7af0c55eb2",
-    "PB_config.js": "5b452a7f5f060bc0b56b",
+    "PB_config.js": "d04689f9521e49b1f2c4",
     "PB_finitions.js": "77a83ad7ee0d8ffb9ac6",
     "PB_forum.css": "f2840e09f21154cb7f10",
     "PB_groupes.js": "5384b3373f9686ce429f",
@@ -45,7 +45,7 @@
     "PB_navigation-laterale.js": "35642142acd667131b4e",
     "PB_persistance-navigation.js": "fd4577215778927f056d",
     "PB_profils.js": "5034d1022e6beebdf566",
-    "PB_qeel.js": "0dea339a30539276578f",
+    "PB_qeel.js": "914362d3500d2cfd1e5a",
     "PB_redaction-finitions.js": "a4f4e6182f9ab39ac34a",
     "PB_redaction.js": "76e2a7d7f287c51fdd1a",
     "PB_registre.js": "9181f6a6a3b93328711c",

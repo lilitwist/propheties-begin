@@ -1,4 +1,4 @@
-/* PB 19 — Configuration éditoriale. Ne pas mettre de données privées. */
+/* PB — Configuration éditoriale. */
 window.PBConfig = {
   "schema": 1,
   "links": {
@@ -140,36 +140,6 @@ window.PBConfig = {
     "demonstration": true,
     "clans": [
       {
-        "name": "Demetauriens",
-        "short": "Demetauriens",
-        "color": "var(--pb-clan-neutral)",
-        "description": "",
-        "ranks": {},
-        "sex": {},
-        "customDescription": ""
-      },
-      {
-        "name": "Clan de la Rivière",
-        "short": "Rivière",
-        "color": "var(--pb-demo-riviere)",
-        "description": "Les eaux et les berges du territoire.",
-        "ranks": {
-          "Chef": 1,
-          "Lieutenant": 1,
-          "Guérisseurs": 1,
-          "Guerriers": 13,
-          "Apprentis": 5,
-          "Chatons": 4,
-          "Anciens": 2,
-          "Reines": 1
-        },
-        "sex": {
-          "Femelles": 15,
-          "Mâles": 13
-        },
-        "customDescription": ""
-      },
-      {
         "name": "Clan du Tonnerre",
         "short": "Tonnerre",
         "color": "var(--pb-demo-tonnerre)",
@@ -212,6 +182,27 @@ window.PBConfig = {
         "customDescription": ""
       },
       {
+        "name": "Clan de la Rivière",
+        "short": "Rivière",
+        "color": "var(--pb-demo-riviere)",
+        "description": "Les eaux et les berges du territoire.",
+        "ranks": {
+          "Chef": 1,
+          "Lieutenant": 1,
+          "Guérisseurs": 1,
+          "Guerriers": 13,
+          "Apprentis": 5,
+          "Chatons": 4,
+          "Anciens": 2,
+          "Reines": 1
+        },
+        "sex": {
+          "Femelles": 15,
+          "Mâles": 13
+        },
+        "customDescription": ""
+      },
+      {
         "name": "Clan du Vent",
         "short": "Vent",
         "color": "var(--pb-demo-vent)",
@@ -233,18 +224,18 @@ window.PBConfig = {
         "customDescription": ""
       },
       {
-        "name": "Chats Domestiques",
-        "short": "Domestiques",
-        "color": "var(--pb-clan-domestique)",
+        "name": "Solitaires",
+        "short": "Solitaire",
+        "color": "var(--pb-clan-solitaire)",
         "description": "",
         "ranks": {},
         "sex": {},
         "customDescription": ""
       },
       {
-        "name": "Solitaires",
-        "short": "Solitaires",
-        "color": "var(--pb-clan-solitaire)",
+        "name": "Chats Domestiques",
+        "short": "Domestique",
+        "color": "var(--pb-clan-domestique)",
         "description": "",
         "ranks": {},
         "sex": {},
