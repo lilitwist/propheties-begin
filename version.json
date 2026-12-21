@@ -1,5 +1,5 @@
 {
-  "version": "20261221-160900-77949f",
+  "version": "20261221-161744-a2744b",
   "assets": {
     "01-blank-theme.css": "0460f77fcfe9343839d2",
     "02-variables.css": "aaa6e0cc0ccb3660506b",
@@ -36,7 +36,7 @@
     "PB_forum.css": "bdd65eaef0c155cb9c32",
     "PB_groupes.js": "ffc778e2ffb8dd459d8e",
     "PB_guidebook.js": "e99c005717dba86ae84e",
-    "PB_loader.js": "b813b4b2d01db185584a",
+    "PB_loader.js": "966efccf4dcde37f954d",
     "PB_membres.js": "726705c61d5a2173ed5c",
     "PB_messagerie.js": "b5b0d337f9c7758f721b",
     "PB_messages.js": "0f86a2bb46bc9362c352",

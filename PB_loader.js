@@ -142,7 +142,12 @@
         styleResults = await Promise.all(styles.map(name => asset(name,v,anchor)));
       }
       await ready;
-      // Toutes les dépendances gardent leur ordre d'exécution. La configuration
+
+if (styleResults.every(Boolean) && (scope === "guidebook" || !scopes.has("guidebook"))) {
+  reveal();
+}
+
+// Toutes les dépendances gardent leur ordre d'exécution. La configuration
       // est insérée en premier, mais téléchargée en parallèle des modules.
       const names = scope === 'forum' ? ['PB_config.js', ...scripts] : scripts;
       const scriptResults = await Promise.all(names.map(name => asset(name,v,anchor)));
