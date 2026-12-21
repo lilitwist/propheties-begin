@@ -1,85 +1,178 @@
 /* PB 17 — SEUL fichier de palette générale. Modifier les 12 valeurs ci-dessous. */
+/* ==========================================================================
+   PROPHETIES BEGIN — PHASE 17.1
+   PALETTE CENTRALISÉE : 25 COULEURS INDÉPENDANTES
+   Modifier seulement la partie 1 pour personnaliser le forum.
+   Les noms des variables techniques sont conservés pour la compatibilité.
+   ========================================================================== */
+
 :root {
-  --pb-light-bg: #e4e6dc;
-  --pb-light-surface: #f8f6f0;
-  --pb-light-soft: #e1e4d9;
-  --pb-light-ink: #293b33;
-  --pb-light-muted: #59695e;
-  --pb-light-accent: #3f594b;
+
+  /* ========================================================================
+     PARTIE 1 — PERSONNALISATION
+     ======================================================================== */
+
+  /* 1A — Mode clair : 6 couleurs */
+  --pb-light-bg: #e4e6dc;       /* Fond général */
+  --pb-light-surface: #f8f6f0;  /* Cartes et panneaux */
+  --pb-light-soft: #e1e4d9;     /* Champs et surfaces secondaires */
+  --pb-light-ink: #293b33;      /* Texte principal */
+  --pb-light-muted: #59695e;    /* Texte secondaire */
+  --pb-light-accent: #3f594b;   /* Accent et actions */
+
+  /* 1B — Mode sombre : 6 couleurs */
   --pb-dark-bg: #18231f;
   --pb-dark-surface: #25332d;
   --pb-dark-soft: #303f36;
   --pb-dark-ink: #e7e9df;
   --pb-dark-muted: #b9c9b9;
   --pb-dark-accent: #a9c5a5;
-  /* Teintes dérivées : aucune nouvelle couleur de thème à saisir. */
-  --pb-light-line: color-mix(in srgb, var(--pb-light-soft) 77%, var(--pb-light-muted));
-  --pb-dark-line: color-mix(in srgb, var(--pb-dark-soft) 76%, var(--pb-dark-muted));
-  --pb-art-high: color-mix(in srgb, var(--pb-dark-accent) 72%, var(--pb-light-muted));
-  --pb-art-mid: color-mix(in srgb, var(--pb-dark-accent) 44%, var(--pb-light-accent));
-  --pb-art-low: color-mix(in srgb, var(--pb-light-accent) 74%, var(--pb-dark-bg));
-  --pb-art-deep: color-mix(in srgb, var(--pb-light-ink) 50%, var(--pb-dark-bg));
-  --pb-art-moon: color-mix(in srgb, var(--pb-light-surface) 60%, var(--pb-dark-muted));
-  --pb-art-fog: color-mix(in srgb, var(--pb-light-soft) 50%, var(--pb-dark-muted));
-  --pb-light-deep-soft: color-mix(in srgb, var(--pb-light-soft) 90%, var(--pb-light-muted));
-  --pb-dark-deep-soft: color-mix(in srgb, var(--pb-dark-soft) 90%, var(--pb-dark-muted));
-  --pb-clan-neutral: color-mix(in srgb, var(--pb-dark-accent) 78%, var(--pb-light-muted));
-  /* Exceptions : états, couleurs identitaires et données de démonstration. */
-  --pb-success: #528063;
-  --pb-success-bright: #a4cc9d;
-  --pb-danger: #b14b35;
-  --pb-danger-bright: #b97876;
-  --pb-warning: #c59162;
-  --pb-warning-bg: #f2e4c9;
+
+  /* 1C — Identité des clans : 6 couleurs de référence
+     Les couleurs natives déclarées dans Forumactif restent prioritaires
+     lorsque les modules les récupèrent directement. */
   --pb-clan-tonnerre: #bbe000;
   --pb-clan-riviere: #008ec2;
   --pb-clan-vent: #0dbd00;
   --pb-clan-ombre: #b0b0b0;
   --pb-clan-solitaire: #fe67d6;
   --pb-clan-domestique: #fca0fd;
-  --pb-demo-tonnerre: #b08a51;
-  --pb-demo-riviere: #7398a5;
-  --pb-demo-vent: #9aa66b;
-  --pb-demo-ombre: #9481aa;
+
+  /* 1D — États fonctionnels : 3 couleurs */
+  --pb-success: #528063;
+  --pb-danger: #b14b35;
+  --pb-warning: #c59162;
+
+  /* 1E — Palette secondaire commune : 4 couleurs
+     Graphiques, statistiques, démonstrations et zones de l'atlas. */
+  --pb-data-ochre: #b08a51;
+  --pb-data-slate: #7398a5;
+  --pb-data-sage: #9aa66b;
+  --pb-data-mauve: #9481aa;
+
+  /* 1F — Dimensions générales déjà utilisées (inchangées) */
+  --pb-width: 1100px;
+  --pb-rail: 64px;
+  --pb-open: 248px;
+
+
+  /* ========================================================================
+     PARTIE 2 — FONCTIONNEMENT AUTOMATIQUE
+     Ne pas modifier pendant une personnalisation standard.
+     ======================================================================== */
+
+  /* 2A — Teintes d'interface dérivées */
+  --pb-light-line: color-mix(in srgb, var(--pb-light-soft) 77%, var(--pb-light-muted));
+  --pb-dark-line: color-mix(in srgb, var(--pb-dark-soft) 76%, var(--pb-dark-muted));
+  --pb-light-deep-soft: color-mix(in srgb, var(--pb-light-soft) 90%, var(--pb-light-muted));
+  --pb-dark-deep-soft: color-mix(in srgb, var(--pb-dark-soft) 90%, var(--pb-dark-muted));
+  --pb-clan-neutral: color-mix(in srgb, var(--pb-dark-accent) 78%, var(--pb-light-muted));
+
+  /* 2B — Dégradés et illustrations du thème */
+  --pb-art-high: color-mix(in srgb, var(--pb-dark-accent) 72%, var(--pb-light-muted));
+  --pb-art-mid: color-mix(in srgb, var(--pb-dark-accent) 44%, var(--pb-light-accent));
+  --pb-art-low: color-mix(in srgb, var(--pb-light-accent) 74%, var(--pb-dark-bg));
+  --pb-art-deep: color-mix(in srgb, var(--pb-light-ink) 50%, var(--pb-dark-bg));
+  --pb-art-moon: color-mix(in srgb, var(--pb-light-surface) 60%, var(--pb-dark-muted));
+  --pb-art-fog: color-mix(in srgb, var(--pb-light-soft) 50%, var(--pb-dark-muted));
+
+  /* 2C — Variantes des états */
+  --pb-success-bright: color-mix(in srgb, var(--pb-success) 40%, var(--pb-light-surface));
+  --pb-danger-bright: color-mix(in srgb, var(--pb-danger) 65%, var(--pb-light-surface));
+  --pb-warning-bg: color-mix(in srgb, var(--pb-warning) 25%, var(--pb-light-surface));
+
+  /* 2D — Variantes de la palette secondaire */
+  --pb-data-ochre-light: color-mix(in srgb, var(--pb-data-ochre) 70%, var(--pb-light-surface));
+  --pb-data-ochre-dark: color-mix(in srgb, var(--pb-data-ochre) 72%, var(--pb-dark-bg));
+  --pb-data-slate-light: color-mix(in srgb, var(--pb-data-slate) 70%, var(--pb-light-surface));
+  --pb-data-slate-dark: color-mix(in srgb, var(--pb-data-slate) 72%, var(--pb-dark-bg));
+  --pb-data-sage-light: color-mix(in srgb, var(--pb-data-sage) 70%, var(--pb-light-surface));
+  --pb-data-sage-dark: color-mix(in srgb, var(--pb-data-sage) 72%, var(--pb-dark-bg));
+  --pb-data-mauve-light: color-mix(in srgb, var(--pb-data-mauve) 70%, var(--pb-light-surface));
+  --pb-data-mauve-dark: color-mix(in srgb, var(--pb-data-mauve) 72%, var(--pb-dark-bg));
+  --pb-data-neutral: color-mix(in srgb, var(--pb-light-muted) 50%, var(--pb-light-soft));
+
+  /* 2E — Données de démonstration */
+  --pb-demo-tonnerre: var(--pb-data-ochre);
+  --pb-demo-riviere: var(--pb-data-slate);
+  --pb-demo-vent: var(--pb-data-sage);
+  --pb-demo-ombre: var(--pb-data-mauve);
   --pb-demo-tribu: var(--pb-warning);
-  --pb-rank-1: #89a582;
-  --pb-rank-2: #b2a46e;
-  --pb-rank-3: #7c9fa1;
-  --pb-rank-4: #a8b8b2;
-  --pb-rank-5: #8a977c;
-  --pb-rank-6: #c9a47e;
-  --pb-rank-7: #cbbdb1;
-  --pb-rank-8: #a88d9b;
-  --pb-rank-9: #9296a6;
-  --pb-rank-10: #a9ae8b;
-  --pb-rank-11: #b8a0a9;
-  --pb-rank-12: #8b8d84;
-  --pb-rank-13: #b7b9b1;
-  --pb-sex-1: #b68f91;
-  --pb-sex-2: #769ba9;
-  --pb-sex-3: #a3ac95;
-  --pb-zone-1: #c89b48;
-  --pb-zone-2: #4c9eac;
-  --pb-zone-3: #729b49;
-  --pb-zone-4: #9366b7;
-  --pb-width:1100px; --pb-rail:64px; --pb-open:248px;
-  --pb-bg:var(--pb-light-bg); --pb-paper:var(--pb-light-surface); --pb-soft:var(--pb-light-soft);
-  --pb-ink:var(--pb-light-ink); --pb-muted:var(--pb-light-muted); --pb-accent:var(--pb-light-accent);
-  --pb-line:var(--pb-light-line); --pb-on-accent:var(--pb-light-surface);
-  --neutral:var(--pb-paper); --neutralDark:var(--pb-bg); --neutralDarker:var(--pb-soft);
-  --contrast:var(--pb-ink); --contrastLight:var(--pb-accent); --contrastLighter:var(--pb-line);
-  --accentClr:var(--pb-accent); --accentClrDark:var(--pb-light-accent);
-  --textColor:var(--pb-ink); --textColorAccent:var(--pb-ink);
-  --border:1px solid var(--pb-line); --backgroundbody:var(--pb-bg);
-  --shadowBox:0 12px 35px color-mix(in srgb,var(--pb-dark-bg) 8%,transparent);
+
+  /* 2F — Statistiques : 13 rangs, 3 catégories de sexe.
+     Les 13 rangs gardent des couleurs distinctes, dérivées des mêmes bases. */
+  --pb-rank-1: var(--pb-data-sage);
+  --pb-rank-2: var(--pb-data-ochre);
+  --pb-rank-3: var(--pb-data-slate);
+  --pb-rank-4: var(--pb-data-mauve);
+  --pb-rank-5: var(--pb-data-sage-dark);
+  --pb-rank-6: var(--pb-data-ochre-light);
+  --pb-rank-7: var(--pb-data-slate-light);
+  --pb-rank-8: var(--pb-data-mauve-dark);
+  --pb-rank-9: var(--pb-data-slate-dark);
+  --pb-rank-10: var(--pb-data-sage-light);
+  --pb-rank-11: var(--pb-data-mauve-light);
+  --pb-rank-12: var(--pb-data-ochre-dark);
+  --pb-rank-13: var(--pb-data-neutral);
+
+  --pb-sex-1: var(--pb-data-mauve);
+  --pb-sex-2: var(--pb-data-slate);
+  --pb-sex-3: var(--pb-data-sage);
+
+  /* 2G — Zones de l'atlas : ordre ocre, bleu, vert, violet */
+  --pb-zone-1: var(--pb-data-ochre);
+  --pb-zone-2: var(--pb-data-slate);
+  --pb-zone-3: var(--pb-data-sage);
+  --pb-zone-4: var(--pb-data-mauve);
+
+  /* 2H — Palette active en mode clair */
+  --pb-bg: var(--pb-light-bg);
+  --pb-paper: var(--pb-light-surface);
+  --pb-soft: var(--pb-light-soft);
+  --pb-ink: var(--pb-light-ink);
+  --pb-muted: var(--pb-light-muted);
+  --pb-accent: var(--pb-light-accent);
+  --pb-line: var(--pb-light-line);
+  --pb-on-accent: var(--pb-light-surface);
+
+  /* 2I — Alias de compatibilité Blank Theme et modules */
+  --neutral: var(--pb-paper);
+  --neutralDark: var(--pb-bg);
+  --neutralDarker: var(--pb-soft);
+  --contrast: var(--pb-ink);
+  --contrastLight: var(--pb-accent);
+  --contrastLighter: var(--pb-line);
+  --accentClr: var(--pb-accent);
+  --accentClrDark: var(--pb-light-accent);
+  --textColor: var(--pb-ink);
+  --textColorAccent: var(--pb-ink);
+  --border: 1px solid var(--pb-line);
+  --backgroundbody: var(--pb-bg);
+  --shadowBox: 0 12px 35px color-mix(in srgb, var(--pb-dark-bg) 8%, transparent);
 }
+
+/* 2J — Basculement mode sombre (comportement inchangé) */
 [data-color-scheme="dark"] {
-  --pb-bg:var(--pb-dark-bg); --pb-paper:var(--pb-dark-surface); --pb-soft:var(--pb-dark-soft);
-  --pb-ink:var(--pb-dark-ink); --pb-muted:var(--pb-dark-muted); --pb-accent:var(--pb-dark-accent);
-  --pb-line:var(--pb-dark-line); --pb-on-accent:var(--pb-dark-bg);
-  --neutral:var(--pb-paper); --neutralDark:var(--pb-bg); --neutralDarker:var(--pb-soft);
-  --contrast:var(--pb-ink); --contrastLight:var(--pb-ink); --contrastLighter:var(--pb-line);
-  --accentClr:var(--pb-accent); --accentClrDark:var(--pb-light-muted);
-  --textColor:var(--pb-ink); --textColorAccent:var(--pb-ink);
-  --border:1px solid var(--pb-line); --backgroundbody:var(--pb-bg); --shadowBox:none;
+  --pb-bg: var(--pb-dark-bg);
+  --pb-paper: var(--pb-dark-surface);
+  --pb-soft: var(--pb-dark-soft);
+  --pb-ink: var(--pb-dark-ink);
+  --pb-muted: var(--pb-dark-muted);
+  --pb-accent: var(--pb-dark-accent);
+  --pb-line: var(--pb-dark-line);
+  --pb-on-accent: var(--pb-dark-bg);
+
+  --neutral: var(--pb-paper);
+  --neutralDark: var(--pb-bg);
+  --neutralDarker: var(--pb-soft);
+  --contrast: var(--pb-ink);
+  --contrastLight: var(--pb-ink);
+  --contrastLighter: var(--pb-line);
+  --accentClr: var(--pb-accent);
+  --accentClrDark: var(--pb-light-muted);
+  --textColor: var(--pb-ink);
+  --textColorAccent: var(--pb-ink);
+  --border: 1px solid var(--pb-line);
+  --backgroundbody: var(--pb-bg);
+  --shadowBox: none;
 }
