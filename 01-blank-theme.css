@@ -10,21 +10,7 @@
 :root {
   
   color-scheme: light;
-  --header: url('https://i.servimg.com/u/f74/19/28/69/87/bannie10.jpg');
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  --header: url('https://i.ibb.co/6R3f4yMz/Capture-d-cran-2026-12-21-124059.png');
   --little-size: 12px;
   --normal-size: 14px;
   --medium-size: 16px;
@@ -37,20 +23,7 @@
 /* VARIABLES DU MODE INVERSE (ici sombre) */
 [data-color-scheme="dark"] {
   color-scheme: dark;
-  --header: url('https://i.ibb.co/bgShdSD7/bannie10.jpg');
-
-
-
-
-
-
-
-
-
-
-
-
-
+  --header: url('https://i.ibb.co/6R3f4yMz/Capture-d-cran-2026-12-21-124059.png');
 }
 
 /* S'applique à TOUS les éléments du forum*/
