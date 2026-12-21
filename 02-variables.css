@@ -8,25 +8,21 @@
 
 :root {
 
-  /* ========================================================================
-     PARTIE 1 — PERSONNALISATION
-     ======================================================================== */
-
   /* 1A — Mode clair : 6 couleurs */
-  --pb-light-bg: #e4e6dc;       /* Fond général */
-  --pb-light-surface: #f8f6f0;  /* Cartes et panneaux */
-  --pb-light-soft: #e1e4d9;     /* Champs et surfaces secondaires */
-  --pb-light-ink: #293b33;      /* Texte principal */
-  --pb-light-muted: #59695e;    /* Texte secondaire */
-  --pb-light-accent: #3f594b;   /* Accent et actions */
+  --pb-light-bg:      #f0e7ea;
+  --pb-light-surface: #fcf6f7;
+  --pb-light-soft:    #e8d6de;
+  --pb-light-ink:     #38232f;
+  --pb-light-muted:   #705563;
+  --pb-light-accent:  #97455e;
 
   /* 1B — Mode sombre : 6 couleurs */
-  --pb-dark-bg: #18231f;
-  --pb-dark-surface: #25332d;
-  --pb-dark-soft: #303f36;
-  --pb-dark-ink: #e7e9df;
-  --pb-dark-muted: #b9c9b9;
-  --pb-dark-accent: #a9c5a5;
+  --pb-dark-bg:       #291e28;
+  --pb-dark-surface:  #382a36;
+  --pb-dark-soft:     #493747;
+  --pb-dark-ink:      #f5e5ec;
+  --pb-dark-muted:    #c5aab8;
+  --pb-dark-accent:   #e69ab1;
 
   /* 1C — Identité des clans : 6 couleurs de référence
      Les couleurs natives déclarées dans Forumactif restent prioritaires
@@ -55,6 +51,8 @@
   --pb-rail: 64px;
   --pb-open: 248px;
 
+  --pb-banner-width: 980px;
+  --pb-banner-ratio: 980 / 685;
 
   /* ========================================================================
      PARTIE 2 — FONCTIONNEMENT AUTOMATIQUE

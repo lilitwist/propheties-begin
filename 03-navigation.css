@@ -56,3 +56,22 @@ body#blanktheme .main_forum{width:min(var(--pb-width),calc(100% - 64px));margin:
 @media(max-width:1000px){body#blanktheme:has(#pb-menu-state:checked){padding-left:var(--pb-rail)!important;}body#blanktheme .main_forum{width:calc(100% - 32px);}#pb-sidebar:has(#pb-menu-state:checked){box-shadow:0 0 0 100vmax color-mix(in srgb, var(--pb-dark-bg) 27%, transparent);}}
 @media(max-width:600px){body#blanktheme .main_forum{width:calc(100% - 20px);}#pb-sidebar{padding:8px 4px;}#pb-sidebar .switcheroo__squircle{width:32px;height:32px;}}
 
+/* =========================================
+   PB — BANNIÈRE RESPONSIVE
+   Format original : 980 × 685 px
+   ========================================= */
+
+#header {
+    width: 100%;
+    max-width: var(--pb-banner-width);
+    height: auto;
+    aspect-ratio: var(--pb-banner-ratio);
+
+    margin-inline: auto;
+
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-radius: 12px;
+}
