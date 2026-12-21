@@ -76,7 +76,7 @@
   --pb-image-nav-carte: none;
 
   /* Carte interactive — 1280 x 1001 px, géométrie à conserver */
-  --pb-image-carte-atlas: url("https://lilitwist.github.io/propheties-begin/carte-demetaura.png");
+  --pb-image-carte-atlas: url("https://i.ibb.co/DDyrsCDk/n958.png");
 
   /* Connexion / inscription / récupération — 900 x 1100 px */
   --pb-image-acces: url("https://lilitwist.github.io/propheties-begin/images/illustrations/acces.svg");
@@ -102,10 +102,10 @@
   --pb-image-pa-staff-4: none;
 
   /* PA — Prédéfinis — 500 x 600 px */
-  --pb-image-pa-predef-1: none;
-  --pb-image-pa-predef-2: none;
-  --pb-image-pa-predef-3: none;
-  --pb-image-pa-predef-4: none;
+  --pb-image-pa-predef-1: url("https://i.ibb.co/pBvg8C4t/baiedesureau.png");
+  --pb-image-pa-predef-2: url("https://i.ibb.co/rRzrG391/bondeli-vre.png");
+  --pb-image-pa-predef-3: url("https://i.ibb.co/6RQSzpcD/diva.png");
+  --pb-image-pa-predef-4: url("https://i.ibb.co/nMM9jTsS/fleurdegingembre.png");
 
   /* Catégorie générique — 1000 x 750 px */
   --pb-image-categorie-defaut: none;
