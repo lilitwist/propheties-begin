@@ -96,12 +96,12 @@
   --pb-image-pa-news-3: none;
 
   /* PA — Staff — 500 x 600 px */
---pb-image-pa-staff-1: none;
---pb-image-pa-staff-2: none;
---pb-image-pa-staff-3: none;
---pb-image-pa-staff-4: none;
---pb-image-pa-staff-5: none;
---pb-image-pa-staff-6: none;
+--pb-image-pa-staff-1: url("https://i.ibb.co/5WDxYbnr/clipserousse.png");
+--pb-image-pa-staff-2: url("https://i.ibb.co/fdSYTTLv/crabebatailleur.png");
+--pb-image-pa-staff-3: url("https://i.ibb.co/0y8ZTJhq/bavedecrapaud.png");
+--pb-image-pa-staff-4: url("https://i.ibb.co/sph4BHKM/crini-redeglycine.png");
+--pb-image-pa-staff-5: url("https://i.ibb.co/dJjgXYSH/chardonmarbr.png");
+--pb-image-pa-staff-6: url("https://i.ibb.co/fVWz6jZK/passerinindigo.png");
 
   /* PA — Prédéfinis — 500 x 600 px */
   --pb-image-pa-predef-1: url("https://i.ibb.co/pBvg8C4t/baiedesureau.png");
