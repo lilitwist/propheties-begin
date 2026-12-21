@@ -1,0 +1,64 @@
+/* PB 13.2 — Variante A, uniquement le formulaire RP enrichi. */
+.pb-writing13{--wr13-version:13.2;--wr13-paper:var(--neutral,var(--pb-light-surface));--wr13-soft:var(--neutralDark,var(--pb-light-soft));--wr13-ink:var(--textColor,var(--pb-light-ink));--wr13-line:var(--contrastLighter,var(--pb-light-line));--wr13-muted:var(--pb-light-muted);--wr13-accent:var(--pb-light-accent);--wr13-on:var(--pb-light-surface);--wr13-clan:var(--pb-clan-neutral);--wr13-art:url("https://lilitwist.github.io/propheties-begin/images/bandeaux/neutre.svg");display:grid!important;grid-template-columns:minmax(0,1fr) minmax(200px,248px);gap:14px;align-items:start;width:100%;max-width:1100px;min-width:0;margin:0 auto 32px;color:var(--wr13-ink)}
+[data-color-scheme="dark"] .pb-writing13,html[data-theme="dark"] .pb-writing13,body[data-theme="dark"] .pb-writing13,html.dark .pb-writing13,body.dark .pb-writing13,html.dark-mode .pb-writing13,body.dark-mode .pb-writing13{--wr13-paper:var(--pb-dark-surface);--wr13-soft:var(--pb-dark-soft);--wr13-ink:var(--pb-dark-ink);--wr13-muted:var(--pb-dark-muted);--wr13-line:var(--pb-dark-line);--wr13-accent:var(--pb-dark-accent);--wr13-on:var(--pb-dark-bg)}
+.pb-writing13>*{min-width:0;grid-column:1}
+.pb-writing13>br{display:none}
+.pb-writing13>.wr13-hero{grid-column:1/-1;grid-row:1;min-height:145px;border-radius:22px 7px 22px 7px;padding:24px 28px;background-image:linear-gradient(90deg,color-mix(in srgb, var(--pb-art-deep) 93%, transparent),color-mix(in srgb, var(--pb-dark-surface) 25%, transparent)),var(--wr13-art);background-position:center;background-size:cover;color:var(--pb-dark-ink);border-bottom:4px solid var(--wr13-clan);box-sizing:border-box;display:flex;align-items:flex-end}
+.pb-writing13 .wr13-hero h1{font:400 clamp(26px,4vw,40px)/1.1 Georgia,serif!important;color:inherit!important;text-align:left!important;text-transform:none!important;margin:8px 0!important;padding:0!important;background:none!important;border:0!important}
+.pb-writing13 .wr13-hero p,.pb-writing13 .wr13-crumb,.pb-writing13 .wr13-crumb a{color:var(--pb-light-soft)!important;font-size:12px}
+.pb-writing13>.container,.pb-writing13> .panel,.pb-writing13>.posting-buttons{background:var(--wr13-paper)!important;border:1px solid var(--wr13-line)!important;border-radius:18px 5px 18px 5px;padding:16px!important;margin:0!important;width:auto!important;box-sizing:border-box;min-width:0;max-width:100%;color:var(--wr13-ink)}
+.pb-writing13>.container{grid-row:2;overflow:visible}
+.pb-writing13>.container>.page-title{display:none}
+.pb-writing13 #postingbox{min-width:0;border:0!important;background:transparent!important;padding:0!important;margin:0!important;overflow:visible!important}
+.pb-writing13 #postingbox>h3{display:none}
+.pb-writing13 #postingbox .fields1{min-width:0!important;padding:0!important;border:0}
+.pb-writing13 #postingbox dl{display:grid;grid-template-columns:minmax(100px,130px) minmax(0,1fr);align-items:center;gap:8px;margin:12px 0}
+.pb-writing13 #postingbox dl>dt,.pb-writing13 #postingbox dl>dd{width:auto!important;min-width:0;float:none!important;margin:0!important;padding:0!important}
+.pb-writing13 #postingbox input[name=subject],.pb-writing13 #postingbox input[name=description]{width:100%!important;max-width:100%;box-sizing:border-box}
+.pb-writing13 #postingbox #message-box,.pb-writing13 #postingbox #textarea_content,.pb-writing13 #postingbox .message-edition{max-width:100%!important;min-width:0!important;box-sizing:border-box}
+.pb-writing13 #postingbox .sceditor-container{box-sizing:border-box;max-width:100%!important;width:100%!important;min-width:0!important;border:1px solid var(--wr13-line)!important;border-radius:7px;background:var(--wr13-paper)!important}
+.pb-writing13 #postingbox .sceditor-toolbar{background:var(--wr13-soft)!important;border-color:var(--wr13-line)!important;white-space:normal!important}
+.pb-writing13 #postingbox .sceditor-container iframe,.pb-writing13 #postingbox .sceditor-container textarea{box-sizing:border-box;max-width:100%!important;min-height:310px}
+.pb-writing13 #postingbox #text_editor_textarea:not([style*="display: none"]){max-width:100%;box-sizing:border-box}
+.pb-writing13 .wr13-tools,.pb-writing13 .wr13-meta{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.pb-writing13 .wr13-tools{border-bottom:1px solid var(--wr13-line);padding:0 0 12px;margin-bottom:12px}
+.pb-writing13 .wr13-mini{display:flex;align-items:center;gap:7px;flex:1;min-width:100px}
+.pb-writing13 .wr13-mini-photo{width:37px;height:37px;display:grid;place-items:center;overflow:hidden;border-radius:8px 3px;background:var(--wr13-soft)}
+.pb-writing13 .wr13-mini-photo img,.pb-writing13 .wr13-portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.pb-writing13 .wr13-meta{font-size:11px;color:var(--wr13-muted);padding:8px 0}
+.pb-writing13 .wr13-side{grid-column:2;grid-row:2;display:grid;gap:12px;min-width:0}
+.pb-writing13 .wr13-card{background:var(--wr13-paper);border:1px solid var(--wr13-line);border-radius:18px 5px 18px 5px;padding:13px;overflow:hidden;min-width:0;box-sizing:border-box}
+.pb-writing13 .wr13-character{text-align:center;position:relative;padding-top:0}
+.pb-writing13 .wr13-art{height:96px;margin:0 -13px -36px;background-image:linear-gradient(90deg,color-mix(in srgb, var(--pb-art-deep) 31%, transparent),color-mix(in srgb, var(--pb-dark-surface) 21%, transparent)),var(--wr13-art);background-size:cover;background-position:center;border-bottom:2px solid var(--wr13-clan)}
+.pb-writing13 .wr13-portrait{width:88px;height:104px;position:relative;margin:0 auto 8px;display:grid;place-items:center;background:var(--wr13-soft);border:3px solid var(--wr13-paper);border-radius:10px 4px;overflow:hidden;font:30px Georgia,serif}
+.pb-writing13 .wr13-card h2{color:inherit!important;text-align:left!important;font:400 21px/1.2 Georgia,serif!important;margin:0 0 7px!important;text-transform:none!important;background:none!important;padding:0!important;border:0!important;overflow-wrap:anywhere}
+.pb-writing13 .wr13-character h2{text-align:center!important;font-size:23px!important}
+.pb-writing13 .wr13-muted{font-size:11px;color:var(--wr13-muted)!important;margin:4px 0 8px}
+.pb-writing13 .wr13-card-head,.pb-writing13 .wr13-code-row,.pb-writing13 .wr13-draft-row{display:flex;gap:5px;align-items:center;justify-content:space-between}
+.pb-writing13 .wr13-code-row,.pb-writing13 .wr13-draft-row{border-bottom:1px solid var(--wr13-line);padding:5px 0}
+.pb-writing13 .wr13-code-row>button:first-child,.pb-writing13 .wr13-draft-row>button:first-child{flex:1;min-width:0;text-align:left;background:transparent;border:0;overflow-wrap:anywhere}
+.pb-writing13 .wr13-draft-row small{display:block;font-size:10px;color:var(--wr13-muted)}
+.pb-writing13 button:not(.sceditor-button),.wr13-dialog button{border:1px solid var(--wr13-line,var(--pb-light-line));border-radius:6px;padding:7px 9px;background:var(--wr13-soft,var(--pb-light-soft));color:var(--wr13-ink,var(--pb-light-ink));cursor:pointer;font:inherit;font-size:12px;line-height:1.3}
+.pb-writing13 button:disabled{opacity:.55;cursor:not-allowed}
+.pb-writing13 .wr13-character button{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;margin-top:5px}
+.pb-writing13 .wr13-swatch{display:inline-block;width:12px;height:12px;border:1px solid var(--wr13-line);border-radius:50%}
+.pb-writing13 .pb-wr-dice h3,.pb-writing13 .pb-wr-options>h3{font:400 21px Georgia,serif!important;text-align:left!important;text-transform:none!important;background:none!important;color:inherit!important;border:0!important;padding:0!important;margin-bottom:10px!important}
+.pb-writing13 #list_dice{width:100%!important;max-width:100%;table-layout:fixed;border-collapse:collapse}
+.pb-writing13 #list_dice td{padding:7px 0;color:var(--wr13-ink);overflow-wrap:anywhere}
+.pb-writing13 #list_dice select{width:auto!important;max-width:100%;min-width:100px;padding:5px;border:1px solid var(--wr13-line);border-radius:5px;color:var(--wr13-ink);background:var(--wr13-soft)}
+.pb-writing13 #list_dice input{width:54px!important;padding:5px;box-sizing:border-box}
+.pb-writing13 #list_dice a{display:inline-block;border:1px solid var(--wr13-line);border-radius:5px;padding:4px 10px;color:var(--wr13-ink)}
+.pb-writing13>.posting-buttons{display:flex!important;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px}
+.pb-writing13 .posting-buttons input[type=submit]{padding:7px 12px;border-radius:6px}
+.pb-writing13 .posting-buttons input[name=post]{background:var(--wr13-accent)!important;color:var(--wr13-on)!important}
+.pb-writing13.wr13-focus{position:fixed!important;inset:0;z-index:10000;max-width:none;width:100%;margin:0;padding:20px max(16px,calc((100vw - 980px)/2));background:var(--wr13-paper);overflow:auto;box-sizing:border-box;display:block!important}
+.pb-writing13.wr13-focus>.wr13-hero,.pb-writing13.wr13-focus>.wr13-side{display:none}
+.pb-writing13.wr13-focus>.panel,.pb-writing13.wr13-focus>.posting-buttons{margin-top:12px!important}
+.pb-writing13.wr13-focus #postingbox iframe,.pb-writing13.wr13-focus #postingbox .sceditor-container textarea{min-height:55vh}
+.wr13-dialog{background:var(--neutral,var(--pb-light-surface));color:var(--textColor,var(--pb-light-ink));border:1px solid var(--contrastLighter,var(--pb-light-line));border-radius:12px;box-sizing:border-box;padding:20px;width:min(560px,90vw);max-width:90vw}
+.wr13-dialog::backdrop{background:color-mix(in srgb, var(--pb-dark-bg) 67%, transparent)}
+.wr13-dialog h2{font:24px Georgia,serif;margin:0 0 12px}
+.wr13-dialog input,.wr13-dialog textarea{display:block;box-sizing:border-box;width:100%;margin:9px 0;padding:9px;color:inherit;background:var(--neutralDark,var(--pb-light-soft));border:1px solid var(--contrastLighter,var(--pb-light-line));border-radius:5px}
+.wr13-dialog-actions{display:flex;gap:8px;justify-content:flex-end}
+@media(max-width:1100px){.pb-writing13{grid-template-columns:minmax(0,1fr);gap:10px}.pb-writing13>*{grid-column:1}.pb-writing13>.wr13-side{grid-column:1;grid-row:auto;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
+@media(max-width:650px){.pb-writing13 #postingbox dl{grid-template-columns:1fr}.pb-writing13>.container,.pb-writing13>.panel{padding:10px!important}.pb-writing13>.wr13-hero{padding:18px}.pb-writing13>.wr13-side{grid-template-columns:1fr}}

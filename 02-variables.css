@@ -1,2 +1,85 @@
-:root{--pb-width:1100px;--pb-rail:64px;--pb-open:248px;--neutral:#f8f6f0;--neutralDark:#e9e7e0;--neutralDarker:#e1e4d9;--contrast:#293b33;--contrastLight:#3f594b;--contrastLighter:#c4cbbd;--accentClr:#526e59;--accentClrDark:#354c40;--textColor:#293b33;--textColorAccent:#293b33;--border:1px solid #c4cbbd;--backgroundbody:#e9e7e0;--shadowBox:0 12px 35px #20362b12}
-[data-color-scheme="dark"]{--neutral:#25332d;--neutralDark:#18231f;--neutralDarker:#303f36;--contrast:#e7e9df;--contrastLight:#e7e9df;--contrastLighter:#4c5d50;--accentClr:#a9c5a5;--accentClrDark:#77947a;--textColor:#e7e9df;--textColorAccent:#e7e9df;--border:1px solid #4c5d50;--backgroundbody:#18231f;--shadowBox:none}
+/* PB 17 — SEUL fichier de palette générale. Modifier les 12 valeurs ci-dessous. */
+:root {
+  --pb-light-bg: #e4e6dc;
+  --pb-light-surface: #f8f6f0;
+  --pb-light-soft: #e1e4d9;
+  --pb-light-ink: #293b33;
+  --pb-light-muted: #59695e;
+  --pb-light-accent: #3f594b;
+  --pb-dark-bg: #18231f;
+  --pb-dark-surface: #25332d;
+  --pb-dark-soft: #303f36;
+  --pb-dark-ink: #e7e9df;
+  --pb-dark-muted: #b9c9b9;
+  --pb-dark-accent: #a9c5a5;
+  /* Teintes dérivées : aucune nouvelle couleur de thème à saisir. */
+  --pb-light-line: color-mix(in srgb, var(--pb-light-soft) 77%, var(--pb-light-muted));
+  --pb-dark-line: color-mix(in srgb, var(--pb-dark-soft) 76%, var(--pb-dark-muted));
+  --pb-art-high: color-mix(in srgb, var(--pb-dark-accent) 72%, var(--pb-light-muted));
+  --pb-art-mid: color-mix(in srgb, var(--pb-dark-accent) 44%, var(--pb-light-accent));
+  --pb-art-low: color-mix(in srgb, var(--pb-light-accent) 74%, var(--pb-dark-bg));
+  --pb-art-deep: color-mix(in srgb, var(--pb-light-ink) 50%, var(--pb-dark-bg));
+  --pb-art-moon: color-mix(in srgb, var(--pb-light-surface) 60%, var(--pb-dark-muted));
+  --pb-art-fog: color-mix(in srgb, var(--pb-light-soft) 50%, var(--pb-dark-muted));
+  --pb-light-deep-soft: color-mix(in srgb, var(--pb-light-soft) 90%, var(--pb-light-muted));
+  --pb-dark-deep-soft: color-mix(in srgb, var(--pb-dark-soft) 90%, var(--pb-dark-muted));
+  --pb-clan-neutral: color-mix(in srgb, var(--pb-dark-accent) 78%, var(--pb-light-muted));
+  /* Exceptions : états, couleurs identitaires et données de démonstration. */
+  --pb-success: #528063;
+  --pb-success-bright: #a4cc9d;
+  --pb-danger: #b14b35;
+  --pb-danger-bright: #b97876;
+  --pb-warning: #c59162;
+  --pb-warning-bg: #f2e4c9;
+  --pb-clan-tonnerre: #bbe000;
+  --pb-clan-riviere: #008ec2;
+  --pb-clan-vent: #0dbd00;
+  --pb-clan-ombre: #b0b0b0;
+  --pb-clan-solitaire: #fe67d6;
+  --pb-clan-domestique: #fca0fd;
+  --pb-demo-tonnerre: #b08a51;
+  --pb-demo-riviere: #7398a5;
+  --pb-demo-vent: #9aa66b;
+  --pb-demo-ombre: #9481aa;
+  --pb-demo-tribu: var(--pb-warning);
+  --pb-rank-1: #89a582;
+  --pb-rank-2: #b2a46e;
+  --pb-rank-3: #7c9fa1;
+  --pb-rank-4: #a8b8b2;
+  --pb-rank-5: #8a977c;
+  --pb-rank-6: #c9a47e;
+  --pb-rank-7: #cbbdb1;
+  --pb-rank-8: #a88d9b;
+  --pb-rank-9: #9296a6;
+  --pb-rank-10: #a9ae8b;
+  --pb-rank-11: #b8a0a9;
+  --pb-rank-12: #8b8d84;
+  --pb-rank-13: #b7b9b1;
+  --pb-sex-1: #b68f91;
+  --pb-sex-2: #769ba9;
+  --pb-sex-3: #a3ac95;
+  --pb-zone-1: #c89b48;
+  --pb-zone-2: #4c9eac;
+  --pb-zone-3: #729b49;
+  --pb-zone-4: #9366b7;
+  --pb-width:1100px; --pb-rail:64px; --pb-open:248px;
+  --pb-bg:var(--pb-light-bg); --pb-paper:var(--pb-light-surface); --pb-soft:var(--pb-light-soft);
+  --pb-ink:var(--pb-light-ink); --pb-muted:var(--pb-light-muted); --pb-accent:var(--pb-light-accent);
+  --pb-line:var(--pb-light-line); --pb-on-accent:var(--pb-light-surface);
+  --neutral:var(--pb-paper); --neutralDark:var(--pb-bg); --neutralDarker:var(--pb-soft);
+  --contrast:var(--pb-ink); --contrastLight:var(--pb-accent); --contrastLighter:var(--pb-line);
+  --accentClr:var(--pb-accent); --accentClrDark:var(--pb-light-accent);
+  --textColor:var(--pb-ink); --textColorAccent:var(--pb-ink);
+  --border:1px solid var(--pb-line); --backgroundbody:var(--pb-bg);
+  --shadowBox:0 12px 35px color-mix(in srgb,var(--pb-dark-bg) 8%,transparent);
+}
+[data-color-scheme="dark"] {
+  --pb-bg:var(--pb-dark-bg); --pb-paper:var(--pb-dark-surface); --pb-soft:var(--pb-dark-soft);
+  --pb-ink:var(--pb-dark-ink); --pb-muted:var(--pb-dark-muted); --pb-accent:var(--pb-dark-accent);
+  --pb-line:var(--pb-dark-line); --pb-on-accent:var(--pb-dark-bg);
+  --neutral:var(--pb-paper); --neutralDark:var(--pb-bg); --neutralDarker:var(--pb-soft);
+  --contrast:var(--pb-ink); --contrastLight:var(--pb-ink); --contrastLighter:var(--pb-line);
+  --accentClr:var(--pb-accent); --accentClrDark:var(--pb-light-muted);
+  --textColor:var(--pb-ink); --textColorAccent:var(--pb-ink);
+  --border:1px solid var(--pb-line); --backgroundbody:var(--pb-bg); --shadowBox:none;
+}

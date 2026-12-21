@@ -11,25 +11,19 @@
   
   color-scheme: light;
   --header: url('https://i.servimg.com/u/f74/19/28/69/87/bannie10.jpg');
-  --backgroundbody: url('https://i.servimg.com/u/f74/19/28/69/87/fond_s12.png');
 
-  --neutral: #fafbfc;
-  --neutralDark: #f2f4f9;
-  --neutralDarker: #dce3f4;
 
-  --contrast: #171938;
-  --contrastLight: #232657;
-  --contrastLighter: #c3c8f3;
 
-  --accentClr: #4b57c5;
-  --accentClrDark: #333c92;
 
-  --textColor: #232657;
-  --textColorAccent: #000;
 
-  --border: 1px solid #e5e5e5;
 
-  --shadowBox: 0 0 20px #23265730;
+
+
+
+
+
+
+
 
   --little-size: 12px;
   --normal-size: 14px;
@@ -44,25 +38,19 @@
 [data-color-scheme="dark"] {
   color-scheme: dark;
   --header: url('https://i.ibb.co/bgShdSD7/bannie10.jpg');
-  --backgroundbody: url('https://i.ibb.co/jZq4zMKn/fond-s12-copie.png');
 
-  --neutral: #1e212a;
-  --neutralDark: #181a21;
-  --neutralDarker: #313543;
 
-  --contrast: #e5e5f0;
-  --contrastLight: #f4f4f4;
-  --contrastLighter: #40485e;
 
-  --accentClr: #7583ff;
-  --accentClrDark: #333c92;
 
-  --textColor: #c7c5cd;
-  --textColorAccent: #e5e5f0;
 
-  --border: 1px solid #2b2e3b;
 
-  --shadowBox: 0 0 20px var(--neutralDark);
+
+
+
+
+
+
+
 }
 
 /* S'applique à TOUS les éléments du forum*/
@@ -974,7 +962,7 @@ a.specials_links:empty {
   width: 100%;
   height: 100%;
   transition: 0.2s opacity ease;
-  background: rgba(0, 0, 0, 0.2);
+  background: color-mix(in srgb, var(--pb-dark-bg) 20%, transparent);
 }
 
 /* Boîte de connexion */
