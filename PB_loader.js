@@ -101,8 +101,10 @@
       const scripts = scope === 'forum' ? js : guideJS;
       const styleResults = await Promise.all(styles.map(name => asset(name,v,anchor)));
       await ready;
+      // La configuration doit être disponible avant l'initialisation des modules.
+      const configResults = scope === 'forum' ? [await asset('PB_config.js',v,anchor)] : [];
       const scriptResults = await Promise.all(scripts.map(name => asset(name,v,anchor)));
-      const ok = [...styleResults,...scriptResults].every(Boolean);
+      const ok = [...styleResults,...configResults,...scriptResults].every(Boolean) && (scope !== "forum" || window.PBConfig?.schema === 1);
       state.scopes[scope] = ok ? 'ready' : 'check';
       return ok;
     })().catch(error => {
@@ -120,6 +122,7 @@
         version: state.version, source: state.source,
         forum: state.scopes.forum || 'not-requested',
         guidebook: state.scopes.guidebook || 'not-requested',
+        config: window.PBConfig?.schema === 1 ? 'ready' : (state.scopes.forum ? 'fallback' : 'not-requested'),
         loaded: values.filter(x => x === 'ready').length,
         pending: values.filter(x => x === 'loading').length,
         errors: values.filter(x => x === 'error').length,

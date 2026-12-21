@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr" data-color-scheme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestion du forum — Prophecies Begin</title>
+<link rel="stylesheet" href="02-variables.css">
+<style>
+:root{color-scheme:light}html[data-color-scheme=dark]{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--pb-bg,#f0e7ea);color:var(--pb-ink,#38232f);font:15px/1.5 system-ui,sans-serif}
+html[data-color-scheme=dark] body{background:var(--pb-bg,#291e28);color:var(--pb-ink,#f5e5ec)}
+.wrap{max-width:1180px;margin:auto;padding:28px 20px 70px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--pb-line,#bca4b0);padding-bottom:18px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal;margin:0}h1{font-size:clamp(28px,4vw,42px);line-height:1.15}h2{font-size:26px;margin:12px 0}h3{font-size:20px}p{margin:8px 0}
+.muted,small{color:var(--pb-muted,#705563)}.eyebrow{letter-spacing:.13em;text-transform:uppercase;font-size:11px;font-weight:700;color:var(--pb-accent,#97455e)}
+button,.file{font:inherit;border:1px solid var(--pb-line,#bca4b0);border-radius:8px;background:var(--pb-soft,#e8d6de);color:var(--pb-ink,#38232f);padding:10px 14px;cursor:pointer;text-decoration:none}
+button.primary{background:var(--pb-accent,#97455e);color:var(--pb-on-accent,#fcf6f7);border-color:transparent;font-weight:700}button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,.file:focus-within{outline:2px solid var(--pb-accent,#97455e);outline-offset:3px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.file input{position:absolute;width:1px;height:1px;opacity:0}
+.source{background:var(--pb-paper,#fcf6f7);border:1px solid var(--pb-line,#bca4b0);border-radius:12px;padding:14px 18px;margin:20px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}nav button[aria-selected=true]{background:var(--pb-accent,#97455e);color:var(--pb-on-accent,#fcf6f7)}
+.panel{background:var(--pb-paper,#fcf6f7);border:1px solid var(--pb-line,#bca4b0);border-radius:16px;padding:22px;margin:12px 0}
+details{border-top:1px solid var(--pb-line,#bca4b0);padding:12px 0}details:first-of-type{border-top:0}summary{cursor:pointer;font-weight:600;font-size:17px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:var(--pb-soft,#e8d6de);border:1px solid var(--pb-line,#bca4b0);border-radius:12px;padding:14px;min-width:0}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:5px;margin:10px 0;min-width:0}.field label{font-size:13px;font-weight:650}.field.wide{grid-column:1/-1}
+input:not([type=checkbox]),textarea,select{width:100%;min-width:0;padding:9px 10px;border:1px solid var(--pb-line,#bca4b0);border-radius:7px;background:var(--pb-paper,#fcf6f7);color:var(--pb-ink,#38232f);font:inherit}
+textarea{min-height:84px;resize:vertical}.count-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.count-grid .field{margin:0}
+.portrait{height:100px;border-radius:20px 6px 20px 6px;background:var(--pb-bg,#f0e7ea);background-size:cover;background-position:center}
+.slot{display:flex;align-items:center;justify-content:space-between;gap:5px}.preview{background:var(--pb-dark-bg,#291e28);color:var(--pb-dark-ink,#f5e5ec);padding:18px;border-radius:20px 6px 20px 6px;background-image:linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,.2)),var(--pb-image-nav-meteo,none);background-size:cover;background-position:center}
+.sticky{position:sticky;bottom:0;background:var(--pb-paper,#fcf6f7);border:1px solid var(--pb-line,#bca4b0);border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:24px}
+.error{color:var(--pb-danger,#b14b35);font-weight:600}.success{color:var(--pb-success,#528063);font-weight:600}
+@media(max-width:720px){.cards,.cards.three,.fields{grid-template-columns:1fr}.count-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:16px}.wrap{padding:18px 12px 40px}}
+</style>
+</head>
+<body><main class="wrap">
+<header><div><div class="eyebrow">The Prophecies Begin</div><h1>Gestion du forum</h1></div><div class="controls"><button id="theme" type="button" aria-pressed="false">Mode sombre</button><a class="file" href="https://pb-test.forumactif.com/" target="_blank" rel="noopener">Voir le forum ↗</a></div></header>
+<div class="source"><div><strong id="source">Chargement de la configuration…</strong><div id="origin" class="muted" role="status"></div></div><div class="controls"><button id="reload" type="button">Recharger</button><button type="button" id="import-button">Importer PB_config.js</button><input id="import" type="file" accept=".js,.txt" hidden></div></div>
+<p class="muted">Les modifications restent sur ton appareil jusqu’au téléchargement et à la publication du fichier. Ne renseigne aucune donnée privée.</p>
+<nav id="tabs" aria-label="Sections de configuration" role="tablist" hidden></nav>
+<section id="content" aria-live="polite"></section>
+<div class="sticky"><span id="status" role="status">En attente de configuration.</span><div class="controls"><button id="copy" disabled>Copier le code</button><button id="export" class="primary" disabled>Télécharger PB_config.js</button></div></div>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), base='https://lilitwist.github.io/propheties-begin/';
+let config=null, baseline='', active='accueil', dirty=false, busy=false;
+const tabs=[['accueil','Accueil'],['world','Temporalité et liens'],['qeel','QEEL et rumeurs']];
+const clone=x=>JSON.parse(JSON.stringify(x));
+function E(tag,classes,text){const n=document.createElement(tag);if(classes)n.className=classes;if(text!==undefined)n.textContent=text;return n}
+function notify(text,kind=''){ $('#status').textContent=text;$('#status').className=kind }
+function serialize(d){return '/* PB 19 — Configuration éditoriale. Ne pas mettre de données privées. */\nwindow.PBConfig = '+JSON.stringify(d,null,2)+';\n'}
+function parse(text){const m=text.match(/^\s*(?:\/\*[\s\S]*?\*\/\s*)?window\.PBConfig\s*=\s*(\{[\s\S]*\})\s*;\s*$/);if(!m)throw Error('Le fichier doit contenir window.PBConfig = { ... };');const d=JSON.parse(m[1]);validate(d);return d}
+function validate(d){
+ const obj=(o,k,l)=>{if(!o||Array.isArray(o)||typeof o!=='object'||Object.keys(o).sort().join(' ')!==k.split(' ').sort().join(' '))throw Error(l+' : champs invalides');return o};
+ const str=(s,l,empty=false,limit=5000)=>{if(typeof s!=='string'||(!empty&&!s.trim())||s.length>limit)throw Error(l+' : texte invalide')};
+ const num=(n,l,lo=0,hi=100000)=>{if(!Number.isInteger(n)||n<lo||n>hi)throw Error(l+' : entier entre '+lo+' et '+hi+' attendu')};
+ const url=(s,l,empty=true)=>{str(s,l,empty,2000);if(!s)return;if(/[\s\\\x00-\x1f]/.test(s))throw Error(l+' : URL invalide');if((s.startsWith('/')&&!s.startsWith('//'))||s.startsWith('#'))return;let u;try{u=new URL(s)}catch{throw Error(l+' : URL invalide')};if(!['http:','https:'].includes(u.protocol)||!u.hostname||u.username||u.password)throw Error(l+' : lien HTTP(S) attendu')};
+ obj(d,'schema links world accueil qeel','Configuration');if(d.schema!==1)throw Error('Version inconnue');
+ for(const [k,v] of Object.entries(obj(d.links,'guide map guests','Liens')))url(v,k,k==='guests');
+ obj(d.world,'moon season weather','Temporalité');num(d.world.moon,'Lune');str(d.world.season,'Saison',false,80);str(d.world.weather,'Météo',false,80);
+ const a=obj(d.accueil,'news staff wanted tops partners','Accueil');
+ for(const [key,n,keys] of [['news',3,'date title text image url'],['staff',6,'name role image url'],['wanted',4,'name role image url'],['tops',4,'name url'],['partners',4,'name url']]){
+  if(!Array.isArray(a[key])||a[key].length!==n)throw Error(key+' : '+n+' emplacements attendus');
+  a[key].forEach((row,i)=>{for(const [k,v] of Object.entries(obj(row,keys,key+' '+(i+1)))){if(['url','image'].includes(k))url(v,key+' '+(i+1)+' '+k);else str(v,key+' '+(i+1)+' '+k,false,k==='text'?2000:160)}})
+ }
+ const q=obj(d.qeel,'demonstration clans rumors rumorDelay','QEEL');if(typeof q.demonstration!=='boolean')throw Error('Démonstration : valeur invalide');num(q.rumorDelay,'Délai',5000,600000);
+ if(!Array.isArray(q.rumors)||q.rumors.length>50)throw Error('50 rumeurs maximum');q.rumors.forEach(r=>str(r,'Rumeur',false,1000));
+ if(!Array.isArray(q.clans)||q.clans.length>30)throw Error('30 groupes maximum');
+ q.clans.forEach(c=>{obj(c,'name short color description ranks sex customDescription','Groupe');str(c.name,'Nom',false,160);str(c.short,'Nom court',false,160);str(c.description,'Description historique',true);str(c.customDescription,'Description personnalisée',true);if(typeof c.color!=='string'||!/^var\(--pb-[a-zA-Z0-9-]+\)$/.test(c.color))throw Error('Couleur : variable PB attendue');for(const key of ['ranks','sex']){if(!c[key]||typeof c[key]!=='object'||Array.isArray(c[key])||Object.keys(c[key]).length>30)throw Error('Effectifs invalides');for(const [k,v] of Object.entries(c[key])){str(k,'Libellé',false,80);num(v,k)}}});
+}
+function changed(){dirty=serialize(config)!==baseline;notify(dirty?'Modifications non exportées.':'Configuration chargée.')}
+let seq=0;
+function field(parent,obj,key,label,opts={}){const f=E('div','field'+(opts.wide?' wide':'')),id='pb-f-'+(++seq),l=E('label','',label),n=E(opts.area?'textarea':'input');l.htmlFor=id;n.id=id;if(!opts.area)n.type=opts.number?'number':'text';if(opts.number){n.min=opts.min??0;n.max=opts.max??100000;n.step=1}n.value=obj[key]??'';if(opts.placeholder)n.placeholder=opts.placeholder;n.addEventListener('input',()=>{obj[key]=opts.number?(n.value===''?null:Number(n.value)):n.value;changed();if(opts.update)opts.update()});f.append(l,n);parent.append(f);return n}
+function section(title,detail){const p=E('div','panel');p.append(E('h2','',title));if(detail)p.append(E('p','muted',detail));$('#content').append(p);return p}
+function disclosure(parent,title,open=true){const d=E('details');d.open=open;d.append(E('summary','',title));parent.append(d);return d}
+function button(label,fn){const b=E('button','',label);b.type='button';b.onclick=fn;return b}
+function renderAccueil(){const p=section('Page d’accueil','Les emplacements gardent leur illustration associée dans 02-variables.css. Les liens peuvent rester vides en attendant leur destination.');
+ for(const [key,title,fields,portrait] of [
+ ['news','Nouveautés',[['date','Date'],['title','Titre'],['text','Présentation',true],['url','Lien vers la nouveauté']],null],
+ ['staff','Staff',[['name','Pseudo'],['role','Fonction'],['url','Lien du profil ou de la fiche']],'staff'],
+ ['wanted','Prédéfinis',[['name','Nom'],['role','Statut'],['url','Lien de la fiche']],'predef'],
+ ['tops','Top-sites',[['name','Libellé'],['url','Lien de vote']],null],
+ ['partners','Partenaires',[['name','Nom'],['url','Lien']],null]]){
+  const d=disclosure(p,title,key==='staff'||key==='wanted'),g=E('div','cards'+(portrait==='staff'?' three':''));d.append(g);
+  config.accueil[key].forEach((row,i)=>{const c=E('div','card');c.append(E('h3','','Emplacement '+(i+1)));if(portrait){const pic=E('div','portrait');pic.style.backgroundImage='var(--pb-image-pa-'+portrait+'-'+(i+1)+',none)';c.append(pic)}for(const [k,l,area] of fields)field(c,row,k,l,{area,placeholder:k==='url'?'/u123 ou https://…':''});g.append(c)});
+ }
+}
+function renderWorld(){let p=section('Temporalité RP','Le bloc météo de la navigation affiche ces informations. Les dates historiques des annonces restent indépendantes.'),preview=E('div','preview'),date=E('small'),weather=E('h3'),update=()=>{date.textContent='Lune '+(config.world.moon??'—')+' · '+config.world.season;weather.textContent=config.world.weather;};preview.append(date,weather,E('small','','Météo RP'));let fields=E('div','fields');p.append(fields);field(fields,config.world,'moon','Lune',{number:true,update});field(fields,config.world,'season','Saison',{update});field(fields,config.world,'weather','Météo',{wide:true,update});p.append(preview);update();
+ p=section('Liens de navigation','Le Guidebook et l’atlas partagent les mêmes liens dans tous les modules.');for(const [k,l] of [['guide','Guidebook'],['map','Atlas / carte'],['guests','Espace invités']])field(p,config.links,k,l,{placeholder:'/h3-guidebook'});
+}
+function renderQeel(){const q=config.qeel,p=section('Rumeurs et statistiques','Les groupes restent déterminés par Forumactif. Les effectifs ci-dessous sont saisis manuellement : ils ne sont pas un comptage automatique.');
+ const d=disclosure(p,'Rumeurs');q.rumors.forEach((v,i)=>{const f=E('div','card'),holder={value:v};const n=field(f,holder,'value','Rumeur '+(i+1),{area:true});n.addEventListener('input',()=>{q.rumors[i]=n.value;changed()});f.append(button('Retirer cette rumeur',()=>{q.rumors.splice(i,1);changed();render()}));d.append(f)});d.append(button('Ajouter une rumeur',()=>{if(q.rumors.length<50){q.rumors.push('');changed();render()}}));field(d,q,'rumorDelay','Intervalle de rotation (millisecondes)',{number:true,min:5000,max:600000});
+ const stats=disclosure(p,'Groupes et effectifs');let lab=E('label'),cb=E('input');cb.type='checkbox';cb.checked=q.demonstration;cb.onchange=()=>{q.demonstration=cb.checked;changed()};lab.append(cb,document.createTextNode(' Afficher la mention « effectifs de démonstration »'));stats.append(lab);
+ q.clans.forEach((c,i)=>{const card=disclosure(stats,c.name,false);const grid=E('div','fields');card.append(grid);field(grid,c,'name','Nom exact dans Forumactif');field(grid,c,'short','Nom court');field(grid,c,'customDescription','Description personnalisée (vide = description native)',{area:true,wide:true});for(const [key,label] of [['ranks','Rangs'],['sex','Sexes']]){card.append(E('h3','',label));const counts=E('div','count-grid');for(const k of Object.keys(c[key]))field(counts,c[key],k,k,{number:true});card.append(counts)}card.append(button('Retirer cette configuration de groupe',()=>{if(confirm('Retirer les données personnalisées de '+c.name+' ? Le groupe Forumactif ne sera pas supprimé.')){q.clans.splice(i,1);changed();render()}}))});
+ stats.append(button('Ajouter une configuration de groupe',()=>{if(q.clans.length>=30)return;q.clans.push({name:'Nouveau groupe',short:'Nouveau',color:'var(--pb-clan-neutral)',description:'',customDescription:'',ranks:{Chef:0,Lieutenant:0,Guérisseurs:0,Guerriers:0,Apprentis:0,Chatons:0,Anciens:0,Reines:0},sex:{Femelles:0,Mâles:0}});changed();render()}));
+}
+function render(){const nav=$('#tabs');nav.hidden=false;nav.replaceChildren();tabs.forEach(([key,label])=>{const b=button(label,()=>{active=key;render()});b.setAttribute('role','tab');b.setAttribute('aria-selected',String(active===key));nav.append(b)});$('#content').replaceChildren();({accueil:renderAccueil,world:renderWorld,qeel:renderQeel})[active]();$('#export').disabled=false;$('#copy').disabled=false}
+function install(d,label){config=clone(d);baseline=serialize(d);dirty=false;$('#source').textContent='Configuration prête';$('#origin').textContent=label;render();notify('Configuration chargée.','success')}
+async function online(){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6000);try{const r=await fetch(base+'PB_config.js?check='+Date.now(),{cache:'no-store',signal:controller.signal});if(!r.ok)throw Error('HTTP '+r.status);return parse(await r.text())}finally{clearTimeout(timer)}}
+async function load(){if(busy)return;if(dirty&&!confirm('Abandonner les modifications non exportées ?'))return;busy=true;$('#reload').disabled=true;try{install(await online(),'Source : GitHub Pages · chargée à '+new Date().toLocaleTimeString('fr-FR'))}catch(e){if(!config)$('#source').textContent='Configuration non chargée';notify('Impossible de charger la version en ligne. Importe le fichier PB_config.js actuel.','error')}finally{busy=false;$('#reload').disabled=false}}
+$('#reload').onclick=load;
+$('#import-button').onclick=()=>$('#import').click();
+$('#import').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(dirty&&!confirm('Remplacer les modifications non exportées ?'))return;install(parse(await f.text()),'Source : fichier importé · '+f.name)}catch(err){notify(err.message,'error')}finally{e.target.value=''}};
+function output(){validate(config);return serialize(config)}
+async function guard(){try{const remote=serialize(await online());if(remote!==baseline&&remote!==serialize(config))return confirm('Une autre configuration est actuellement publiée. Continuer l’export malgré ce risque d’écraser des changements ?')}catch{}return true}
+$('#export').onclick=async()=>{try{const text=output();if(!await guard())return;const u=URL.createObjectURL(new Blob([text],{type:'text/javascript;charset=utf-8'})),a=E('a');a.href=u;a.download='PB_config.js';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);dirty=false;notify('Fichier exporté. Il reste à le publier depuis Codespaces.','success')}catch(e){notify(e.message,'error')}};
+$('#copy').onclick=async()=>{try{const text=output();if(!await guard())return;await navigator.clipboard.writeText(text);notify('Code copié. Colle-le dans PB_config.js puis publie.','success')}catch(e){notify(e.message||'Copie impossible : utilise le téléchargement.','error')}};
+$('#theme').onclick=()=>{let dark=document.documentElement.dataset.colorScheme!=='dark';document.documentElement.dataset.colorScheme=dark?'dark':'light';$('#theme').setAttribute('aria-pressed',String(dark));$('#theme').textContent=dark?'Mode clair':'Mode sombre'};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+load();
+</script></body></html>
