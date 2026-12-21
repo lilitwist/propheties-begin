@@ -156,7 +156,7 @@ window.PBConfig = {
         },
         "sex": {
           "Femelles": 20,
-          "Mâles": 10
+          "Mâles": 14
         },
         "customDescription": ""
       },
