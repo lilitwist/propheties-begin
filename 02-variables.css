@@ -1,28 +1,31 @@
-/* PB 17 — SEUL fichier de palette générale. Modifier les 12 valeurs ci-dessous. */
 /* ==========================================================================
-   PROPHETIES BEGIN — PHASE 17.1
-   PALETTE CENTRALISÉE : 25 COULEURS INDÉPENDANTES
+   PROPHETIES BEGIN — PALETTE ET ILLUSTRATIONS CENTRALISÉES
+   25 COULEURS INDÉPENDANTES + 31 VARIABLES D’ILLUSTRATIONS
    Modifier seulement la partie 1 pour personnaliser le forum.
    Les noms des variables techniques sont conservés pour la compatibilité.
    ========================================================================== */
 
 :root {
 
+  /* ========================================================================
+     PARTIE 1 — PERSONNALISATION
+     ======================================================================== */
+
   /* 1A — Mode clair : 6 couleurs */
-  --pb-light-bg:      #f0e7ea;
-  --pb-light-surface: #fcf6f7;
-  --pb-light-soft:    #e8d6de;
-  --pb-light-ink:     #38232f;
-  --pb-light-muted:   #705563;
-  --pb-light-accent:  #97455e;
+  --pb-light-bg: #f0e7ea;       /* Fond général */
+  --pb-light-surface: #fcf6f7;  /* Cartes et panneaux */
+  --pb-light-soft: #e8d6de;     /* Champs et surfaces secondaires */
+  --pb-light-ink: #38232f;      /* Texte principal */
+  --pb-light-muted: #705563;    /* Texte secondaire */
+  --pb-light-accent: #97455e;   /* Accent et actions */
 
   /* 1B — Mode sombre : 6 couleurs */
-  --pb-dark-bg:       #291e28;
-  --pb-dark-surface:  #382a36;
-  --pb-dark-soft:     #493747;
-  --pb-dark-ink:      #f5e5ec;
-  --pb-dark-muted:    #c5aab8;
-  --pb-dark-accent:   #e69ab1;
+  --pb-dark-bg: #291e28;
+  --pb-dark-surface: #382a36;
+  --pb-dark-soft: #493747;
+  --pb-dark-ink: #f5e5ec;
+  --pb-dark-muted: #c5aab8;
+  --pb-dark-accent: #e69ab1;
 
   /* 1C — Identité des clans : 6 couleurs de référence
      Les couleurs natives déclarées dans Forumactif restent prioritaires
@@ -53,6 +56,75 @@
 
   --pb-banner-width: 980px;
   --pb-banner-ratio: 980 / 685;
+
+  /* ========================================================================
+     1G — ILLUSTRATIONS CENTRALISÉES DU FORUM
+     Renseigner les URL HTTPS des illustrations définitives.
+     none = illustration de secours, lorsque le module en prévoit une.
+     ======================================================================== */
+
+  /* Bannière — 980 x 685 px
+     IMPORTANT : remplacer URL-DE-TA-BANNIERE avant publication. */
+  --pb-image-banniere-claire: url("https://i.ibb.co/6R3f4yMz/Capture-d-cran-2026-12-21-124059.png");
+  --pb-image-banniere-sombre: url("https://i.ibb.co/6R3f4yMz/Capture-d-cran-2026-12-21-124059.png");
+
+  /* QEEL — 1400 x 350 px */
+  --pb-image-qeel: none;
+
+  /* Navigation latérale — 600 x 250 px */
+  --pb-image-nav-meteo: none;
+  --pb-image-nav-carte: none;
+
+  /* Carte interactive — 1280 x 1001 px, géométrie à conserver */
+  --pb-image-carte-atlas: url("https://lilitwist.github.io/propheties-begin/carte-demetaura.png");
+
+  /* Connexion / inscription / récupération — 900 x 1100 px */
+  --pb-image-acces: url("https://lilitwist.github.io/propheties-begin/images/illustrations/acces.svg");
+
+  /* Clans et groupes — 1400 x 250 px */
+  --pb-image-clan-tonnerre: url("https://lilitwist.github.io/propheties-begin/images/bandeaux/tonnerre.svg");
+  --pb-image-clan-riviere: url("https://lilitwist.github.io/propheties-begin/images/bandeaux/riviere.svg");
+  --pb-image-clan-vent: url("https://lilitwist.github.io/propheties-begin/images/bandeaux/vent.svg");
+  --pb-image-clan-ombre: url("https://lilitwist.github.io/propheties-begin/images/bandeaux/ombre.svg");
+  --pb-image-clan-solitaire: url("https://lilitwist.github.io/propheties-begin/images/bandeaux/solitaire.svg");
+  --pb-image-clan-domestique: url("https://lilitwist.github.io/propheties-begin/images/bandeaux/domestique.svg");
+  --pb-image-clan-neutre: url("https://lilitwist.github.io/propheties-begin/images/bandeaux/neutre.svg");
+
+  /* PA — Nouveautés — 1000 x 600 px */
+  --pb-image-pa-news-1: none;
+  --pb-image-pa-news-2: none;
+  --pb-image-pa-news-3: none;
+
+  /* PA — Staff — 500 x 600 px */
+  --pb-image-pa-staff-1: none;
+  --pb-image-pa-staff-2: none;
+  --pb-image-pa-staff-3: none;
+  --pb-image-pa-staff-4: none;
+
+  /* PA — Prédéfinis — 500 x 600 px */
+  --pb-image-pa-predef-1: none;
+  --pb-image-pa-predef-2: none;
+  --pb-image-pa-predef-3: none;
+  --pb-image-pa-predef-4: none;
+
+  /* Catégorie générique — 1000 x 750 px */
+  --pb-image-categorie-defaut: none;
+
+  /* Bandeau liste des sujets — 1400 x 300 px */
+  --pb-image-sujets-defaut: url("https://lilitwist.github.io/propheties-begin/images/illustrations/sujets.svg");
+
+  /* Sous-forums individuels — 1000 x 750 px.
+     Exemple à adapter aux vrais identifiants :
+     --pb-image-forum-42: url("https://.../foret.webp");
+     --pb-image-forum-43: url("https://.../lac.webp");
+  */
+
+  /* Guidebook */
+  --pb-image-guide-entete: none;     /* 1400 x 300 px */
+  --pb-image-guide-bienvenue: none;   /* 1200 x 600 px */
+  --pb-image-guide-chapitre: none;    /* 1200 x 360 px */
+  --pb-image-guide-interieur: none;   /* 1000 x 750 px */
+
 
   /* ========================================================================
      PARTIE 2 — FONCTIONNEMENT AUTOMATIQUE
