@@ -7,9 +7,9 @@ window.PBConfig = {
     "guests": ""
   },
   "world": {
-    "moon": 56,
-    "season": "Automne",
-    "weather": "Temps frais"
+    "moon": 34,
+    "season": "Feuille Mortes",
+    "weather": "Soleil"
   },
   "accueil": {
     "news": [
@@ -37,40 +37,40 @@ window.PBConfig = {
     ],
     "staff": [
       {
-        "name": "Aube",
+        "name": "Eclipse Rousse",
         "role": "Admin",
         "image": "",
-        "url": ""
+        "url": "https://propheties-begin.forumpro.fr/u276"
       },
       {
-        "name": "Brume",
+        "name": "Crabe Batailleurs",
         "role": "Admin",
         "image": "",
-        "url": ""
+        "url": "https://propheties-begin.forumpro.fr/u668"
       },
       {
-        "name": "Sauge",
+        "name": "Bave de Crapaud",
+        "role": "Admin",
+        "image": "",
+        "url": "https://propheties-begin.forumpro.fr/u677"
+      },
+      {
+        "name": "Crinière de Glycine",
+        "role": "Admin",
+        "image": "",
+        "url": "https://propheties-begin.forumpro.fr/u224"
+      },
+      {
+        "name": "Chardon Marbré",
         "role": "Modo",
         "image": "",
-        "url": ""
+        "url": "https://propheties-begin.forumpro.fr/u630"
       },
       {
-        "name": "Écorce",
+        "name": "Passerin Indigo",
         "role": "Modo",
         "image": "",
-        "url": ""
-      },
-      {
-        "name": "Membre 5",
-        "role": "Staff",
-        "image": "",
-        "url": ""
-      },
-      {
-        "name": "Membre 6",
-        "role": "Staff",
-        "image": "",
-        "url": ""
+        "url": "https://propheties-begin.forumpro.fr/u509"
       }
     ],
     "wanted": [
@@ -78,43 +78,43 @@ window.PBConfig = {
         "name": "Baie de Sureau",
         "role": "À adopter",
         "image": "",
-        "url": ""
+        "url": "https://propheties-begin.forumpro.fr/t4972-guerriere-80-lunes-baie-de-sureau"
       },
       {
         "name": "Bond de Lièvre",
         "role": "À adopter",
         "image": "",
-        "url": ""
+        "url": "https://propheties-begin.forumpro.fr/t6940-guerriere-67-lunes-bond-de-lievre"
       },
       {
         "name": "Diva",
         "role": "À adopter",
         "image": "",
-        "url": ""
+        "url": "https://propheties-begin.forumpro.fr/t6240-domestique-44-lunes-diva"
       },
       {
         "name": "Fleur de Gingembre",
         "role": "À adopter",
         "image": "",
-        "url": ""
+        "url": "https://propheties-begin.forumpro.fr/t5807-guerriere-77-lunes-fleur-de-gingembre"
       }
     ],
     "tops": [
       {
         "name": "Top 1",
-        "url": ""
+        "url": "http://www.root-top.com/topsite/bazzart/in.php?ID=3412"
       },
       {
         "name": "Top 2",
-        "url": ""
+        "url": "http://www.root-top.com/topsite/loukoum/in.php?ID=1935"
       },
       {
         "name": "Top 3",
-        "url": ""
+        "url": "http://www.root-top.com/topsite/korben/in.php?ID=14678"
       },
       {
         "name": "Top 4",
-        "url": ""
+        "url": "http://www.root-top.com/topsite/pubrpgdesign/in.php?ID=3617"
       }
     ],
     "partners": [
@@ -145,9 +145,9 @@ window.PBConfig = {
         "color": "var(--pb-demo-tonnerre)",
         "description": "La forêt et ses chemins ombragés.",
         "ranks": {
-          "Chef": 1,
-          "Lieutenant": 1,
-          "Guérisseurs": 2,
+          "Chef": 2,
+          "Lieutenant": 3,
+          "Guérisseurs": 0,
           "Guerriers": 14,
           "Apprentis": 6,
           "Chatons": 5,
@@ -155,8 +155,8 @@ window.PBConfig = {
           "Reines": 2
         },
         "sex": {
-          "Femelles": 17,
-          "Mâles": 16
+          "Femelles": 20,
+          "Mâles": 10
         },
         "customDescription": ""
       },
@@ -246,9 +246,9 @@ window.PBConfig = {
       }
     ],
     "rumors": [
-      "Des traces inconnues auraient été aperçues près des frontières…",
-      "On murmure qu’une rencontre entre clans se prépare.",
-      "Les proies se feraient plus rares à l’approche des brouillards.",
+      "Ceci est un test pour une rumeur 1",
+      "Bla bla numéro 2",
+      "Bla bla numéro 3",
       "Une silhouette inconnue aurait été aperçue près des rochers."
     ],
     "rumorDelay": 6500
