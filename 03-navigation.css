@@ -61,17 +61,26 @@ body#blanktheme .main_forum{width:min(var(--pb-width),calc(100% - 64px));margin:
    Format original : 980 × 685 px
    ========================================= */
 
-#header {
-    width: 100%;
-    max-width: var(--pb-banner-width);
-    height: auto;
-    aspect-ratio: var(--pb-banner-ratio);
+/* PB — Bannière responsive 980 x 685 */
 
-    margin-inline: auto;
+body#blanktheme #page-header > a#header {
+    display: block !important;
+    position: relative;
 
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
+    width: 100% !important;
+    max-width: var(--pb-banner-width, 980px) !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+
+    aspect-ratio: var(--pb-banner-ratio, 980 / 685) !important;
+
+    margin: 0 auto !important;
+
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
 
     border-radius: 12px;
 }
