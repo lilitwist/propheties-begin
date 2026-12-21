@@ -7,9 +7,9 @@ window.PBConfig = {
     "guests": ""
   },
   "world": {
-    "moon": 34,
+    "moon": 57,
     "season": "Feuille Mortes",
-    "weather": "Soleil"
+    "weather": "Temps brumeux"
   },
   "accueil": {
     "news": [
@@ -38,7 +38,7 @@ window.PBConfig = {
     "staff": [
       {
         "name": "Eclipse Rousse",
-        "role": "Admin",
+        "role": "Admin Test",
         "image": "",
         "url": "https://propheties-begin.forumpro.fr/u276"
       },
@@ -157,14 +157,14 @@ window.PBConfig = {
           "Chef": 1,
           "Lieutenant": 1,
           "Guérisseurs": 1,
-          "Guerriers": 12,
+          "Guerriers": 13,
           "Apprentis": 5,
           "Chatons": 4,
           "Anciens": 2,
           "Reines": 1
         },
         "sex": {
-          "Femelles": 14,
+          "Femelles": 15,
           "Mâles": 13
         },
         "customDescription": ""
