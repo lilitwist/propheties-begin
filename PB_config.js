@@ -140,24 +140,12 @@ window.PBConfig = {
     "demonstration": true,
     "clans": [
       {
-        "name": "Clan du Tonnerre",
-        "short": "Tonnerre",
-        "color": "var(--pb-demo-tonnerre)",
-        "description": "La forêt et ses chemins ombragés.",
-        "ranks": {
-          "Chef": 2,
-          "Lieutenant": 3,
-          "Guérisseurs": 0,
-          "Guerriers": 14,
-          "Apprentis": 6,
-          "Chatons": 5,
-          "Anciens": 2,
-          "Reines": 2
-        },
-        "sex": {
-          "Femelles": 20,
-          "Mâles": 14
-        },
+        "name": "Demetauriens",
+        "short": "Demetauriens",
+        "color": "var(--pb-clan-neutral)",
+        "description": "",
+        "ranks": {},
+        "sex": {},
         "customDescription": ""
       },
       {
@@ -182,23 +170,23 @@ window.PBConfig = {
         "customDescription": ""
       },
       {
-        "name": "Clan du Vent",
-        "short": "Vent",
-        "color": "var(--pb-demo-vent)",
-        "description": "Les plaines ouvertes et les hauteurs.",
+        "name": "Clan du Tonnerre",
+        "short": "Tonnerre",
+        "color": "var(--pb-demo-tonnerre)",
+        "description": "La forêt et ses chemins ombragés.",
         "ranks": {
-          "Chef": 1,
-          "Lieutenant": 1,
-          "Guérisseurs": 2,
-          "Guerriers": 10,
-          "Apprentis": 5,
-          "Chatons": 3,
-          "Anciens": 1,
+          "Chef": 2,
+          "Lieutenant": 3,
+          "Guérisseurs": 0,
+          "Guerriers": 14,
+          "Apprentis": 6,
+          "Chatons": 5,
+          "Anciens": 2,
           "Reines": 2
         },
         "sex": {
-          "Femelles": 13,
-          "Mâles": 12
+          "Femelles": 20,
+          "Mâles": 14
         },
         "customDescription": ""
       },
@@ -224,24 +212,42 @@ window.PBConfig = {
         "customDescription": ""
       },
       {
-        "name": "Tribu du Soleil",
-        "short": "Tribu",
-        "color": "var(--pb-demo-tribu)",
-        "description": "Les horizons baignés de lumière.",
+        "name": "Clan du Vent",
+        "short": "Vent",
+        "color": "var(--pb-demo-vent)",
+        "description": "Les plaines ouvertes et les hauteurs.",
         "ranks": {
           "Chef": 1,
           "Lieutenant": 1,
           "Guérisseurs": 2,
-          "Guerriers": 9,
-          "Apprentis": 4,
+          "Guerriers": 10,
+          "Apprentis": 5,
           "Chatons": 3,
           "Anciens": 1,
-          "Reines": 1
+          "Reines": 2
         },
         "sex": {
-          "Femelles": 11,
-          "Mâles": 11
+          "Femelles": 13,
+          "Mâles": 12
         },
+        "customDescription": ""
+      },
+      {
+        "name": "Chats Domestiques",
+        "short": "Domestiques",
+        "color": "var(--pb-clan-domestique)",
+        "description": "",
+        "ranks": {},
+        "sex": {},
+        "customDescription": ""
+      },
+      {
+        "name": "Solitaires",
+        "short": "Solitaires",
+        "color": "var(--pb-clan-solitaire)",
+        "description": "",
+        "ranks": {},
+        "sex": {},
         "customDescription": ""
       }
     ],
