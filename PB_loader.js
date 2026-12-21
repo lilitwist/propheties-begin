@@ -20,6 +20,48 @@
     'PB_redaction-finitions.js','PB_acces.js','PB_utilitaires.js','PB_finitions.js',
     'PB_navigation-fixe.js','PB_chatbox.js'
   ];
+  // PB19_3_SELECT — sélection après DOMContentLoaded, sans modifier les modules.
+  // Les modules sans règle restent toujours chargés (y compris les futurs modules).
+  function selectForumScripts() {
+    const path = location.pathname.replace(/\/$/, '') || '/';
+    const params = new URLSearchParams(location.search);
+    const has = selector => Boolean(document.querySelector(selector));
+    const route = pattern => pattern.test(path);
+    const all = params.get('pb-load') === 'all';
+    const profile = () => has('#pb-profile-view') || route(/^\/u\d+(?:[-/]|$)/);
+    const writing = () => route(/^\/post(?:\.php)?$/) || has('form[data-pb-writing-template]');
+    const rules = {
+      'PB_sujets.js': () => has('#pb-forum-view') || route(/^\/f\d+(?:[-/]|$)/),
+      'PB_accueil.js': () => has('#pb-pa') || route(/^\/(?:forum)?$/),
+      'PB_qeel.js': () => has('#pbqeel') || route(/^\/(?:forum)?$/),
+      'PB_categories.js': () => has('.pbcat') || route(/^\/(?:forum)?$/) || route(/^\/c\d+(?:[-/]|$)/),
+      'PB_messages.js': () => has('#pb-topic-view') || route(/^\/t\d+(?:[-/]|$)/),
+      'PB_profils.js': () => profile(),
+      'PB_membres.js': () => has('#pb-member-view') || route(/^\/memberlist(?:\.php)?$/),
+      'PB_messagerie.js': () => has('#pb-mail-list,#pb-mail-read,#pb-mail-compose-marker') || route(/^\/privmsg(?:\.php)?$/),
+      'PB_registre.js': () => profile() || has('#pb-registre') || route(/^\/profile(?:\.php)?$/) ||
+        (route(/^\/search(?:\.php)?$/) && ['watchsearch','favouritesearch'].includes(params.get('search_id'))),
+      'PB_clans.js': () => has('#pb-group-view,#pb-group-directory') || route(/^\/g\d+(?:[-/]|$)/) || route(/^\/(?:groups|groupcp)(?:\.php)?$/),
+      'PB_redaction.js': () => writing(),
+      'PB_redaction-finitions.js': () => writing(),
+      'PB_acces.js': () => has('form[data-pb-access-template],form#panel-password,form#panel-magic') ||
+        route(/^\/(?:login|register|sendpassword|send_password|password|profile)(?:\.php)?$/),
+      'PB_chatbox.js': () => has('#frame_chatbox') || route(/^\/(?:forum)?$/) || (location.hash === '#pb-chatbox-full' || params.get('pb-chatbox') === 'full')
+    };
+    // Au moindre problème de détection, comportement historique intégral.
+    let selected = js;
+    let strategy = all ? 'all' : 'conditional';
+    if (!all) {
+      try { selected = js.filter(name => !rules[name] || rules[name]()); }
+      catch (error) {
+        strategy = 'fallback-all';
+        console.warn('[PB Loader] Détection de page impossible : tous les modules sont chargés.', error);
+      }
+    }
+    state.selection = {strategy, selected:[...selected], skipped:js.filter(name => !selected.includes(name))};
+    return selected;
+  }
+
   const guideJS = ['guidebook-content.js','PB_atlas_guidebook.js','PB_guidebook.js'];
   const state = { version: null, source: 'waiting', scopes: {}, resources: {}, bundle: 'not-requested' };
   let manifest = {};
@@ -121,7 +163,6 @@
     const task = (async () => {
       const v = await version;
       if (scope === 'guidebook' && scopes.has('forum')) await scopes.get('forum');
-      const scripts = scope === 'forum' ? js : guideJS;
       let styleResults;
       if (scope === 'forum') {
         // Un seul CSS, construit à partir des sources, dans le même ordre.
@@ -149,6 +190,7 @@ if (styleResults.every(Boolean) && (scope === "guidebook" || !scopes.has("guideb
 
 // Toutes les dépendances gardent leur ordre d'exécution. La configuration
       // est insérée en premier, mais téléchargée en parallèle des modules.
+      const scripts = scope === 'forum' ? selectForumScripts() : guideJS;
       const names = scope === 'forum' ? ['PB_config.js', ...scripts] : scripts;
       const scriptResults = await Promise.all(names.map(name => asset(name,v,anchor)));
       const ok = [...styleResults,...scriptResults].every(Boolean) && (scope !== "forum" || window.PBConfig?.schema === 1);
@@ -174,13 +216,17 @@ if (styleResults.every(Boolean) && (scope === "guidebook" || !scopes.has("guideb
         forum: state.scopes.forum || 'not-requested',
         guidebook: state.scopes.guidebook || 'not-requested',
         config: window.PBConfig?.schema === 1 ? 'ready' : (state.scopes.forum ? 'fallback' : 'not-requested'),
+        strategy: state.selection?.strategy || 'not-requested',
+        modulesSelected: state.selection?.selected.length ?? 0,
+        modulesSkipped: state.selection?.skipped.length ?? 0,
         loaded: values.filter(x => x === 'ready').length,
         pending: values.filter(x => x === 'loading').length,
         errors: values.filter(x => x === 'error').length,
         legacy: values.filter(x => x === 'legacy').length
       };
     },
-    resources() { return {...state.resources}; }
+    resources() { return {...state.resources}; },
+    modules() { return state.selection ? {strategy:state.selection.strategy, selected:[...state.selection.selected], skipped:[...state.selection.skipped]} : null; }
   };
   window.PBLoadScope = loadScope;
   const queue = window.PBLoadQueue || [];
