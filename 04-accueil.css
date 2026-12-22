@@ -200,74 +200,190 @@
 
 
 /* ============================================================
-   PB — Staff à 6 membres
-   Staff : 3 colonnes x 2 lignes
+   PB — PA : ANNUAIRE DU STAFF ET GALERIE DES PRÉDÉFINIS
+   Staff : 2 colonnes x 3 lignes
    Prédéfinis : 4 colonnes x 1 ligne
-   Alignement des hauteurs
    ============================================================ */
 
 #pb-pa {
   container-name: pb-pa;
   container-type: inline-size;
+
+  /* Dimensions personnalisables */
+  --pb-pa-staff-avatar: 48px;
+  --pb-pa-predef-width: 84px;
+  --pb-pa-predef-ratio: 2 / 3;
 }
 
-/* Répartition des deux blocs */
+
+/* ============================================================
+   STRUCTURE DES DEUX BLOCS
+   ============================================================ */
+
+#pb-pa .pbpa-ed-staff,
+#pb-pa .pbpa-ed-wanted {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  min-width: 0;
+  box-sizing: border-box;
+}
 
 #pb-pa .pbpa-ed-staff {
   grid-column: span 5;
-  align-self: stretch;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  padding-top: 15px;
 }
 
 #pb-pa .pbpa-ed-wanted {
   grid-column: span 7;
-  align-self: stretch;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  padding: 15px 20px;
 }
 
-/* STAFF : 3 colonnes et 2 lignes */
+
+/* ============================================================
+   STAFF — ANNUAIRE COMPACT
+   ============================================================ */
 
 #pb-pa #pb-pa-staff {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+  max-width: 420px;
+  gap: 8px 12px;
+  margin: auto;
+  align-items: start;
 }
 
-/* PRÉDÉFINIS : 4 colonnes et 1 ligne */
+/* Organisation horizontale de chaque membre */
+
+#pb-pa #pb-pa-staff button {
+  display: grid;
+  grid-template-columns:
+    var(--pb-pa-staff-avatar) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 9px;
+  row-gap: 2px;
+  min-width: 0;
+  text-align: left;
+  align-items: center;
+  align-content: center;
+}
+
+/* Avatar carré */
+
+#pb-pa #pb-pa-staff .pbpa-avatar {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  width: var(--pb-pa-staff-avatar);
+  height: var(--pb-pa-staff-avatar);
+  aspect-ratio: 1;
+  border-radius: 12px 4px 12px 4px;
+  overflow: hidden;
+  align-self: center;
+}
+
+#pb-pa #pb-pa-staff button:nth-child(even) .pbpa-avatar {
+  border-radius: 4px 12px 4px 12px;
+}
+
+/* Nom du membre */
+
+#pb-pa #pb-pa-staff strong {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  font-size: 11px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+/* Fonction du membre */
+
+#pb-pa #pb-pa-staff small {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  font-size: 10px;
+  line-height: 1.2;
+  color: var(--pb-muted);
+}
+
+
+/* ============================================================
+   PRÉDÉFINIS — GALERIE VERTICALE
+   ============================================================ */
 
 #pb-pa #pb-pa-predefs {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  
-}
-
-/* Harmonisation des portraits */
-
-#pb-pa .pbpa-ed-portraits button {
-  min-width: 0;
-}
-
-#pb-pa .pbpa-ed-portraits .pbpa-avatar {
+  align-items: start;
   width: 100%;
-  aspect-ratio: 5 / 6;
+  max-width: 420px;
+  gap: 12px;
+  margin: auto;
+}
+
+#pb-pa #pb-pa-predefs button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  min-width: 0;
+  gap: 4px;
+}
+
+/* Portrait vertical */
+
+#pb-pa #pb-pa-predefs .pbpa-avatar {
+  width: 100%;
+  max-width: var(--pb-pa-predef-width);
+  height: auto;
+  aspect-ratio: var(--pb-pa-predef-ratio);
+  border-radius: 20px 20px 4px 4px;
   overflow: hidden;
 }
 
-#pb-pa .pbpa-ed-portraits .pbpa-avatar img {
+#pb-pa #pb-pa-predefs button:nth-child(even) .pbpa-avatar {
+  border-radius: 4px 4px 20px 20px;
+}
+
+/* Alignement des noms et des statuts */
+
+#pb-pa #pb-pa-predefs strong {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6em;
+  font-size: 11px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+#pb-pa #pb-pa-predefs small {
+  color: var(--pb-muted);
+  font-size: 10px;
+}
+
+
+/* ============================================================
+   GESTION DES ILLUSTRATIONS
+   ============================================================ */
+
+#pb-pa .pbpa-ed-portraits .pbpa-avatar img,
+#pb-pa .pbpa-ed-portraits .pbpa-avatar svg {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: block;
+  object-position: center;
 }
 
-/* TABLETTE : superposition des deux blocs */
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+/* Tablettes */
 
 @container pb-pa (max-width: 900px) {
 
@@ -276,211 +392,36 @@
     grid-column: span 12;
   }
 
-  #pb-pa #pb-pa-staff {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
+  #pb-pa #pb-pa-staff,
   #pb-pa #pb-pa-predefs {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
     margin-block: 0;
   }
 
 }
 
-/* MOBILE : conservation des dispositions */
+/* Mobiles */
 
 @container pb-pa (max-width: 500px) {
 
-  #pb-pa #pb-pa-staff {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+  #pb-pa {
+    --pb-pa-staff-avatar: 40px;
   }
 
-  #pb-pa #pb-pa-predefs {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 5px;
-  }
-
-}
-
-/* Ajustement de la taille des portraits du staff */
-
-#pb-pa #pb-pa-staff .pbpa-avatar {
-  max-width: 90px;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 5 / 6;
-}
-
-#pb-pa #pb-pa-staff {
-  row-gap: 8px;
-}
-
-#pb-pa #pb-pa-staff button {
-  gap: 3px;
-  align-items: center;
-}
-
-#pb-pa #pb-pa-predefs {
-  margin-block: auto;
-}
-
-/* PB — Harmonisation des portraits des prédéfinis */
-
-#pb-pa #pb-pa-predefs {
-  width: 100%;
-  max-width: 440px;
-  margin-inline: auto;
-  margin-block: auto;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: start;
-}
-
-#pb-pa #pb-pa-predefs .pbpa-avatar {
-  width: 100%;
-  max-width: 90px;
-  height: auto;
-  aspect-ratio: 5 / 6;
-  overflow: hidden;
-}
-
-#pb-pa #pb-pa-predefs button {
-  min-width: 0;
-  align-items: center;
-  gap: 3px;
-}
-
-#pb-pa #pb-pa-predefs .pbpa-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-/* PB — Staff compact et galerie de prédéfinis */
-
-/* Répartition des blocs */
-#pb-pa .pbpa-ed-staff {
-  grid-column: span 5;
-  align-self: stretch;
-}
-
-#pb-pa .pbpa-ed-wanted {
-  grid-column: span 7;
-  align-self: stretch;
-}
-
-/* STAFF — Six portraits compacts */
-
-#pb-pa #pb-pa-staff {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: 100%;
-  max-width: 310px;
-  margin: auto;
-  gap: 12px 10px;
-}
-
-#pb-pa #pb-pa-staff .pbpa-avatar {
-  width: 100%;
-  max-width: 70px;
-  height: auto;
-  aspect-ratio: 5 / 6;
-  overflow: hidden;
-}
-
-/* PRÉDÉFINIS — Quatre portraits allongés */
-
-#pb-pa #pb-pa-predefs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: 100%;
-  max-width: 420px;
-  margin: auto;
-  gap: 10px;
-  align-items: start;
-}
-
-#pb-pa #pb-pa-predefs .pbpa-avatar {
-  width: 100%;
-  max-width: 84px;
-  height: auto;
-  aspect-ratio: 2 / 5;
-  overflow: hidden;
-}
-
-/* Conservation des proportions des illustrations */
-
-#pb-pa #pb-pa-staff .pbpa-avatar img,
-#pb-pa #pb-pa-predefs .pbpa-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  display: block;
-}
-
-/* Adaptation tablette et mobile */
-
-@container pb-pa (max-width: 900px) {
-  #pb-pa .pbpa-ed-staff,
-  #pb-pa .pbpa-ed-wanted {
-    grid-column: span 12;
-  }
-}
-
-@container pb-pa (max-width: 500px) {
   #pb-pa #pb-pa-staff {
     gap: 8px;
+  }
+
+  #pb-pa #pb-pa-staff button {
+    column-gap: 6px;
   }
 
   #pb-pa #pb-pa-predefs {
     gap: 6px;
   }
-}
 
-/* PB — Staff compact sur deux lignes */
-
-#pb-pa #pb-pa-staff {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  width: 100%;
-  max-width: 340px;
-  margin: auto;
-  gap: 5px 8px;
-  align-items: start;
-  overflow: visible;
-  padding-bottom: 0;
-}
-
-#pb-pa #pb-pa-staff .pbpa-avatar {
-  width: 100%;
-  max-width: 48px;
-  height: auto;
-  aspect-ratio: 5 / 6;
-}
-
-#pb-pa #pb-pa-staff button {
-  gap: 2px;
-  font-size: 10px;
-  line-height: 1.15;
-}
-
-#pb-pa #pb-pa-staff strong {
-  font-size: 10px;
-  line-height: 1.15;
-}
-
-#pb-pa #pb-pa-staff small {
-  font-size: 9px;
-  line-height: 1.1;
-}
-
-/* Mobile — maintien des trois colonnes */
-
-@container pb-pa (max-width: 500px) {
-  #pb-pa #pb-pa-staff {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    overflow: visible;
-    gap: 5px;
+  #pb-pa .pbpa-ed-wanted {
+    padding: 14px;
   }
+
 }
+
