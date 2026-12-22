@@ -94,7 +94,7 @@ def validate_config():
         integer(w["moon"],"Lune")
         for k in ("season","weather"): string(w[k],k,limit=80)
         a=obj(d["accueil"],"news staff wanted tops partners","Accueil")
-        for key,count,keys in [("news",3,"date title text image url"),("staff",6,"name role image url"),("wanted",4,"name role image url"),("tops",4,"name url"),("partners",4,"name url")]:
+        for key,count,keys in [("news",3,"date title text image url"),("staff",6,"name role image url"),("wanted",4,"name role image url"),("tops",4,"name url")]:
             rows=a[key]
             if not isinstance(rows,list) or len(rows)!=count: raise ValueError(f"{key} : {count} emplacements attendus")
             for i,row in enumerate(rows,1):
@@ -102,6 +102,15 @@ def validate_config():
                 for k,v in row.items():
                     if k in ("url","image"): url(v,f"{key} {i} {k}")
                     else: string(v,f"{key} {i} {k}",limit=2000 if k=="text" else 160)
+        # PB_PARTENAIRES_GALERIE_V1
+        partners=a["partners"]
+        if not isinstance(partners,list) or len(partners)>24: raise ValueError("Partenaires : 24 maximum")
+        for i,row in enumerate(partners,1):
+            label=f"Partenaire {i}"
+            obj(row,"name url image" if isinstance(row,dict) and "image" in row else "name url",label)
+            string(row["name"],label+" : nom",limit=160)
+            url(row["url"],label+" : lien")
+            if "image" in row: url(row["image"],label+" : image")
         q=obj(d["qeel"],"demonstration clans rumors rumorDelay","QEEL")
         if type(q["demonstration"]) is not bool: raise ValueError("Démonstration : vrai ou faux attendu")
         integer(q["rumorDelay"],"Délai",5000,600000)

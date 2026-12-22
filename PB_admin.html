@@ -61,10 +61,13 @@ function validate(d){
  for(const [k,v] of Object.entries(obj(d.links,'guide map guests','Liens')))url(v,k,k==='guests');
  obj(d.world,'moon season weather','Temporalité');num(d.world.moon,'Lune');str(d.world.season,'Saison',false,80);str(d.world.weather,'Météo',false,80);
  const a=obj(d.accueil,'news staff wanted tops partners','Accueil');
- for(const [key,n,keys] of [['news',3,'date title text image url'],['staff',6,'name role image url'],['wanted',4,'name role image url'],['tops',4,'name url'],['partners',4,'name url']]){
+ for(const [key,n,keys] of [['news',3,'date title text image url'],['staff',6,'name role image url'],['wanted',4,'name role image url'],['tops',4,'name url']]){
   if(!Array.isArray(a[key])||a[key].length!==n)throw Error(key+' : '+n+' emplacements attendus');
   a[key].forEach((row,i)=>{for(const [k,v] of Object.entries(obj(row,keys,key+' '+(i+1)))){if(['url','image'].includes(k))url(v,key+' '+(i+1)+' '+k);else str(v,key+' '+(i+1)+' '+k,false,k==='text'?2000:160)}})
  }
+ /* PB_PARTENAIRES_GALERIE_V1 */
+ if(!Array.isArray(a.partners)||a.partners.length>24)throw Error('Partenaires : 24 maximum');
+ a.partners.forEach((row,i)=>{const label='Partenaire '+(i+1);obj(row,Object.prototype.hasOwnProperty.call(row||{},'image')?'name url image':'name url',label);str(row.name,label+' : nom',false,160);url(row.url,label+' : lien');if('image' in row)url(row.image,label+' : image')});
  const q=obj(d.qeel,'demonstration clans rumors rumorDelay','QEEL');if(typeof q.demonstration!=='boolean')throw Error('Démonstration : valeur invalide');num(q.rumorDelay,'Délai',5000,600000);
  if(!Array.isArray(q.rumors)||q.rumors.length>50)throw Error('50 rumeurs maximum');q.rumors.forEach(r=>str(r,'Rumeur',false,1000));
  if(!Array.isArray(q.clans)||q.clans.length>30)throw Error('30 groupes maximum');
@@ -81,11 +84,30 @@ function renderAccueil(){const p=section('Page d’accueil','Les emplacements ga
  ['news','Nouveautés',[['date','Date'],['title','Titre'],['text','Présentation',true],['url','Lien vers la nouveauté']],null],
  ['staff','Staff',[['name','Pseudo'],['role','Fonction'],['url','Lien du profil ou de la fiche']],'staff'],
  ['wanted','Prédéfinis',[['name','Nom'],['role','Statut'],['url','Lien de la fiche']],'predef'],
- ['tops','Top-sites',[['name','Libellé'],['url','Lien de vote']],null],
- ['partners','Partenaires',[['name','Nom'],['url','Lien']],null]]){
+ ['tops','Top-sites',[['name','Libellé'],['url','Lien de vote']],null]]){
   const d=disclosure(p,title,key==='staff'||key==='wanted'),g=E('div','cards'+(portrait==='staff'?' three':''));d.append(g);
   config.accueil[key].forEach((row,i)=>{const c=E('div','card');c.append(E('h3','','Emplacement '+(i+1)));if(portrait){const pic=E('div','portrait');pic.style.backgroundImage='var(--pb-image-pa-'+portrait+'-'+(i+1)+',none)';c.append(pic)}for(const [k,l,area] of fields)field(c,row,k,l,{area,placeholder:k==='url'?'/u123 ou https://…':''});g.append(c)});
  }
+ const d=disclosure(p,'Partenaires',false);
+ d.append(E('p','muted','Jusqu’à 24 vignettes carrées (50 × 50 px). Images : lien direct HTTPS vers un PNG, JPG, WebP ou GIF. Sans image, le nom apparaît.'));
+ const list=E('div','cards');d.append(list);
+ const rows=config.accueil.partners;
+ const redrawPartners=()=>{
+  list.replaceChildren();
+  rows.forEach((row,i)=>{const c=E('div','card');c.append(E('h3','','Partenaire '+(i+1)));
+   const pic=E('img');pic.alt='';pic.style.cssText='display:none;width:50px;height:50px;object-fit:cover;border:1px solid var(--pb-line);border-radius:3px;';
+   const preview=()=>{try{const u=new URL(row.image||'',base);if(row.image&&['https:','http:'].includes(u.protocol)&&!u.username&&!u.password){pic.style.display='block';pic.src=u.href;return}}catch{}pic.style.display='none';pic.removeAttribute('src')};
+   pic.onerror=()=>{pic.style.display='none'};c.append(pic);preview();
+   field(c,row,'name','Nom du forum');field(c,row,'url','Adresse du forum',{placeholder:'https://…'});field(c,row,'image','URL directe de la vignette',{placeholder:'https://…/bouton.png'}).addEventListener('change',preview);
+   const actions=E('div','controls');
+   const up=button('Monter',()=>{if(i>0){[rows[i-1],rows[i]]=[rows[i],rows[i-1]];changed();redrawPartners()}});up.disabled=i===0;
+   const down=button('Descendre',()=>{if(i<rows.length-1){[rows[i+1],rows[i]]=[rows[i],rows[i+1]];changed();redrawPartners()}});down.disabled=i===rows.length-1;
+   actions.append(up,down,button('Retirer',()=>{if(confirm('Retirer ce partenaire de la page d’accueil ?')){rows.splice(i,1);changed();redrawPartners()}}));c.append(actions);list.append(c);
+  });
+  add.disabled=rows.length>=24;
+ };
+ const add=button('Ajouter un partenaire',()=>{if(rows.length<24){rows.push({name:'Nouveau partenaire',url:'',image:''});changed();redrawPartners()}});
+ d.append(add);redrawPartners();
 }
 function renderWorld(){let p=section('Temporalité RP','Le bloc météo de la navigation affiche ces informations. Les dates historiques des annonces restent indépendantes.'),preview=E('div','preview'),date=E('small'),weather=E('h3'),update=()=>{date.textContent='Lune '+(config.world.moon??'—')+' · '+config.world.season;weather.textContent=config.world.weather;};preview.append(date,weather,E('small','','Météo RP'));let fields=E('div','fields');p.append(fields);field(fields,config.world,'moon','Lune',{number:true,update});field(fields,config.world,'season','Saison',{update});field(fields,config.world,'weather','Météo',{wide:true,update});p.append(preview);update();
  p=section('Liens de navigation','Le Guidebook et l’atlas partagent les mêmes liens dans tous les modules.');for(const [k,l] of [['guide','Guidebook'],['map','Atlas / carte'],['guests','Espace invités']])field(p,config.links,k,l,{placeholder:'/h3-guidebook'});
