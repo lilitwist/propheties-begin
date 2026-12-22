@@ -97,6 +97,12 @@ window.PBConfig = {
         "role": "À adopter",
         "image": "",
         "url": "https://propheties-begin.forumpro.fr/t5807-guerriere-77-lunes-fleur-de-gingembre"
+      },
+      {
+        "name": "À venir",
+        "role": "Bientôt disponible",
+        "image": "",
+        "url": ""
       }
     ],
     "tops": [

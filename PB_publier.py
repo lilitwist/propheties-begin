@@ -94,7 +94,8 @@ def validate_config():
         integer(w["moon"],"Lune")
         for k in ("season","weather"): string(w[k],k,limit=80)
         a=obj(d["accueil"],"news staff wanted tops partners","Accueil")
-        for key,count,keys in [("news",3,"date title text image url"),("staff",6,"name role image url"),("wanted",4,"name role image url"),("tops",4,"name url")]:
+        for key,count,keys in [("news",3,"date title text image url"),("staff",6,"name role image url"),("wanted",5,"name role image url") # PB_ACCUEIL_GALERIE_V2
+            ,("tops",4,"name url")]:
             rows=a[key]
             if not isinstance(rows,list) or len(rows)!=count: raise ValueError(f"{key} : {count} emplacements attendus")
             for i,row in enumerate(rows,1):

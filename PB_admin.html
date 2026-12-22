@@ -31,6 +31,18 @@ textarea{min-height:84px;resize:vertical}.count-grid{display:grid;grid-template-
 .sticky{position:sticky;bottom:0;background:var(--pb-paper,#fcf6f7);border:1px solid var(--pb-line,#bca4b0);border-radius:12px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:24px}
 .q-preview{border:1px solid var(--pb-line);background:var(--pb-bg);padding:16px;border-radius:12px;margin:12px 0}.q-total{font:26px Georgia,serif}.q-bar{display:flex;min-height:18px;border-radius:6px;overflow:hidden;background:var(--pb-soft);margin:7px 0}.q-bar span{min-width:0}.q-legend{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:12px}.q-legend span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--sample);margin-right:5px}.q-warning{color:var(--pb-accent);font-weight:600}.count-row{min-width:0}.count-row button{font-size:12px;padding:4px 8px;margin:4px 0 8px}.count-add{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}.count-add input{flex:1;min-width:150px}.count-add button{flex:none}.q-status{margin:8px 0;font-size:13px}.error{color:var(--pb-danger,#b14b35);font-weight:600}.success{color:var(--pb-success,#528063);font-weight:600}
 @media(max-width:720px){.cards,.cards.three,.fields{grid-template-columns:1fr}.count-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:16px}.wrap{padding:18px 12px 40px}}
+/* PB_ACCUEIL_GALERIE_V2 */
+.partner-summary{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+.partner-preview{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;min-height:64px;background:var(--pb-bg);border:1px solid var(--pb-line);border-radius:8px;padding:8px;margin:12px 0}
+.partner-preview img,.partner-thumb{width:50px;height:50px;object-fit:contain;border-radius:3px;flex:none}
+.partner-list{display:grid;gap:8px;margin:12px 0}.partner-edit{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:start;padding:10px;border:1px solid var(--pb-line);border-radius:8px;background:var(--pb-soft)}
+.partner-edit .fields{gap:8px}.partner-edit .field{margin:4px 0}.partner-edit .controls{gap:5px;margin-top:8px}.partner-edit .controls button{font-size:12px;padding:5px 8px}
+.partner-thumb{display:grid;place-items:center;background:var(--pb-paper);border:1px dashed var(--pb-line);color:var(--pb-muted);font-size:22px;overflow:hidden}.partner-thumb img{width:100%;height:100%;object-fit:contain}
+.partner-state{font-size:12px;margin:0;color:var(--pb-muted)}.partner-state.complete{color:var(--pb-success)}
+.wanted-five{grid-template-columns:repeat(5,minmax(0,1fr))}.wanted-five .portrait{height:auto;max-width:84px;aspect-ratio:2/3;margin:10px auto 0}.wanted-five .card{padding:10px}.wanted-five h3{font-size:16px}
+@media(max-width:980px){.wanted-five{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.wanted-five{grid-template-columns:repeat(2,minmax(0,1fr))}.partner-edit .fields{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body><main class="wrap">
@@ -51,7 +63,7 @@ const clone=x=>JSON.parse(JSON.stringify(x));
 function E(tag,classes,text){const n=document.createElement(tag);if(classes)n.className=classes;if(text!==undefined)n.textContent=text;return n}
 function notify(text,kind=''){ $('#status').textContent=text;$('#status').className=kind }
 function serialize(d){return '/* PB 19 — Configuration éditoriale. Ne pas mettre de données privées. */\nwindow.PBConfig = '+JSON.stringify(d,null,2)+';\n'}
-function parse(text){const m=text.match(/^\s*(?:\/\*[\s\S]*?\*\/\s*)?window\.PBConfig\s*=\s*(\{[\s\S]*\})\s*;\s*$/);if(!m)throw Error('Le fichier doit contenir window.PBConfig = { ... };');const d=JSON.parse(m[1]);validate(d);return d}
+function parse(text){const m=text.match(/^\s*(?:\/\*[\s\S]*?\*\/\s*)?window\.PBConfig\s*=\s*(\{[\s\S]*\})\s*;\s*$/);if(!m)throw Error('Le fichier doit contenir window.PBConfig = { ... };');const d=JSON.parse(m[1]);if(d.schema===1&&Array.isArray(d.accueil?.wanted)&&d.accueil.wanted.length===4)d.accueil.wanted.push({"name": "À venir", "role": "Bientôt disponible", "image": "", "url": ""});validate(d);return d}
 function validate(d){
  const obj=(o,k,l)=>{if(!o||Array.isArray(o)||typeof o!=='object'||Object.keys(o).sort().join(' ')!==k.split(' ').sort().join(' '))throw Error(l+' : champs invalides');return o};
  const str=(s,l,empty=false,limit=5000)=>{if(typeof s!=='string'||(!empty&&!s.trim())||s.length>limit)throw Error(l+' : texte invalide')};
@@ -61,7 +73,7 @@ function validate(d){
  for(const [k,v] of Object.entries(obj(d.links,'guide map guests','Liens')))url(v,k,k==='guests');
  obj(d.world,'moon season weather','Temporalité');num(d.world.moon,'Lune');str(d.world.season,'Saison',false,80);str(d.world.weather,'Météo',false,80);
  const a=obj(d.accueil,'news staff wanted tops partners','Accueil');
- for(const [key,n,keys] of [['news',3,'date title text image url'],['staff',6,'name role image url'],['wanted',4,'name role image url'],['tops',4,'name url']]){
+ for(const [key,n,keys] of [['news',3,'date title text image url'],['staff',6,'name role image url'],['wanted',5,'name role image url'],['tops',4,'name url']]){
   if(!Array.isArray(a[key])||a[key].length!==n)throw Error(key+' : '+n+' emplacements attendus');
   a[key].forEach((row,i)=>{for(const [k,v] of Object.entries(obj(row,keys,key+' '+(i+1)))){if(['url','image'].includes(k))url(v,key+' '+(i+1)+' '+k);else str(v,key+' '+(i+1)+' '+k,false,k==='text'?2000:160)}})
  }
@@ -85,29 +97,35 @@ function renderAccueil(){const p=section('Page d’accueil','Les emplacements ga
  ['staff','Staff',[['name','Pseudo'],['role','Fonction'],['url','Lien du profil ou de la fiche']],'staff'],
  ['wanted','Prédéfinis',[['name','Nom'],['role','Statut'],['url','Lien de la fiche']],'predef'],
  ['tops','Top-sites',[['name','Libellé'],['url','Lien de vote']],null]]){
-  const d=disclosure(p,title,key==='staff'||key==='wanted'),g=E('div','cards'+(portrait==='staff'?' three':''));d.append(g);
+  const d=disclosure(p,title,key==='staff'||key==='wanted'),g=E('div','cards'+(portrait==='staff'?' three':portrait==='predef'?' wanted-five':''));d.append(g);
   config.accueil[key].forEach((row,i)=>{const c=E('div','card');c.append(E('h3','','Emplacement '+(i+1)));if(portrait){const pic=E('div','portrait');pic.style.backgroundImage='var(--pb-image-pa-'+portrait+'-'+(i+1)+',none)';c.append(pic)}for(const [k,l,area] of fields)field(c,row,k,l,{area,placeholder:k==='url'?'/u123 ou https://…':''});g.append(c)});
  }
- const d=disclosure(p,'Partenaires',false);
- d.append(E('p','muted','Jusqu’à 24 vignettes carrées (50 × 50 px). Images : lien direct HTTPS vers un PNG, JPG, WebP ou GIF. Sans image, le nom apparaît.'));
- const list=E('div','cards');d.append(list);
+ const d=disclosure(p,'Partenaires',true);
+ d.append(E('p','muted','Seuls les partenaires ayant un nom, une adresse et une vignette accessible seront affichés sur le forum. Les emplacements incomplets restent ici, sans bouton vide sur la page d’accueil.'));
+ const head=E('div','partner-summary'),count=E('strong'),preview=E('div','partner-preview'),list=E('div','partner-list');
  const rows=config.accueil.partners;
+ const http=(v)=>{if(!v)return '';try{let u=new URL(v,base);return ['https:','http:'].includes(u.protocol)&&!u.username&&!u.password?u.href:''}catch{return ''}};
+ const complete=r=>Boolean(r.name?.trim()&&http(r.url)&&http(r.image));
+ const picture=(src,name)=>{const i=E('img');i.alt=name;i.src=src;return i};
+ const redrawPreview=()=>{
+  const ready=rows.filter(complete);count.textContent=ready.length+' / '+rows.length+' partenaires renseignés';preview.replaceChildren();
+  if(!ready.length){preview.append(E('span','muted','Aucun partenaire complet — le bandeau public reste masqué.'));return}
+  ready.forEach(row=>{const img=picture(http(row.image),row.name);img.onerror=()=>{img.remove();if(!preview.children.length)preview.append(E('span','muted','Aucune vignette accessible.'))};preview.append(img)});
+ };
  const redrawPartners=()=>{
   list.replaceChildren();
-  rows.forEach((row,i)=>{const c=E('div','card');c.append(E('h3','','Partenaire '+(i+1)));
-   const pic=E('img');pic.alt='';pic.style.cssText='display:none;width:50px;height:50px;object-fit:cover;border:1px solid var(--pb-line);border-radius:3px;';
-   const preview=()=>{try{const u=new URL(row.image||'',base);if(row.image&&['https:','http:'].includes(u.protocol)&&!u.username&&!u.password){pic.style.display='block';pic.src=u.href;return}}catch{}pic.style.display='none';pic.removeAttribute('src')};
-   pic.onerror=()=>{pic.style.display='none'};c.append(pic);preview();
-   field(c,row,'name','Nom du forum');field(c,row,'url','Adresse du forum',{placeholder:'https://…'});field(c,row,'image','URL directe de la vignette',{placeholder:'https://…/bouton.png'}).addEventListener('change',preview);
-   const actions=E('div','controls');
-   const up=button('Monter',()=>{if(i>0){[rows[i-1],rows[i]]=[rows[i],rows[i-1]];changed();redrawPartners()}});up.disabled=i===0;
-   const down=button('Descendre',()=>{if(i<rows.length-1){[rows[i+1],rows[i]]=[rows[i],rows[i+1]];changed();redrawPartners()}});down.disabled=i===rows.length-1;
-   actions.append(up,down,button('Retirer',()=>{if(confirm('Retirer ce partenaire de la page d’accueil ?')){rows.splice(i,1);changed();redrawPartners()}}));c.append(actions);list.append(c);
+  rows.forEach((row,i)=>{const c=E('div','partner-edit'),thumb=E('div','partner-thumb'),body=E('div'),fields=E('div','fields'),state=E('p','partner-state');c.append(thumb,body);body.append(state,fields);
+   const update=(refresh=true)=>{state.textContent=complete(row)?'Renseigné — vérifie la vignette':'Incomplet — non affiché';state.className='partner-state'+(complete(row)?' complete':'');thumb.replaceChildren();const src=http(row.image);if(src){const img=picture(src,row.name);img.onerror=()=>{thumb.textContent='×';state.textContent='Image inaccessible — non affiché';state.className='partner-state'};thumb.append(img)}else thumb.textContent='+';if(refresh)redrawPreview()};
+   field(fields,row,'name','Nom du forum').addEventListener('change',update);
+   field(fields,row,'url','Lien vers le forum',{placeholder:'https://…'}).addEventListener('change',update);
+   field(fields,row,'image','URL directe de la vignette',{wide:true,placeholder:'https://…/bouton.png'}).addEventListener('change',update);
+   const actions=E('div','controls');const up=button('Monter',()=>{if(i>0){[rows[i-1],rows[i]]=[rows[i],rows[i-1]];changed();redrawPartners()}});up.disabled=i===0;const down=button('Descendre',()=>{if(i<rows.length-1){[rows[i+1],rows[i]]=[rows[i],rows[i+1]];changed();redrawPartners()}});down.disabled=i===rows.length-1;
+   actions.append(up,down,button('Retirer',()=>{if(confirm('Retirer ce partenaire de la page d’accueil ?')){rows.splice(i,1);changed();redrawPartners()}}));body.append(actions);list.append(c);update(false);
   });
-  add.disabled=rows.length>=24;
+  add.disabled=rows.length>=24;redrawPreview();
  };
  const add=button('Ajouter un partenaire',()=>{if(rows.length<24){rows.push({name:'Nouveau partenaire',url:'',image:''});changed();redrawPartners()}});
- d.append(add);redrawPartners();
+ head.append(count,add);d.append(head,preview,list);redrawPartners();
 }
 function renderWorld(){let p=section('Temporalité RP','Le bloc météo de la navigation affiche ces informations. Les dates historiques des annonces restent indépendantes.'),preview=E('div','preview'),date=E('small'),weather=E('h3'),update=()=>{date.textContent='Lune '+(config.world.moon??'—')+' · '+config.world.season;weather.textContent=config.world.weather;};preview.append(date,weather,E('small','','Météo RP'));let fields=E('div','fields');p.append(fields);field(fields,config.world,'moon','Lune',{number:true,update});field(fields,config.world,'season','Saison',{update});field(fields,config.world,'weather','Météo',{wide:true,update});p.append(preview);update();
  p=section('Liens de navigation','Le Guidebook et l’atlas partagent les mêmes liens dans tous les modules.');for(const [k,l] of [['guide','Guidebook'],['map','Atlas / carte'],['guests','Espace invités']])field(p,config.links,k,l,{placeholder:'/h3-guidebook'});
