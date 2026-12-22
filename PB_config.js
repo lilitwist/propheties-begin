@@ -1,4 +1,4 @@
-/* PB — Configuration éditoriale. */
+/* PB 19 — Configuration éditoriale. Ne pas mettre de données privées. */
 window.PBConfig = {
   "schema": 1,
   "links": {
@@ -99,10 +99,10 @@ window.PBConfig = {
         "url": "https://propheties-begin.forumpro.fr/t5807-guerriere-77-lunes-fleur-de-gingembre"
       },
       {
-        "name": "À venir",
-        "role": "Bientôt disponible",
+        "name": "Hérisson Piquant",
+        "role": "À adopter",
         "image": "",
-        "url": ""
+        "url": "https://propheties-begin.forumpro.fr/t5502-guerriere-65-lunes-herisson-piquant?highlight=h%C3%A9risson+piquant"
       }
     ],
     "tops": [
@@ -125,20 +125,34 @@ window.PBConfig = {
     ],
     "partners": [
       {
-        "name": "Partenaire 1",
-        "url": ""
+        "name": "Carnage Blanc",
+        "url": "https://carnage-blanc.forumactif.com///",
+        "image": "https://zupimages.net/up/25/16/vovb.png"
       },
       {
-        "name": "Partenaire 2",
-        "url": ""
+        "name": "La Forêt de la Pluie",
+        "url": "https://laforetdelapluie.forumactif.com/",
+        "image": "https://i.servimg.com/u/f38/20/57/02/42/bouton10.jpg"
       },
       {
-        "name": "Partenaire 3",
-        "url": ""
+        "name": "Keros",
+        "url": "https://pokemon-keros.forumactif.com/",
+        "image": "https://i.servimg.com/u/f78/20/15/34/06/unknow13.png"
       },
       {
-        "name": "Partenaire 4",
-        "url": ""
+        "name": "Archipel du Boucanier",
+        "url": "https://archipelduboucanier.forumactif.com/",
+        "image": "https://www.zupimages.net/up/22/51/3c6y.png"
+      },
+      {
+        "name": "Pistrale",
+        "url": "https://pisrale.forumactif.com/",
+        "image": "https://www.zupimages.net/up/26/36/cyop.png"
+      },
+      {
+        "name": "The Pact",
+        "url": "https://thepact.kanak.fr/",
+        "image": "https://zupimages.net/up/26/15/tt4z.png"
       }
     ]
   },

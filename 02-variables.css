@@ -108,7 +108,7 @@
   --pb-image-pa-predef-2: url("https://i.ibb.co/rRzrG391/bondeli-vre.png");
   --pb-image-pa-predef-3: url("https://i.ibb.co/6RQSzpcD/diva.png");
   --pb-image-pa-predef-4: url("https://i.ibb.co/nMM9jTsS/fleurdegingembre.png");
-  --pb-image-pa-predef-5: none; /* PB_ACCUEIL_GALERIE_V2 */
+  --pb-image-pa-predef-5: url("https://i.ibb.co/kgjnt1Qk/h-rissonpiquant.png");
 
   /* Catégorie générique — 1000 x 750 px */
   --pb-image-categorie-defaut: none;
