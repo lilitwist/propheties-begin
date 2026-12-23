@@ -54,11 +54,38 @@
   });
  }
  document.getElementById("guideReturn").addEventListener("click",function(){
+  if(new URLSearchParams(location.search).has("pb-preview")){window.close();return}
   if(embedded)parent.postMessage({type:"pb-guide-return"},forum);
   else location.assign(forum+"/");
  });
+ var preview=new URLSearchParams(location.search).get("pb-preview");
  var start=function(){load("PB_guidebook_data.js",function(){load("PB_guidebook.js",ready,fail)},fail)};
- if(location.protocol==="file:")start();else load("../PB_config.js",start,start);
+ if(preview===null){
+  if(location.protocol==="file:")start();else load("../PB_config.js",start,start);
+ }else{
+  var content=document.getElementById("content"),source=window.opener;
+  document.getElementById("guideReturn").textContent="← Fermer l’aperçu";
+  document.title="Aperçu privé — The Propheties Begin";
+  var label=document.createElement("small");label.textContent="Aperçu du brouillon · non publié";
+  label.style.cssText="display:block;color:var(--accent);font-weight:700;margin:6px 0";
+  document.querySelector(".sideheading").appendChild(label);
+  content.textContent="Chargement du brouillon de l’atelier…";
+  var error=function(){content.textContent="Aperçu indisponible. Rouvre-le depuis l’atelier du staff."};
+  if(!/^[a-f0-9]{32}$/.test(preview)||!source||embedded||location.protocol==="file:"){error();return}
+  var cleanup=function(){clearTimeout(timer);window.removeEventListener("message",receive)};
+  var receive=function(ev){
+   if(ev.origin!==location.origin||ev.source!==source||ev.data?.type!=="pb-guide-preview-data"||ev.data.nonce!==preview)return;
+   var d=ev.data.data;
+   if(!d||d.schema!==1||!d.overrides||!d.patches){cleanup();error();return}
+   cleanup();window.PBGuidebookData=d;window.opener=null;
+   // Ne charge jamais les données publiées en mode aperçu.
+   var engine=function(){load("PB_guidebook.js",ready,fail)};
+   load("../PB_config.js",engine,engine);
+  };
+  window.addEventListener("message",receive);
+  var timer=setTimeout(function(){cleanup();error()},20000);
+  source.postMessage({type:"pb-guide-preview-ready",nonce:preview},location.origin);
+ }
 })();
 </script>
 </body></html>
