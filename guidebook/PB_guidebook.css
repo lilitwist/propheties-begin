@@ -632,3 +632,62 @@ html[data-pb-embedded="true"] .sideheading{padding-left:42px}
 html[data-pb-embedded="true"] .layout.closed>.main{padding-top:58px}
 html[data-pb-embedded="true"] .character-link{cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:3px}
 @media(max-width:650px){html[data-pb-embedded="true"] .layout>aside{position:relative;height:auto;max-height:58dvh;top:0}html[data-pb-embedded="true"] .main{padding:18px 14px 35px}html[data-pb-embedded="true"] .layout.closed>.main{padding-top:58px}}
+
+/* PB 21.7 — Guidebook autonome, palette PB et compositions V28 préservées. */
+html[data-pb-fullpage="true"]{--guide-gutter:clamp(10px,1.15vw,22px);--guide-sidebar:clamp(240px,16.5vw,314px)}
+html[data-pb-fullpage="true"] .top{display:none!important}
+html[data-pb-fullpage="true"] .layout{
+ display:grid;grid-template-columns:var(--guide-sidebar) minmax(0,1fr);
+ gap:var(--guide-gutter);width:100%;max-width:none;margin:0;padding:var(--guide-gutter);
+ min-height:100dvh;align-items:start;
+}
+html[data-pb-fullpage="true"] .layout.closed{grid-template-columns:minmax(0,1fr)}
+html[data-pb-fullpage="true"] .layout>aside{
+ position:sticky;top:var(--guide-gutter);height:calc(100dvh - 2 * var(--guide-gutter));
+ max-height:calc(100dvh - 2 * var(--guide-gutter));min-width:0;
+ display:flex;flex-direction:column;overflow:hidden;
+ padding:20px 14px 12px;border:1px solid var(--line);border-radius:16px;
+ background:var(--panel);box-shadow:var(--shadow);
+}
+html[data-pb-fullpage="true"] .layout.closed>aside{display:none}
+html[data-pb-fullpage="true"] .sideheading{padding:0 6px 15px 42px;flex-shrink:0}
+html[data-pb-fullpage="true"] .sideheading h2{font-size:clamp(24px,2vw,32px);line-height:1.04}
+html[data-pb-fullpage="true"] .guide-brand{color:var(--accent);font-size:10px;font-weight:650;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+html[data-pb-fullpage="true"] .search-wrap{flex-shrink:0;margin:0 0 12px}
+html[data-pb-fullpage="true"] #nav{min-height:0;overflow:auto;flex:1;scrollbar-width:thin;padding:0 4px 10px 0}
+html[data-pb-fullpage="true"] .guide-side-footer{
+ margin-top:10px;padding-top:12px;border-top:1px solid var(--line);
+ display:grid;gap:7px;flex-shrink:0;
+}
+html[data-pb-fullpage="true"] .guide-return{
+ display:flex;align-items:center;justify-content:center;gap:10px;
+ background:var(--accent);color:var(--bg);border:1px solid transparent;
+ border-radius:8px;min-height:42px;padding:8px 10px;font-size:13px;font-weight:700;
+}
+html[data-pb-fullpage="true"] .guide-return span{font-size:19px;line-height:1}
+html[data-pb-fullpage="true"] .guide-return:hover{filter:brightness(1.05)}
+html[data-pb-fullpage="true"] .guide-status{display:block;margin:8px 0 0;text-align:center;font-size:10px;flex-shrink:0}
+html[data-pb-fullpage="true"] #toggleNav{
+ position:fixed;left:calc(var(--guide-gutter) + 10px);top:calc(var(--guide-gutter) + 21px);
+ width:34px;height:34px;padding:0;z-index:30;background:var(--soft);border:1px solid var(--line);
+ color:var(--ink);border-radius:8px;display:grid;place-items:center;font-size:19px;line-height:1;
+}
+html[data-pb-fullpage="true"] .layout>.main{
+ align-self:stretch;width:100%;min-width:0;max-width:none;margin:0;
+ padding:clamp(18px,2.4vw,40px) clamp(18px,2.65vw,48px) 48px;
+ min-height:calc(100dvh - 2 * var(--guide-gutter));
+ border:1px solid var(--line);border-radius:16px;
+ background:color-mix(in srgb,var(--panel) 23%,var(--bg));box-shadow:var(--shadow);
+}
+html[data-pb-fullpage="true"] .layout.closed>.main{padding-top:64px}
+html[data-pb-fullpage="true"] .character-link{cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){html[data-pb-fullpage="true"]{--guide-sidebar:225px}}
+@media(max-width:650px){
+ html[data-pb-fullpage="true"]{--guide-gutter:8px}
+ html[data-pb-fullpage="true"] .layout,html[data-pb-fullpage="true"] .layout.closed{display:block}
+ html[data-pb-fullpage="true"] .layout>aside{position:relative;top:0;height:min(72dvh,620px);max-height:72dvh;margin-bottom:8px;padding:17px 12px 10px;border-radius:12px}
+ html[data-pb-fullpage="true"] .layout.closed>aside{display:none}
+ html[data-pb-fullpage="true"] .layout>.main{padding:18px 12px 34px;border-radius:12px}
+ html[data-pb-fullpage="true"] .layout.closed>.main{padding-top:58px}
+ html[data-pb-fullpage="true"] #toggleNav{position:fixed;top:calc(var(--guide-gutter) + 15px);left:calc(var(--guide-gutter) + 10px)}
+}

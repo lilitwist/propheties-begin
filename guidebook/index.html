@@ -1,8 +1,64 @@
-<!doctype html><html lang="fr" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prophecies Begin — Guidebook</title><script>if(window.parent!==window&&["https://pb-test.forumactif.com","https://propheties-begin.forumpro.fr"].includes(new URLSearchParams(location.search).get("forum")))document.documentElement.dataset.pbEmbedded="true";</script><link rel="stylesheet" href="PB_guidebook.css?v=213"></head><body><header class="top"><button class="iconbtn" id="toggleNav" aria-label="Réduire ou ouvrir le sommaire" aria-expanded="true">☰</button><a class="brand" href="#guide"><span class="mark">✦</span><div><strong>Prophecies Begin</strong><small>Les archives de Demetaura</small></div></a><div class="spacer"></div><label class="format-picker">Comparer <select id="formatSelect" aria-label="Choisir une architecture"><option value="a">A · Encyclopédie centrale</option><option value="b">B · Guide & annexes</option><option value="c">C · Parcours du joueur</option></select></label><button id="themeButton" class="btn">☀ Mode clair</button><button id="import" class="btn">Config locale</button><input type="file" id="file" accept=".js,.json" hidden></header><div class="layout" id="layout"><aside><div class="sideheading"><div class="eyebrow">Demetaura</div><h2>Sommaire</h2></div><div class="search-wrap"><input id="search" type="search" placeholder="Rechercher un chapitre…" aria-label="Rechercher dans le guidebook"></div><nav id="nav" aria-label="Chapitres"></nav><small id="status" role="status" style="display:block;padding:9px">Prototype local · Configuration non importée</small></aside><main class="main" id="content"></main></div><script>
+<!doctype html>
+<html lang="fr" data-theme="dark" data-pb-fullpage="true">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prophecies Begin — Guidebook</title>
+<script>
 (function(){
- if(document.documentElement.dataset.pbEmbedded==="true"){document.body.insertBefore(document.getElementById("toggleNav"),document.querySelector(".layout"));}var version=Date.now(),load=function(path,done,fail){var s=document.createElement("script");s.src=path+(location.protocol==="file:"?"":"?v="+version);s.onload=done;s.onerror=fail||done;document.head.appendChild(s)};
+ var forums=["https://pb-test.forumactif.com","https://propheties-begin.forumpro.fr"];
+ var host=new URLSearchParams(location.search).get("forum");
+ if(window.parent!==window&&forums.includes(host))document.documentElement.dataset.pbEmbedded="true";
+ if(!/^#(?:guide|registres)(?:\/[a-z0-9-]+)?$/.test(location.hash))history.replaceState(null,"","#guide/contexte");
+})();
+</script>
+<link rel="stylesheet" href="PB_guidebook.css?v=217">
+</head>
+<body>
+<!-- Contrôles techniques conservés pour la compatibilité avec le moteur V28. -->
+<header class="top" hidden><label class="format-picker">Comparer <select id="formatSelect" aria-label="Choisir une architecture"><option value="a">A · Encyclopédie centrale</option><option value="b">B · Guide & annexes</option><option value="c">C · Parcours du joueur</option></select></label><button id="import" class="btn">Config locale</button><input type="file" id="file" accept=".js,.json" hidden></header>
+<button class="iconbtn" id="toggleNav" aria-label="Réduire ou ouvrir le sommaire" aria-expanded="true" aria-controls="guideSidebar">☰</button>
+<div class="layout" id="layout">
+ <aside id="guideSidebar">
+  <div class="sideheading"><div class="guide-brand">Prophecies Begin</div><h2>Guidebook</h2></div>
+  <div class="search-wrap"><input id="search" type="search" placeholder="Rechercher un chapitre…" aria-label="Rechercher dans le guidebook"></div>
+  <nav id="nav" aria-label="Chapitres"></nav>
+  <div class="guide-side-footer">
+   <button id="guideReturn" class="guide-return" type="button"><span aria-hidden="true">←</span> Retour au forum</button>
+   <button id="themeButton" class="btn" type="button">☀ Mode clair</button>
+  </div>
+  <small id="status" role="status" class="guide-status">Chargement des archives</small>
+ </aside>
+ <main class="main" id="content"></main>
+</div>
+<script>
+(function(){
+ var host=new URLSearchParams(location.search).get("forum");
+ var embedded=document.documentElement.dataset.pbEmbedded==="true";
+ var allowed=["https://pb-test.forumactif.com","https://propheties-begin.forumpro.fr"];
+ var forum=allowed.includes(host)?host:allowed[1];
+ var version=Date.now(),load=function(path,done,fail){var s=document.createElement("script");s.src=path+(location.protocol==="file:"?"":"?v="+version);s.onload=done;s.onerror=fail||done;document.head.appendChild(s)};
  var fail=function(){document.getElementById("content").textContent="Le Guidebook n’a pas pu être chargé. Actualise la page ou contacte le staff.";};
- var start=function(){load("PB_guidebook_data.js",function(){load("PB_guidebook.js",function(){},fail)},fail)};
+ var toggle=document.getElementById("toggleNav"),layout=document.getElementById("layout");
+ function reflect(){toggle.setAttribute("aria-expanded",String(!layout.classList.contains("closed")));toggle.textContent=layout.classList.contains("closed")?"☰":"×";}
+ function ready(){
+  if(matchMedia("(max-width:650px)").matches)layout.classList.add("closed");
+  reflect();new MutationObserver(reflect).observe(layout,{attributes:true,attributeFilter:["class"]});
+  var btn=document.getElementById("themeButton");
+  if(embedded){parent.postMessage({type:"pb-guide-ready"},forum);}
+  else{
+   try{var saved=localStorage.getItem("pb-guidebook-theme");if(["light","dark"].includes(saved)&&document.documentElement.dataset.theme!==saved)btn.click();}catch(e){}
+  }
+  btn.addEventListener("click",function(){
+   var theme=document.documentElement.dataset.theme;
+   if(embedded)parent.postMessage({type:"pb-guide-theme-chosen",theme:theme},forum);
+   else try{localStorage.setItem("pb-guidebook-theme",theme)}catch(e){}
+  });
+ }
+ document.getElementById("guideReturn").addEventListener("click",function(){
+  if(embedded)parent.postMessage({type:"pb-guide-return"},forum);
+  else location.assign(forum+"/");
+ });
+ var start=function(){load("PB_guidebook_data.js",function(){load("PB_guidebook.js",ready,fail)},fail)};
  if(location.protocol==="file:")start();else load("../PB_config.js",start,start);
 })();
-</script></body></html>
+</script>
+</body></html>
