@@ -15,8 +15,6 @@ ROOT = Path(__file__).resolve().parent
 DEPENDENCIES = {
     "22-chatbox-interne.css": "02-variables.css",
     "PB_chatbox.js": "22-chatbox-interne.css",
-    "atlas-demetaura.html": "02-variables.css",
-    "PB_atlas_guidebook.js": "atlas-demetaura.html",
 }
 
 def fingerprint(content):

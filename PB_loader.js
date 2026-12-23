@@ -62,7 +62,8 @@
     return selected;
   }
 
-  const guideJS = ['guidebook-content.js','PB_atlas_guidebook.js','PB_guidebook.js'];
+  // Le Guidebook autonome est hébergé dans guidebook/. Ancienne portée conservée sans modules.
+  const guideJS = [];
   const state = { version: null, source: 'waiting', scopes: {}, resources: {}, bundle: 'not-requested' };
   let manifest = {};
   const validVersion = v => typeof v === 'string' && /^[\w.-]{1,80}$/.test(v);
@@ -179,7 +180,7 @@
           styleResults = await Promise.all(css.map(name => asset(name,v,anchor)));
         }
       } else {
-        const styles = state.bundle === 'ready' ? ['07-guidebook.css'] : ['02-variables.css','07-guidebook.css'];
+        const styles = state.bundle === 'ready' ? [] : ['02-variables.css'];
         styleResults = await Promise.all(styles.map(name => asset(name,v,anchor)));
       }
       await ready;

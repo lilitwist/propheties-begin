@@ -1,5 +1,5 @@
 {
-  "version": "20261223-150801-351a23",
+  "version": "20261223-152154-c12eec",
   "assets": {
     "01-blank-theme.css": "b4c3e26f9db0cb444d5e",
     "02-variables.css": "ccd65a5354683530587d",
@@ -7,7 +7,6 @@
     "04-accueil.css": "14b709dd6d6fe02f9301",
     "05-categories.css": "e5ce371aafe2f838c752",
     "06-qeel.css": "29d7fe220ed5effd59ff",
-    "07-guidebook.css": "546531b0fb9eaeb170bc",
     "08-sujets.css": "05113bb199a46c655230",
     "09-messages.css": "4862b3da23dac53ac674",
     "10-profils.css": "8cb534d31951a6bd0803",
@@ -27,7 +26,6 @@
     "22-chatbox.css": "286cc9dbb16812d4dfe2",
     "PB_acces.js": "227871e8ab2d84a4304b",
     "PB_accueil.js": "ac789f71f4b9502d56e2",
-    "PB_atlas_guidebook.js": "408c962d7e5922c31ae7",
     "PB_categories.js": "112cabac0684c8291d5c",
     "PB_chatbox.js": "5df4d23de91da46afb1e",
     "PB_clans.js": "db9d897b2c7af0c55eb2",
@@ -35,8 +33,7 @@
     "PB_finitions.js": "77a83ad7ee0d8ffb9ac6",
     "PB_forum.css": "b12bd3dfc890e103a79c",
     "PB_groupes.js": "5384b3373f9686ce429f",
-    "PB_guidebook.js": "e99c005717dba86ae84e",
-    "PB_loader.js": "81eb6017c8843eaed175",
+    "PB_loader.js": "d384a8d2121553be1622",
     "PB_membres.js": "7fe749ac793a39bbdc0f",
     "PB_messagerie.js": "d3c422de7664c7704138",
     "PB_messages.js": "0f86a2bb46bc9362c352",
@@ -51,9 +48,7 @@
     "PB_registre.js": "9181f6a6a3b93328711c",
     "PB_requetes.js": "75711e207663828f7a85",
     "PB_sujets.js": "d43def0c2c7214d82f57",
-    "PB_utilitaires.js": "bae73c38602282f397ab",
-    "atlas-demetaura.html": "020d705207849e17180f",
-    "guidebook-content.js": "27bb2ffa23387aabf956"
+    "PB_utilitaires.js": "bae73c38602282f397ab"
   },
   "bundle": "PB_forum.css"
 }
