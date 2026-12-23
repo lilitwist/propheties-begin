@@ -621,3 +621,14 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 system-ui,-ap
 @media(max-width:850px){.dice28-grid>.dice28-cell,.credits28-grid>.credits28-card{grid-column:1/-1}.dice28-feature{grid-template-columns:1fr}.dice28-side{min-height:100px}.staff28-card{grid-template-columns:minmax(100px,27%) minmax(0,1fr)}}@media(max-width:600px){.dice28-intro,.credits28-intro,.dice28-skills,.staff28-card{grid-template-columns:1fr}.staff28-portrait{height:220px;min-height:0}.staff28-copy{padding:16px}.dice28-skill:last-child{grid-column:auto}.dice28-skill{grid-template-columns:35px minmax(0,1fr)}}
 
 .format-picker,#import,#file{display:none!important}
+
+/* Phase 21.3 — surface intégrée : aucune barre supérieure en doublon */
+html[data-pb-embedded="true"] .top{display:none!important}
+html[data-pb-embedded="true"] .layout{width:100%;max-width:none;margin:0;min-height:100dvh}
+html[data-pb-embedded="true"] .layout>aside{top:0;height:100dvh;max-height:100dvh}
+html[data-pb-embedded="true"] .main{width:100%;min-width:0;max-width:none;margin:0;padding:24px clamp(16px,2.4vw,36px) 42px}
+html[data-pb-embedded="true"] #toggleNav{position:fixed;left:12px;top:13px;width:33px;height:33px;z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:8px;display:grid;place-items:center}
+html[data-pb-embedded="true"] .sideheading{padding-left:42px}
+html[data-pb-embedded="true"] .layout.closed>.main{padding-top:58px}
+html[data-pb-embedded="true"] .character-link{cursor:pointer;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:3px}
+@media(max-width:650px){html[data-pb-embedded="true"] .layout>aside{position:relative;height:auto;max-height:58dvh;top:0}html[data-pb-embedded="true"] .main{padding:18px 14px 35px}html[data-pb-embedded="true"] .layout.closed>.main{padding-top:58px}}

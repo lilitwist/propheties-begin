@@ -491,7 +491,8 @@ function publicPlayers(){let supplied=config?.guidebook?.players;if(!Array.isArr
 function playerFor(name){let matched=[];for(let p of publicPlayers())for(let c of p.characters)if(norm(c.name)===norm(name))matched.push({player:p,character:c});return matched.length===1?matched[0]:null}
 function accountId(c){let id=String(c?.id??"");return c?.active===true&&/^[1-9]\d{0,14}$/.test(id)?id:""}
 function accountHref(id){return (window.PBMiniProfils||["pb-test.forumactif.com","propheties-begin.forumpro.fr"].includes(location.hostname)?"/u":"https://propheties-begin.forumpro.fr/u")+id}
-function characterLink(name){let entry=playerFor(name),id=accountId(entry?.character);return id?'<a class="character-link" data-mini-character="'+esc(name)+'" data-mini-id="'+id+'" href="'+esc(accountHref(id))+'">'+esc(name)+'</a>':'<span class="character-name">'+esc(name)+'</span>'}
+function embeddedGuideHost(){if(typeof URLSearchParams==="undefined"||window.parent===window)return "";const host=new URLSearchParams(location.search||"").get("forum");return ["https://pb-test.forumactif.com","https://propheties-begin.forumpro.fr"].includes(host)?host:""}
+function characterLink(name){let entry=playerFor(name),id=accountId(entry?.character);if(embeddedGuideHost()){return '<span class="character-name"'+(entry?.character?.active===false?'':' data-pb-character="'+esc(name)+'"')+'>'+esc(name)+'</span>'}return id?'<a class="character-link" data-mini-character="'+esc(name)+'" data-mini-id="'+id+'" href="'+esc(accountHref(id))+'">'+esc(name)+'</a>':'<span class="character-name">'+esc(name)+'</span>'}
 function playedAccounts(p){return '<div class="played-accounts">'+p.characters.map(c=>characterLink(c.name)).join("")+'</div>'}
 function rosterRow([name,rank,group]){let match=playerFor(name);return '<li><div class="registry-person">'+characterLink(name)+(match&&match.character.active!==false?'<small class="player-attribution">Joué par '+esc(match.player.name)+'</small>':"")+'</div><span class="registry-rank">'+esc(rank)+'</span></li>'}
 function rankBucket(rank){let s=norm(rank);if(/^(chef|cheffe|meneur|meneuse)/.test(s))return "chef";if(/lieutenant/.test(s))return "lieutenant";if(/apprenti/.test(s)&&/gueriss/.test(s))return "apprenti-soins";if(/gueriss/.test(s))return "guerisseur";if(/guerrier|guerriere/.test(s))return "guerriers";if(/apprenti/.test(s))return "apprentis";if(/chaton|petit/.test(s))return "chatons";if(/reine/.test(s))return "reines";if(/ancien/.test(s))return "anciens";return "autres"}
@@ -1684,26 +1685,42 @@ $("content").addEventListener("click",e=>{let b=e.target.closest("[data-stage]")
 $("content").addEventListener("submit",e=>{if(e.target.id==="bbform"){e.preventDefault();$("bboutput").value=[...e.target.querySelectorAll("[data-field]")].map(x=>"[b]"+x.dataset.field+" :[/b] "+x.value).join("\n");}});
 
 (function(){
- const forumOrigins=["https://pb-test.forumactif.com","https://propheties-begin.forumpro.fr"];
- const preview=new URLSearchParams(location.search).has("preview");
- const hostParam=new URLSearchParams(location.search).get("forum");
- const host=forumOrigins.includes(hostParam)?hostParam:"";
- const notify=(data)=>{if(host&&parent!==window)parent.postMessage(data,host)};
+ const host=embeddedGuideHost(),notify=data=>{if(host)parent.postMessage(data,host)};
  const sync=()=>notify({type:"pb-guide-route",hash:location.hash||"#guide"});
+ const key=s=>String(s||"").normalize("NFC").trim().replace(/\s+/g," ").replace(/[’‘]/g,"'").toLocaleLowerCase("fr");
+ const links=new Map(), requested=new Set();
+ let scheduled=false;
+ function upgrade(){
+  if(!host)return;
+  const need=[];
+  for(const node of document.querySelectorAll("span[data-pb-character]")){
+   const name=node.dataset.pbCharacter,k=key(name);
+   if(links.has(k)){
+    const id=links.get(k);
+    if(!id)continue;
+    const a=document.createElement("a");a.className="character-link";a.dataset.miniCharacter=name;a.dataset.miniId=id;a.href=host+"/u"+id;a.textContent=node.textContent;node.replaceWith(a);
+   }else if(!requested.has(k)){requested.add(k);need.push(name)}
+  }
+  if(need.length)notify({type:"pb-guide-resolve",names:need.slice(0,250)});
+ }
+ function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;upgrade()})}
  window.addEventListener("hashchange",sync);sync();
  window.addEventListener("message",e=>{
-  if(e.source!==parent)return;
-  if(host&&e.origin===host){
-   if(e.data?.type==="pb-guide-theme"&&["light","dark"].includes(e.data.theme)){
-    theme=e.data.theme;document.documentElement.dataset.theme=theme;$("themeButton").textContent=theme==="dark"?"☀ Mode clair":"☾ Mode sombre";sendTheme();
-   }
-   if(e.data?.type==="pb-guide-route"&&/^#(?:guide|registres)(?:\/[a-z0-9-]+)?$/.test(e.data.hash)&&location.hash!==e.data.hash)location.hash=e.data.hash;
+  if(e.source!==parent||!host||e.origin!==host)return;
+  if(e.data?.type==="pb-guide-theme"&&["light","dark"].includes(e.data.theme)){
+   theme=e.data.theme;document.documentElement.dataset.theme=theme;$("themeButton").textContent=theme==="dark"?"☀ Mode clair":"☾ Mode sombre";sendTheme();
+  }
+  if(e.data?.type==="pb-guide-route"&&/^#(?:guide|registres)(?:\/[a-z0-9-]+)?$/.test(e.data.hash)&&location.hash!==e.data.hash)location.hash=e.data.hash;
+  if(e.data?.type==="pb-guide-resolved"&&Array.isArray(e.data.entries)){
+   for(const item of e.data.entries){if(!item||typeof item.name!=="string")continue;const k=key(item.name),id=String(item.id||"");if(requested.has(k))links.set(k,/^[1-9]\d{0,14}$/.test(id)?id:"")}
+   schedule();
   }
  });
+ if(host&&typeof MutationObserver!=="undefined"){new MutationObserver(schedule).observe($("content"),{childList:true,subtree:true});schedule()}
  document.addEventListener("click",e=>{
   const a=e.target.closest("a[data-mini-id]");
-  if(a&&host&&/^\d+$/.test(a.dataset.miniId)){
-   e.preventDefault();e.stopImmediatePropagation();notify({type:"pb-guide-profile",id:a.dataset.miniId});
+  if(a&&host&&/^[1-9]\d{0,14}$/.test(a.dataset.miniId)&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&e.button===0){
+   e.preventDefault();e.stopImmediatePropagation();notify({type:"pb-guide-profile",id:a.dataset.miniId,name:a.dataset.miniCharacter});
   }else if(host){
    const link=e.target.closest("a[href]");if(link&&/^https?:/.test(link.href)&&!link.hash&&link.target!=="_blank"){link.target="_blank";link.rel="noopener";}
   }
